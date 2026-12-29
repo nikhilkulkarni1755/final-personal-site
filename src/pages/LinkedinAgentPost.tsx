@@ -121,7 +121,7 @@ const CompareTable = ({ headers, rows }: { headers: string[]; rows: string[][] }
   </div>
 );
 
-// ─── Interactive: 9-Stage Pipeline Animation ───
+// ─── Interactive: 7-Stage Pipeline Animation ───
 
 const PIPELINE_STAGES = [
   { id: 'search',  label: '01 · Search',         desc: 'Keyword query → headline-tier scoring',      caption: 'Search · keyword query → headline-tier scoring' },
@@ -138,7 +138,7 @@ const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 const PipelineAnimation = () => {
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
   const [doneIdx, setDoneIdx] = useState<Set<number>>(new Set());
-  const [caption, setCaption] = useState('Click Animate to walk through the nine pipeline stages.');
+  const [caption, setCaption] = useState('Click Animate to walk through the seven pipeline stages.');
   const [btnText, setBtnText] = useState('▶ Animate');
   const running = useRef(false);
 
@@ -158,7 +158,7 @@ const PipelineAnimation = () => {
     }
 
     setActiveIdx(null);
-    setCaption('Pipeline complete — 9 stages, profile → email → reply, all gated by human review.');
+    setCaption('Pipeline complete — 7 stages, profile → note → reply, all gated by human review.');
     setBtnText('↺ Replay');
     running.current = false;
   }, []);
@@ -166,7 +166,7 @@ const PipelineAnimation = () => {
   return (
     <div className="bg-[#f0f0f8] dark:bg-[#10101a] border border-[#d0d0e0] dark:border-[#2a2a45] rounded-xl overflow-hidden my-8">
       <div className="bg-[#e8e8f0] dark:bg-[#16162a] px-6 py-4 border-b border-[#d0d0e0] dark:border-[#2a2a45] flex items-center justify-between">
-        <span className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.15em] uppercase text-[#7c6aff]">Interactive · 9-Stage Pipeline</span>
+        <span className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.15em] uppercase text-[#7c6aff]">Interactive · 7-Stage Pipeline</span>
         <button onClick={runAnim} className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.1em] uppercase px-5 py-2 border border-[#7c6aff] rounded-md bg-transparent text-[#7c6aff] cursor-pointer hover:bg-[#7c6aff]/[0.15] transition-all">{btnText}</button>
       </div>
       <div className="p-6">
@@ -393,7 +393,7 @@ const LinkedinAgentPost = () => {
           {/* ─── Opening (no section header) ─── */}
           <section className="py-12">
             <Lead>Cold outreach doesn't work when it reads like cold outreach. Templates get ignored. Mass personalization tools produce messages that feel AI-generated because they are.</Lead>
-            <P>I needed a system that generates LinkedIn connection notes indistinguishable from ones I'd write by hand — but at 10x the throughput. Each message had to reference something specific the recipient actually did, match their communication style, and pass my own review before sending.</P>
+            <P>I needed a system that drafts LinkedIn connection notes at 10x my own throughput, and never sends one I haven't read and approved. Each message had to reference something specific the recipient actually did, and match their communication style.</P>
             <P>The alternative was 30-45 minutes per person researching, writing, and scheduling. At that rate, reaching 100 people takes a month. This system does the same quality in minutes per person, with me as the final quality gate.</P>
           </section>
 

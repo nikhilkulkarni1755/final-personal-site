@@ -1163,7 +1163,7 @@ const MatmulTutorial = () => {
             <CompareTable
               headers={['Property', 'CPU (e.g. Intel Xeon)', 'GPU (e.g. NVIDIA H100)']}
               rows={[
-                ['Core count', '8–128 complex cores', '14,592 CUDA cores'],
+                ['Core count', '8–128 complex cores', '16,896 CUDA cores (H100 SXM)'],
                 ['Design goal', 'Low latency, serial tasks', 'High throughput, parallel tasks'],
                 ['Cache', 'Large L1/L2/L3 cache hierarchy', 'Small cache, high bandwidth HBM memory'],
                 ['Memory bandwidth', '~100 GB/s', '3.35 TB/s (H100 SXM)'],
@@ -1173,7 +1173,7 @@ const MatmulTutorial = () => {
             />
 
             <SectionSubtitle>Tensor Cores — The Secret Weapon</SectionSubtitle>
-            <P>NVIDIA's Tensor Cores (introduced in Volta, 2017) execute a <Strong>4×4 matrix multiply-accumulate (MMA)</Strong> in a single clock cycle at mixed precision (FP16 inputs, FP32 accumulation). GPUs have thousands of these:</P>
+            <P>NVIDIA's Tensor Cores (introduced in Volta, 2017) execute a <Strong>4×4 matrix multiply-accumulate (MMA)</Strong> in a single clock cycle at mixed precision (FP16 inputs, FP32 accumulation). An H100 has 528 of them, each doing 8× the work per cycle of Volta's:</P>
 
             <MathBlock label="tensor core mma" variant="purple">{`  D = A × B + C
 
@@ -1181,8 +1181,8 @@ const MatmulTutorial = () => {
   C, D: (4×4) FP32 accumulator
 
   This is a "WMMA" (Warp Matrix Multiply-Accumulate)
-  One tensor core does this in 1 clock cycle.
-  H100 has 528 tensor cores × 2GHz × 16 ops/cycle
+  A Volta tensor core does this in 1 clock cycle (128 ops).
+  H100 has 528 tensor cores × 1.83GHz × 1,024 ops/cycle
   = ~989 TFLOPS in FP16`}</MathBlock>
 
             <SectionSubtitle>CUDA Thread Hierarchy</SectionSubtitle>

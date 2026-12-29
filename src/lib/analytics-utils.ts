@@ -93,7 +93,6 @@ export function getPageType(slug: string): string {
   if (slug === '/') return 'home';
   if (slug === '/blog') return 'blog_index';
   if (slug.startsWith('/blog/')) return 'blog_post';
-  if (slug === '/apps') return 'apps';
   if (slug === '/projects') return 'projects';
   if (slug === '/about') return 'about';
   return 'other';

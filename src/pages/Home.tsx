@@ -5,9 +5,8 @@ import { useEffect } from "react";
 import AutoRotatingCarousel from "../components/AutoRotatingCarousel";
 import projectsData from "../data/projects.json";
 import blogsData from "../data/blogs.json";
-import appsData from "../data/apps.json";
 import contributionsData from "../data/contributions.json";
-import type { Project, BlogPost, App, Contribution } from "../types";
+import type { Project, BlogPost, Contribution } from "../types";
 import { usePageAnalytics } from "../hooks/usePageAnalytics";
 import ActiveViewers from "../components/ActiveViewers";
 import PageStats from "../components/PageStats";
@@ -24,7 +23,6 @@ const Home = () => {
   const projects = rotateLastToFront(projectsData as Project[]);
   const contributions = rotateLastToFront(contributionsData as Contribution[]);
   const blogs = rotateLastToFront(blogsData as BlogPost[]);
-  const apps = rotateLastToFront(appsData as App[]);
 
   // Track page analytics
   const { pageId, activeUsers, analytics } = usePageAnalytics("Home");
@@ -166,72 +164,6 @@ const Home = () => {
     </div>
   );
 
-  const renderApp = (app: App) => (
-    <div className="h-full bg-white dark:bg-[#001F3F]/50 border border-[#001F3F]/10 dark:border-white/10 rounded-lg p-4 hover:shadow-xl transition-shadow duration-300 flex flex-col">
-      <h3 className="text-lg font-bold text-[#001F3F] dark:text-white mb-2 line-clamp-2">
-        {app.title}
-      </h3>
-      <p className="text-sm text-[#001F3F]/70 dark:text-white/70 mb-3 line-clamp-2">
-        {app.description}
-      </p>
-      <ul className="text-xs text-[#001F3F]/70 dark:text-white/70 space-y-1 mb-3 flex-grow">
-        {app.features.slice(0, 2).map((feature, idx) => (
-          <li key={idx} className="flex items-start">
-            <span className="mr-1">•</span>
-            <span className="line-clamp-1">{feature}</span>
-          </li>
-        ))}
-      </ul>
-      <div className="flex flex-wrap gap-1.5 mb-3">
-        {app.techStack.slice(0, 3).map((tech) => (
-          <span
-            key={tech}
-            className="px-2 py-0.5 bg-[#001F3F]/10 dark:bg-white/10 text-[#001F3F] dark:text-white rounded text-xs"
-          >
-            {tech}
-          </span>
-        ))}
-        {app.techStack.length > 3 && (
-          <span className="px-2 py-0.5 text-[#001F3F]/50 dark:text-white/50 text-xs">
-            +{app.techStack.length - 3}
-          </span>
-        )}
-      </div>
-      <div className="flex gap-2">
-        {app.appStoreLink && (
-          <a
-            href={app.appStoreLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center flex-1 space-x-1 px-3 py-1.5 bg-[#001F3F] dark:bg-white text-white dark:text-[#001F3F] rounded-lg hover:opacity-80 transition-all duration-300 text-xs"
-          >
-            <span>App Store</span>
-          </a>
-        )}
-        {app.playStoreLink && (
-          <a
-            href={app.playStoreLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center flex-1 space-x-1 px-3 py-1.5 bg-[#001F3F] dark:bg-white text-white dark:text-[#001F3F] rounded-lg hover:opacity-80 transition-all duration-300 text-xs"
-          >
-            <span>Play Store</span>
-          </a>
-        )}
-        {app.demoLink && (
-          <a
-            href={app.demoLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center flex-1 space-x-1 px-3 py-1.5 border border-[#001F3F] dark:border-white text-[#001F3F] dark:text-white rounded-lg hover:bg-[#001F3F]/5 dark:hover:bg-white/5 transition-all duration-300 text-xs"
-          >
-            <span>Demo</span>
-          </a>
-        )}
-      </div>
-    </div>
-  );
-
   const renderCertification = (cert: { id: string; name: string }) => (
     <div className="relative h-full bg-white dark:bg-[#001F3F]/50 border border-[#001F3F]/10 dark:border-white/10 rounded-lg hover:shadow-xl transition-all duration-300 flex flex-col items-center justify-start pt-8 overflow-hidden credly-badge-container">
       {/* <h3 className="absolute top-3 left-0 right-0 text-center text-sm font-bold text-[#001F3F] dark:text-white z-10">
@@ -370,21 +302,6 @@ const Home = () => {
             items={blogs}
             renderItem={renderBlog}
             title="Latest Articles"
-            interval={5000}
-          />
-        </motion.div>
-
-        {/* Apps Row */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-        >
-          <AutoRotatingCarousel
-            items={apps}
-            renderItem={renderApp}
-            title="Apps for You"
             interval={5000}
           />
         </motion.div>

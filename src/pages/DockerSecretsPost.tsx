@@ -71,7 +71,7 @@ const Code = ({ children }: { children: React.ReactNode }) => (
 const STEPS = [
   { phase: 'unsafe', caption: 'Agent runs grep -r to find credentials in the codebase…' },
   { phase: 'unsafe-reveal', caption: 'Plaintext secrets surface: DB_PASS=s3cr3t!, API_KEY=sk-abc123…' },
-  { phase: 'unsafe-send', caption: 'Those values are sent in the prompt to LLM servers. Stored forever.' },
+  { phase: 'unsafe-send', caption: 'Those values are sent in the prompt to LLM servers. How long they stay is up to the provider.' },
   { phase: 'safe', caption: 'With injection, secrets live only inside the container at runtime.' },
   { phase: 'safe-agent', caption: 'Agent references symbolic names: ssh ${VM_IP} — no real value in sight.' },
   { phase: 'safe-shield', caption: 'LLM only ever sees variable names. Values never leave your machine.' },
@@ -127,7 +127,7 @@ const SecretLeakAnimation = () => {
           </div>
           <div className={`text-center transition-all duration-500 ${isAtLeast(['unsafe-send']) ? 'opacity-100' : 'opacity-0'}`}>
             <div className="font-['DM_Mono',monospace] text-[0.65rem] text-[#ff6a9a] animate-pulse">↑ sent to LLM servers</div>
-            <div className="font-['DM_Mono',monospace] text-[0.58rem] text-[#ff6a9a]/70 mt-0.5">stored forever</div>
+            <div className="font-['DM_Mono',monospace] text-[0.58rem] text-[#ff6a9a]/70 mt-0.5">kept on their terms</div>
           </div>
         </div>
 
@@ -295,7 +295,7 @@ const DockerSecretsPost = () => {
             <SectionTag>Section 01</SectionTag>
             <SectionTitle>The Problem</SectionTitle>
 
-            <P>They do this silently inside large toolcalls using standard shell commands like <Code>cat</Code>, <Code>grep -r</Code>, <Code>find</Code>, and <Code>printenv</Code> — completely normal parts of how coding agents navigate a project. Some of this data can be rotated if it leaks: a new API key takes thirty seconds. But some of it can't — your server IP, your personal information, your internal infrastructure. These live in your codebase because your application needs them. There's no reason they need to be stored on a third-party AI provider's servers indefinitely.</P>
+            <P>They do this silently inside large toolcalls using standard shell commands like <Code>cat</Code>, <Code>grep -r</Code>, <Code>find</Code>, and <Code>printenv</Code> — completely normal parts of how coding agents navigate a project. Some of this data can be rotated if it leaks: a new API key takes thirty seconds. But some of it can't — your server IP, your personal information, your internal infrastructure. These live in your codebase because your application needs them. There's no reason they need to be stored on a third-party AI provider's servers at all.</P>
 
             <SecretLeakAnimation />
 
@@ -334,11 +334,13 @@ docker run \\
             <P>This setup is not a silver bullet, and knowing where it breaks is as important as knowing how it works. The biggest surface-level gap: direct commands like <Code>printenv</Code>, <Code>env</Code>, and <Code>set</Code> dump everything injected into the process. Block these explicitly in <Code>.claude/settings.json</Code> using Claude Code's native permissions system:</P>
 
             <MathBlock label=".claude/settings.json" variant="yellow">{`{
-  "permissions": [
-    { "type": "deny", "tool": "Bash(printenv*)" },
-    { "type": "deny", "tool": "Bash(env*)" },
-    { "type": "deny", "tool": "Bash(set*)" }
-  ]
+  "permissions": {
+    "deny": [
+      "Bash(printenv *)",
+      "Bash(env *)",
+      "Bash(set)"
+    ]
+  }
 }`}</MathBlock>
 
             <P>You can reinforce this with a rule in <Code>CLAUDE.md</Code> instructing the agent never to print environment variable values — but the <Code>settings.json</Code> block is the enforceable one. The deeper gap is harder to close: if the agent writes or runs a script that logs its own environment to stdout — a Python script with <Code>print(os.environ.items())</Code>, a Node script with <Code>console.log(process.env)</Code> — that output comes back as a tool result, lands in the model's context, and reaches Anthropic's servers anyway. The Docker boundary doesn't help here.</P>
@@ -347,7 +349,7 @@ docker run \\
 
             <P>For a tighter boundary, Claude Code's native sensitive config and PreToolUse hooks (see: <Em>nopeek</Em>) can scrub matched patterns before they ever reach the model — worth researching if you need the next level. The second caveat is simpler: don't run your agent in auto-accept mode as a habit. Confirmation prompts exist for a reason. Treat them as a feature.</P>
 
-            <Lead>The extra hour of setup is the difference between your infrastructure living on someone else's servers forever and it never being there at all.</Lead>
+            <Lead>The extra hour of setup is the difference between your infrastructure sitting on someone else's servers and it never being there at all.</Lead>
           </section>
 
         </motion.div>

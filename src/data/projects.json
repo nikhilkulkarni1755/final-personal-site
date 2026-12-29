@@ -45,7 +45,6 @@
     "title": "Skim Research Papers Agent",
     "description": "RAG Agent which helps summarize 100+ page research papers. Built with AWS CICD in mind.",
     "youtubeId": "XQVapr7IbKc",
-    "github": "https://github.com/MacAndPC/chat-app",
     "techStack": ["Pinecone", "AWS Lambda", "AWS S3", "Qwen LLM"]
   },
   {
@@ -67,9 +66,8 @@
   {
     "id": 5,
     "title": "The Progress App",
-    "description": "iOS and Android application available for download which helps people connect with their friends and build difficult habits / skills!",
+    "description": "iOS and Android application, now discontinued, which helped people connect with their friends and build difficult habits / skills!",
     "youtubeId": "",
-    "github": "https://github.com/nikhilkulkarni1755/the-progress-app",
     "techStack": ["React Native", "Firebase", "Websockets"]
   }
 ]
