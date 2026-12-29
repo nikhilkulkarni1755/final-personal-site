@@ -24,39 +24,14 @@ class MarketplaceAPI:
     def get_user_balance(self, user_id: str) -> Optional[int]:
         """Get user's current token balance"""
         try:
-            response = self.client.table('marketplace_users') \
-                .select('token_balance') \
-                .eq('user_id', user_id) \
-                .single() \
-                .execute()
-
-            if response.data:
-                return response.data['token_balance']
-            return None
+            return self.client.rpc('marketplace_balance', {'p_user_id': user_id}).execute().data
         except Exception as e:
             print(f"Error getting user balance: {e}")
             return None
 
     def ensure_user_exists(self, user_id: str) -> bool:
         """Ensure user exists in database, create if not"""
-        try:
-            # Check if user exists
-            existing = self.client.table('marketplace_users') \
-                .select('user_id') \
-                .eq('user_id', user_id) \
-                .execute()
-
-            if existing.data:
-                return True
-
-            # Create new user with 100 tokens
-            self.client.table('marketplace_users') \
-                .insert({'user_id': user_id, 'token_balance': 100}) \
-                .execute()
-            return True
-        except Exception as e:
-            print(f"Error ensuring user exists: {e}")
-            return False
+        return self.get_user_balance(user_id) is not None
 
     # ========================================================================
     # DRUG INFORMATION
@@ -168,86 +143,20 @@ class MarketplaceAPI:
                     'message': f"Insufficient tokens. Need {total_cost}, have {balance}"
                 }
 
-            # Execute purchase using RPC function (atomic transaction)
-            # Note: This assumes you have the purchase_drug() PostgreSQL function
-            # If not, we'll use manual transaction (less safe for concurrency)
-            try:
-                result = self.client.rpc(
-                    'purchase_drug',
-                    {
-                        'p_user_id': user_id,
-                        'p_drug_name': drug_name,
-                        'p_quantity': quantity
-                    }
-                ).execute()
-
-                if result.data and result.data.get('success'):
-                    return result.data
-                else:
-                    return result.data or {
-                        'success': False,
-                        'message': 'Purchase failed'
-                    }
-            except Exception as rpc_error:
-                # Fallback to manual transaction if RPC doesn't exist
-                print(f"RPC purchase_drug not found, using manual transaction: {rpc_error}")
-                return self._manual_purchase(user_id, drug, quantity, balance, total_cost)
+            return self.client.rpc(
+                'purchase_drug',
+                {
+                    'p_user_id': user_id,
+                    'p_drug_name': drug_name,
+                    'p_quantity': quantity
+                }
+            ).execute().data[0]
 
         except Exception as e:
             print(f"Error in purchase_drug: {e}")
             return {
                 'success': False,
                 'message': f'Purchase failed: {str(e)}'
-            }
-
-    def _manual_purchase(
-        self,
-        user_id: str,
-        drug: Dict[str, Any],
-        quantity: int,
-        current_balance: int,
-        total_cost: int
-    ) -> Dict[str, Any]:
-        """
-        Manual purchase transaction (fallback if RPC doesn't exist)
-        WARNING: Less safe for concurrent requests
-        """
-        try:
-            new_balance = current_balance - total_cost
-
-            # Update user balance
-            self.client.table('marketplace_users') \
-                .update({'token_balance': new_balance}) \
-                .eq('user_id', user_id) \
-                .execute()
-
-            # Update drug stock
-            self.client.table('drugs') \
-                .update({'stock': drug['stock'] - quantity}) \
-                .eq('id', drug['id']) \
-                .execute()
-
-            # Record purchase
-            self.client.table('purchases') \
-                .insert({
-                    'user_id': user_id,
-                    'drug_id': drug['id'],
-                    'quantity': quantity,
-                    'total_cost': total_cost
-                }) \
-                .execute()
-
-            return {
-                'success': True,
-                'message': f"Successfully purchased {quantity} unit(s) of {drug['name']} for {total_cost} tokens",
-                'new_balance': new_balance,
-                'total_cost': total_cost
-            }
-        except Exception as e:
-            print(f"Manual purchase error: {e}")
-            return {
-                'success': False,
-                'message': f'Transaction failed: {str(e)}'
             }
 
     # ========================================================================
@@ -257,13 +166,7 @@ class MarketplaceAPI:
     def get_purchase_history(self, user_id: str) -> List[Dict[str, Any]]:
         """Get user's purchase history"""
         try:
-            response = self.client.table('purchases') \
-                .select('*, drugs:drug_id(name, price)') \
-                .eq('user_id', user_id) \
-                .order('purchase_date', desc=True) \
-                .execute()
-
-            return response.data if response.data else []
+            return self.client.rpc('purchase_history', {'p_user_id': user_id}).execute().data
         except Exception as e:
             print(f"Error getting purchase history: {e}")
             return []

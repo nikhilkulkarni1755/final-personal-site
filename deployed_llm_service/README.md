@@ -53,6 +53,7 @@ Required variables:
 - `OPENAI_API_KEY` - Your OpenAI API key
 - `SUPABASE_URL` - Your Supabase project URL
 - `SUPABASE_ANON_KEY` - Your Supabase anonymous key
+- `LLM_SERVICE_KEY` - Shared with the voice-agent function; requests need it in `X-Service-Key`
 
 ### 3. Run Locally
 
@@ -133,6 +134,7 @@ The agent understands natural language queries like:
    - `OPENAI_API_KEY`
    - `SUPABASE_URL`
    - `SUPABASE_ANON_KEY`
+   - `LLM_SERVICE_KEY`
 
 7. Deploy!
 
@@ -155,6 +157,7 @@ The agent understands natural language queries like:
    - `OPENAI_API_KEY` - Your OpenAI API key
    - `SUPABASE_URL` - Your Supabase URL
    - `SUPABASE_ANON_KEY` - Your Supabase anon key
+   - `LLM_SERVICE_KEY` - Same value as the Supabase secret
    - `PYTHON_VERSION` - 3.11.0
 
 6. Click "Create Web Service"
@@ -170,6 +173,7 @@ Test it:
 ```bash
 curl -X POST https://drug-marketplace-voice-agent.onrender.com/process \
   -H "Content-Type: application/json" \
+  -H "X-Service-Key: $LLM_SERVICE_KEY" \
   -d '{
     "user_id": "test-user",
     "query": "What drugs are available?"

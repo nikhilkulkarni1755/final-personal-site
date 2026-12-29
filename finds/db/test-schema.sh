@@ -68,3 +68,23 @@ echo "finds_write_verdict is service-role only"
 # ...and finds_published is the one table it CAN read.
 psql -c "SET ROLE anon; SELECT 1 FROM finds_published LIMIT 1;" >/dev/null
 echo "anon can read finds_published"
+
+# The visitor tables: the site writes these with the anon key but must not be
+# able to read them back.
+for table in page_views likes interactions active_sessions marketplace_users purchases voice_requests; do
+    if psql -c "SET ROLE anon; SELECT 1 FROM $table LIMIT 1;" >/dev/null 2>&1; then
+        echo "FAIL: anon can read $table" >&2
+        exit 1
+    fi
+done
+echo "anon is denied on every visitor table"
+
+# Two visitors can like one page, and neither can remove the other's.
+psql -c "SET ROLE anon;
+         INSERT INTO likes (page_id, anonymous_fingerprint) SELECT id, v FROM pages, unnest(ARRAY['a', 'b']) v WHERE slug = '/bot';
+         SELECT remove_like(id, 'a'), remove_like(id, 'guess') FROM pages WHERE slug = '/bot';" >/dev/null
+if [ "$(psql -tAc "SELECT like_count FROM pages WHERE slug = '/bot';")" != "1" ]; then
+    echo "FAIL: likes are not counted per visitor" >&2
+    exit 1
+fi
+echo "likes are per visitor"

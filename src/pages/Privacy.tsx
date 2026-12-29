@@ -26,7 +26,7 @@ const Privacy = () => {
             Privacy Policy
           </h1>
           <p className="text-lg text-[#001F3F]/70 dark:text-white/70">
-            Last Updated: December 21 2025
+            Last Updated: December 28 2026
           </p>
         </motion.div>
 
@@ -54,26 +54,56 @@ const Privacy = () => {
               Information I Collect
             </h2>
             <p className="text-[#001F3F]/80 dark:text-white/80 leading-relaxed mb-4">
-              I automatically collect basic technical information when you visit this site:
+              Each time you open a page, this site records:
             </p>
             <ul className="space-y-2 text-[#001F3F]/80 dark:text-white/80">
               <li className="flex">
                 <span className="mr-2">•</span>
-                <span>IP addresses - for basic analytics and security monitoring</span>
+                <span>The page, the time, and the page that linked you here</span>
               </li>
               <li className="flex">
                 <span className="mr-2">•</span>
-                <span>Device types - browser and operating system information</span>
+                <span>Your browser and operating system, as your browser describes them</span>
               </li>
               <li className="flex">
                 <span className="mr-2">•</span>
-                <span>Page visits - which pages you view and when</span>
+                <span>Your approximate location (city, state, and country), which my hosting provider works out from your IP address</span>
+              </li>
+              <li className="flex">
+                <span className="mr-2">•</span>
+                <span>A visitor ID, made by scrambling details of your browser such as its type, language, screen size, time zone, and how it draws text. It is kept in your browser and links your visits and likes together</span>
+              </li>
+              <li className="flex">
+                <span className="mr-2">•</span>
+                <span>In some cases, how long you stayed and how far you scrolled</span>
+              </li>
+              <li className="flex">
+                <span className="mr-2">•</span>
+                <span>A temporary session ID, used to count how many people are viewing a page</span>
               </li>
             </ul>
             <p className="text-[#001F3F]/80 dark:text-white/80 leading-relaxed mt-4">
-              This information is collected automatically through standard web server logs and helps me
-              understand site usage patterns and demonstrate analytics capabilities.
+              Your browser also remembers your light or dark theme, which is not sent to me. This site does not
+              save your IP address with these records. Before December 2026 it saved a scrambled (hashed) copy.
             </p>
+          </section>
+
+          {/* Demos */}
+          <section className="mb-12">
+            <h2 className="text-2xl font-bold text-[#001F3F] dark:text-white mb-4">Demos</h2>
+            <p className="text-[#001F3F]/80 dark:text-white/80 leading-relaxed mb-4">
+              Two pages collect more. Please do not type or say anything private there:
+            </p>
+            <ul className="space-y-2 text-[#001F3F]/80 dark:text-white/80">
+              <li className="flex">
+                <span className="mr-2">•</span>
+                <span>Inference, end to end: your prompt runs on a GPU rented from Runpod. The start of it (up to 500 characters) and the results are shown publicly on that page. A scrambled (hashed) copy of your IP address is saved to limit prompts per visitor, and is not shown</span>
+              </li>
+              <li className="flex">
+                <span className="mr-2">•</span>
+                <span>Voice agent: opening the page saves a pretend balance under your visitor ID, and any purchases are added to it. Your voice recording is sent to Deepgram to become text, and the text goes through my server on Render to OpenAI for an answer. What you said and the answer also appear in my server logs. A scrambled (hashed) copy of your IP address is saved to limit requests per visitor, and is cleared once it is a day old and the demo is next used</span>
+              </li>
+            </ul>
           </section>
 
           {/* How I Use Your Information */}
@@ -112,7 +142,7 @@ const Privacy = () => {
               </li>
               <li className="flex">
                 <span className="mr-2">•</span>
-                <span>Share your data with third parties (except my hosting provider)</span>
+                <span>Share your data with anyone except the services named on this page</span>
               </li>
               <li className="flex">
                 <span className="mr-2">•</span>
@@ -128,11 +158,36 @@ const Privacy = () => {
           {/* Data Storage */}
           <section className="mb-12">
             <h2 className="text-2xl font-bold text-[#001F3F] dark:text-white mb-4">Data Storage</h2>
-            <p className="text-[#001F3F]/80 dark:text-white/80 leading-relaxed">
-              All collected data is stored securely using Supabase, a cloud database service.
+            <p className="text-[#001F3F]/80 dark:text-white/80 leading-relaxed mb-4">
+              Collected data is stored in Supabase, a cloud database service. Visit records, likes, and demo
+              purchases cannot be read by the public. These services also receive your IP address when your
+              browser connects to them:
             </p>
+            <ul className="space-y-2 text-[#001F3F]/80 dark:text-white/80">
+              <li className="flex">
+                <span className="mr-2">•</span>
+                <span>Cloudflare, which hosts this site and counts visits</span>
+              </li>
+              <li className="flex">
+                <span className="mr-2">•</span>
+                <span>Supabase, which stores the data above</span>
+              </li>
+              <li className="flex">
+                <span className="mr-2">•</span>
+                <span>Google Fonts, for the lettering</span>
+              </li>
+              <li className="flex">
+                <span className="mr-2">•</span>
+                <span>Credly, for the certification badges on the home page</span>
+              </li>
+              <li className="flex">
+                <span className="mr-2">•</span>
+                <span>YouTube, for project videos</span>
+              </li>
+            </ul>
             <p className="text-[#001F3F]/80 dark:text-white/80 leading-relaxed mt-4">
               Data is retained indefinitely to support ongoing analytics and site improvement, unless you request deletion.
+              Session IDs are the exception: they are cleared after you leave.
             </p>
           </section>
 
@@ -147,7 +202,7 @@ const Privacy = () => {
               <ul className="space-y-2 text-[#001F3F]/80 dark:text-white/80">
                 <li className="flex">
                   <span className="mr-2">•</span>
-                  <span>You can request deletion of your data by emailing me your public IP address</span>
+                  <span>You can request deletion of your data by emailing me your visitor ID</span>
                 </li>
                 <li className="flex">
                   <span className="mr-2">•</span>
@@ -195,7 +250,9 @@ const Privacy = () => {
               Email: nikhilkulkarni1755@gmail.com
             </p>
             <p className="text-[#001F3F]/80 dark:text-white/80 leading-relaxed mt-4">
-              Please include your public IP address if requesting data deletion.
+              If requesting data deletion, please include your visitor ID. It is in your browser&apos;s developer
+              tools, under Local Storage for this site, as &quot;analytics_visitor_id&quot;. If you cannot find it,
+              tell me roughly when you visited, from which city, and which pages you saw.
             </p>
           </section>
 

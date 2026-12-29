@@ -4,7 +4,6 @@ import {
   trackInteraction,
   updateActiveSession,
   removeActiveSession,
-  getActiveSessionCount,
   getPageAnalytics,
 } from '../lib/analytics';
 import { getPageSlug } from '../lib/analytics-utils';
@@ -14,7 +13,6 @@ import { getPageSlug } from '../lib/analytics-utils';
  */
 export function usePageAnalytics(pageTitle: string) {
   const [pageId, setPageId] = useState<string | null>(null);
-  const [pageViewId, setPageViewId] = useState<string | null>(null);
   const [activeUsers, setActiveUsers] = useState<number>(0);
   const [analytics, setAnalytics] = useState<any>(null);
 
@@ -23,29 +21,23 @@ export function usePageAnalytics(pageTitle: string) {
   const heartbeatInterval = useRef<number | null>(null);
 
   useEffect(() => {
+    let view: Awaited<ReturnType<typeof trackPageView>> = null;
+
     // Track page view on mount
     const initTracking = async () => {
       const result = await trackPageView(pageTitle);
 
       if (result) {
-        setPageViewId(result.pageViewId);
+        view = result;
         setPageId(result.pageId);
 
         // Start heartbeat for active session
         if (result.pageId) {
-          await updateActiveSession(result.pageId);
+          setActiveUsers(await updateActiveSession(result.pageId));
 
           heartbeatInterval.current = setInterval(async () => {
-            await updateActiveSession(result.pageId);
-
-            // Update active user count
-            const count = await getActiveSessionCount(result.pageId);
-            setActiveUsers(count);
+            setActiveUsers(await updateActiveSession(result.pageId));
           }, 30000); // Update every 30 seconds
-
-          // Get initial active user count
-          const count = await getActiveSessionCount(result.pageId);
-          setActiveUsers(count);
 
           // Get page analytics
           const slug = getPageSlug();
@@ -77,9 +69,9 @@ export function usePageAnalytics(pageTitle: string) {
         clearInterval(heartbeatInterval.current);
       }
 
-      if (pageViewId && pageId) {
+      if (view) {
         const duration = (Date.now() - startTime.current) / 1000;
-        trackInteraction(pageViewId, pageId, duration, maxScroll.current);
+        trackInteraction(view.pageViewId, view.pageId, duration, maxScroll.current);
       }
 
       // Remove active session
