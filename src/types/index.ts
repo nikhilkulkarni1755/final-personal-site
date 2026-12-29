@@ -32,18 +32,6 @@ export type BlogPost = {
   tags?: string[];
 }
 
-export type App = {
-  id: number;
-  title: string;
-  description: string;
-  features: string[];
-  techStack: string[];
-  appStoreLink?: string;
-  playStoreLink?: string;
-  demoLink?: string;
-  images: string[];
-}
-
 export type SocialLink = {
   name: string;
   url: string;

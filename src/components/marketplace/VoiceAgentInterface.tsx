@@ -365,7 +365,7 @@ const VoiceAgentInterface = ({ onPurchaseComplete }: VoiceAgentInterfaceProps) =
             <ul className="text-xs text-[#001F3F]/60 dark:text-white/60 space-y-1">
               <li className="flex items-start">
                 <span className="text-green-600 dark:text-green-400 mr-2">✓</span>
-                "Buy [quantity] units of [drug name]"
+                "Buy [quantity] units of [medicine]"
               </li>
               <li className="flex items-start">
                 <span className="text-green-600 dark:text-green-400 mr-2">✓</span>
@@ -373,11 +373,11 @@ const VoiceAgentInterface = ({ onPurchaseComplete }: VoiceAgentInterfaceProps) =
               </li>
               <li className="flex items-start">
                 <span className="text-green-600 dark:text-green-400 mr-2">✓</span>
-                "Show drugs for [condition]"
+                "Show medicines for [condition]"
               </li>
               <li className="flex items-start">
                 <span className="text-green-600 dark:text-green-400 mr-2">✓</span>
-                "Tell me about [drug name]"
+                "Tell me about [medicine]"
               </li>
             </ul>
           </div>

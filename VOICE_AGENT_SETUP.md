@@ -58,7 +58,7 @@ supabase functions list
 
 ## Step 4: Test the Function
 
-1. Go to http://localhost:5173/spearfishing/voice-agent
+1. Go to http://localhost:5173/voice-agent
 2. Click the microphone button
 3. Allow microphone access
 4. Say: "Buy 2 units of MindEase"

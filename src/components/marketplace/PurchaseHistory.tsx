@@ -35,7 +35,7 @@ const PurchaseHistory = ({ history }: PurchaseHistoryProps) => {
             <div className="flex items-start justify-between">
               <div className="flex-1">
                 <h3 className="font-semibold text-[#001F3F] dark:text-white">
-                  {purchase.drugs?.name || 'Unknown Drug'}
+                  {purchase.drugs?.name || 'Unknown medicine'}
                 </h3>
                 <div className="flex items-center space-x-4 mt-2 text-sm text-[#001F3F]/70 dark:text-white/70">
                   <span className="flex items-center">

@@ -3,8 +3,8 @@
     "id": 1,
     "org": "vllm-project",
     "repo": "vllm",
-    "url": "https://github.com/vllm-project/vllm/pulls?q=is%3Apr+author%3Anikhilkulkarni1755",
-    "merged": 1,
+    "url": "https://github.com/vllm-project/vllm/pulls?q=is%3Apr+author%3Anikhilkulkarni1755+is%3Amerged",
+    "merged": 5,
     "highlight": "Fixed a Plamo2 runner crash on transformers v5, where _tied_weights_keys changed from list to dict.",
     "techStack": ["LLM Inference", "GPU Serving", "PyTorch", "CI/Build"]
   },
