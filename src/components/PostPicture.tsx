@@ -31,7 +31,7 @@ const PostPicture = ({ name, alt, state, overlay, caption, children }: PostPictu
   return (
     <figure ref={figure} className="rounded-xl overflow-hidden border border-[#d0d0e0] dark:border-[#2a2a45] bg-[#f0f0f8] dark:bg-[#10101a]">
       <div className="relative aspect-video">
-        <Scene name={name} alt={alt} fit active paused={paused || !visible} onPause={() => setPaused(!paused)} state={state} />
+        <Scene name={name} alt={alt} active paused={paused || !visible} onPause={() => setPaused(!paused)} state={state} />
         {overlay}
       </div>
       <figcaption className="flex flex-wrap items-center gap-x-5 gap-y-3 p-4 text-[#001F3F] dark:text-[#e8e8f0]">

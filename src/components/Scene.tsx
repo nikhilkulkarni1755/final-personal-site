@@ -10,8 +10,6 @@ interface SceneProps {
   alt: string;
   /** Which part stays in view when the box is narrower than the picture: 0 is the left edge, 1 the right */
   focus?: number;
-  /** Show the whole picture, in a box of its own shape, instead of filling the box with big pixels */
-  fit?: boolean;
   active: boolean;
   paused: boolean;
   onPause: () => void;
@@ -20,7 +18,7 @@ interface SceneProps {
 }
 
 /** A pixel-art picture: the still first, then the moving version once the page has loaded. */
-const Scene = ({ name, alt, focus = 0.5, fit, active, paused, onPause, state }: SceneProps) => {
+const Scene = ({ name, alt, focus = 0.5, active, paused, onPause, state }: SceneProps) => {
   const box = useRef<HTMLDivElement>(null);
   const worker = useRef<Worker>(null);
   const latest = useRef({ paused, state });
@@ -32,25 +30,12 @@ const Scene = ({ name, alt, focus = 0.5, fit, active, paused, onPause, state }: 
 
   useEffect(() => {
     if (!active || !('transferControlToOffscreen' in HTMLCanvasElement.prototype)) return;
-    const parent = box.current!;
     const canvas = document.createElement('canvas');
     canvas.width = WIDTH;
     canvas.height = HEIGHT;
 
-    // Scale by a whole number of screen pixels, so every art pixel is the same size
-    const resize = new ResizeObserver(() => {
-      const { clientWidth, clientHeight } = parent;
-      const scale =
-        Math.ceil(Math.max(clientWidth / WIDTH, clientHeight / HEIGHT) * devicePixelRatio - 0.02) / devicePixelRatio;
-      canvas.style.width = `${WIDTH * scale}px`;
-      canvas.style.left = `${Math.round((clientWidth - WIDTH * scale) * focus)}px`;
-      canvas.style.top = `${Math.round((clientHeight - HEIGHT * scale) * 0.55)}px`;
-    });
-
     const start = () => {
-      parent.append(canvas);
-      if (fit) canvas.style.cssText = 'inset: 0; width: 100%; image-rendering: auto';
-      else resize.observe(parent);
+      box.current!.append(canvas);
       worker.current = new Worker(new URL('../scenes/worker.js', import.meta.url), { type: 'module' });
       worker.current.onmessage = () => canvas.classList.add('ready');
       const offscreen = canvas.transferControlToOffscreen();
@@ -61,15 +46,14 @@ const Scene = ({ name, alt, focus = 0.5, fit, active, paused, onPause, state }: 
 
     return () => {
       removeEventListener('load', start);
-      resize.disconnect();
       worker.current?.terminate();
       worker.current = null;
       canvas.remove();
     };
-  }, [active, name, focus, fit]);
+  }, [active, name]);
 
   return (
-    <div ref={box} className="scene">
+    <div ref={box} className="scene" style={{ objectPosition: `${focus * 100}% 55%` }}>
       <img
         src={stills[`../assets/scenes/${name}.webp`]}
         alt={alt}
@@ -77,7 +61,6 @@ const Scene = ({ name, alt, focus = 0.5, fit, active, paused, onPause, state }: 
         height={HEIGHT}
         loading={active ? 'eager' : 'lazy'}
         draggable={false}
-        style={{ objectPosition: `${focus * 100}% 55%` }}
       />
       <button onClick={onPause} aria-label={paused ? 'Play picture' : 'Pause picture'}>
         {paused ? <><Play /> Play</> : <Pause />}
