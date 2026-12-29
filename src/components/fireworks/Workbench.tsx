@@ -100,7 +100,7 @@ const Workbench = ({
             placeholder={promptPlaceholder}
             disabled={!promptEnabled}
             className="min-w-64 flex-1 animate-prompt-glow rounded-lg border border-[#001F3F]/15 bg-white px-3 py-1.5 text-[12px]
-                       text-[#001F3F] placeholder:text-[#001F3F]/35 disabled:opacity-50
+                       text-[#001F3F] placeholder:text-[#001F3F]/70 disabled:opacity-50
                        dark:border-white/15 dark:bg-white/5 dark:text-white dark:placeholder:text-white/30"
           />
           <button
@@ -116,7 +116,7 @@ const Workbench = ({
               className={`flex w-full flex-wrap items-center gap-2 text-[10px] ${
                 promptResult.startsWith('out of scope')
                   ? 'text-[#C2670A] dark:text-[#C87A16]'
-                  : 'text-[#001F3F]/55 dark:text-white/50'
+                  : 'text-[#001F3F]/70 dark:text-white/60'
               }`}
             >
               {promptResult}
@@ -134,7 +134,7 @@ const Workbench = ({
                 ))}
             </span>
           ) : (
-            promptNote && <span className="w-full text-[10px] text-[#001F3F]/45 dark:text-white/40">{promptNote}</span>
+            promptNote && <span className="w-full text-[10px] text-[#001F3F]/70 dark:text-white/60">{promptNote}</span>
           )}
         </form>
 
@@ -147,7 +147,7 @@ const Workbench = ({
               href={GRAFANA_URL}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-1 text-[#001F3F]/55 underline-offset-2 hover:underline dark:text-white/50"
+              className="flex items-center gap-1 text-[#001F3F]/70 underline-offset-2 hover:underline dark:text-white/60"
             >
               <Activity className="h-3 w-3" /> live metrics
             </a>
@@ -169,7 +169,7 @@ const Workbench = ({
         className={`flex flex-wrap items-baseline gap-x-2 gap-y-1 border-b px-3 py-2 text-[11px] ${
           prefixDiverged
             ? 'border-[#C2670A]/30 bg-[#C2670A]/[0.07] text-[#001F3F]/80 dark:border-[#C87A16]/30 dark:bg-[#C87A16]/[0.09] dark:text-white/75'
-            : 'border-[#001F3F]/10 bg-[#001F3F]/[0.02] text-[#001F3F]/60 dark:border-white/10 dark:bg-white/[0.03] dark:text-white/55'
+            : 'border-[#001F3F]/10 bg-[#001F3F]/[0.02] text-[#001F3F]/70 dark:border-white/10 dark:bg-white/[0.03] dark:text-white/55'
         }`}
       >
         {prefixDiverged ? (
@@ -203,13 +203,13 @@ const Workbench = ({
               <button
                 type="button"
                 onClick={() => setDiffPref(!showDiff)}
-                className="rounded px-1.5 py-0.5 text-[10px] text-[#001F3F]/55 hover:bg-[#001F3F]/[0.06] dark:text-white/50 dark:hover:bg-white/[0.08]"
+                className="rounded px-1.5 py-0.5 text-[10px] text-[#001F3F]/70 hover:bg-[#001F3F]/[0.06] dark:text-white/60 dark:hover:bg-white/[0.08]"
               >
                 {showDiff ? 'show file' : 'show diff'}
               </button>
             )}
             {!streaming && !showDiff && (
-              <span className="hidden text-[10px] text-[#001F3F]/35 sm:inline dark:text-white/30">
+              <span className="hidden text-[10px] text-[#001F3F]/70 sm:inline dark:text-white/60">
                 editable — try changing a colour
               </span>
             )}
@@ -222,7 +222,7 @@ const Workbench = ({
                   className={`rounded px-2 py-0.5 text-[11px] ${
                     pane === value
                       ? 'bg-[#001F3F]/10 font-medium text-[#001F3F] dark:bg-white/15 dark:text-white'
-                      : 'text-[#001F3F]/50 dark:text-white/45'
+                      : 'text-[#001F3F]/70 dark:text-white/60'
                   }`}
                 >
                   {value}

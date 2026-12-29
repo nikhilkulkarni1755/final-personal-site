@@ -35,13 +35,13 @@ const CriteriaEvidence = ({ find }: CriteriaEvidenceProps) => {
           <div key={criterion} className="text-sm">
             <dt className="font-semibold text-[#001F3F] dark:text-white">
               {CRITERION_LABELS[criterion]}
-              <span className="ml-2 font-normal text-[#001F3F]/60 dark:text-white/60">
+              <span className="ml-2 font-normal text-[#001F3F]/70 dark:text-white/60">
                 {SCORE_LABELS[score]}
               </span>
             </dt>
             <dd className="mt-1 space-y-1.5">
               {citations.length === 0 && (
-                <span className="text-[#001F3F]/50 dark:text-white/50">No citation on file</span>
+                <span className="text-[#001F3F]/70 dark:text-white/60">No citation on file</span>
               )}
               {citations.map((citation, i) => (
                 <div key={i} className="text-[#001F3F]/70 dark:text-white/70">

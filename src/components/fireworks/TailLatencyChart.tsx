@@ -45,7 +45,7 @@ const TailLatencyChart = ({ disaggregated, colocated }: TailLatencyChartProps) =
     .filter((row): row is NonNullable<typeof row> => row !== null);
 
   if (rows.length < 2) {
-    return <p className="py-12 text-center text-sm text-[#001F3F]/40 dark:text-white/40">Need both modes to compare tails.</p>;
+    return <p className="py-12 text-center text-sm text-[#001F3F]/70 dark:text-white/60">Need both modes to compare tails.</p>;
   }
 
   const maxValue = Math.max(...rows.map((row) => row.p99)) * 1.1;
@@ -97,7 +97,7 @@ const TailLatencyChart = ({ disaggregated, colocated }: TailLatencyChartProps) =
         ))}
       </svg>
 
-      <figcaption className="mt-1 text-[11px] text-[#001F3F]/55 dark:text-white/50">
+      <figcaption className="mt-1 text-[11px] text-[#001F3F]/70 dark:text-white/60">
         {rows[0].count} concurrent requests, no shared prefix — the case disaggregation exists for. It lost
         both the median and the tail. Eight requests on two H100s never generates the phase contention the split
         is meant to resolve, so it only pays the cost.

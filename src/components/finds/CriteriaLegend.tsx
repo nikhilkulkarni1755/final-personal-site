@@ -34,13 +34,13 @@ const CriteriaLegend = () => (
     {CRITERIA_COPY.map(({ icon: Icon, label, detail }) => (
       <div
         key={label}
-        className="flex items-start gap-3 p-4 rounded-lg border border-[#001F3F]/10 dark:border-white/10 bg-white/50 dark:bg-[#001F3F]/30"
+        className="p-4 rounded-lg border border-[#001F3F]/10 dark:border-white/10 bg-white/50 dark:bg-[#001F3F]/30"
       >
-        <Icon className="w-5 h-5 mt-0.5 shrink-0 text-[#001F3F] dark:text-white" aria-hidden="true" />
-        <div>
-          <dt className="font-semibold text-[#001F3F] dark:text-white">{label}</dt>
-          <dd className="text-sm text-[#001F3F]/70 dark:text-white/70 mt-1">{detail}</dd>
-        </div>
+        <dt className="flex gap-3 font-semibold text-[#001F3F] dark:text-white">
+          <Icon className="w-5 h-5 mt-0.5 shrink-0" aria-hidden="true" />
+          {label}
+        </dt>
+        <dd className="ml-8 text-sm text-[#001F3F]/70 dark:text-white/70 mt-1">{detail}</dd>
       </div>
     ))}
   </dl>

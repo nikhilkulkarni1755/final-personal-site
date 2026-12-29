@@ -30,12 +30,12 @@ const RunBadge = ({ run }: { run: CaptureRun }) => {
         {synthetic ? (
           <AlertTriangle className="h-4 w-4 shrink-0 text-[#C2670A] dark:text-[#C87A16]" />
         ) : (
-          <Cpu className="h-4 w-4 shrink-0 text-[#001F3F]/50 dark:text-white/50" />
+          <Cpu className="h-4 w-4 shrink-0 text-[#001F3F]/70 dark:text-white/60" />
         )}
         <span className="font-semibold text-[#001F3F] dark:text-white">
           {synthetic ? 'Placeholder data — not a measurement' : 'Measured'}
         </span>
-        <span className="truncate text-[#001F3F]/55 dark:text-white/50">
+        <span className="truncate text-[#001F3F]/70 dark:text-white/60">
           {run.rig.label} · {run.rig.gpus}× {run.rig.gpu_model} · {run.model.id.split('/').pop()} · {run.mode}
         </span>
         <ChevronDown className={`ml-auto h-4 w-4 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
@@ -58,14 +58,14 @@ const RunBadge = ({ run }: { run: CaptureRun }) => {
               ['cost', run.rig.usd_per_hour ? `$${run.rig.usd_per_hour.toFixed(2)}/hr` : '—'],
             ].map(([label, value]) => (
               <div key={label}>
-                <dt className="text-[10px] uppercase tracking-wide text-[#001F3F]/40 dark:text-white/35">{label}</dt>
+                <dt className="text-[10px] uppercase tracking-wide text-[#001F3F]/70 dark:text-white/60">{label}</dt>
                 <dd className="truncate font-mono text-[11px] text-[#001F3F]/80 dark:text-white/75">{value}</dd>
               </div>
             ))}
           </dl>
 
           <div>
-            <p className="mb-1 text-[10px] uppercase tracking-wide text-[#001F3F]/40 dark:text-white/35">
+            <p className="mb-1 text-[10px] uppercase tracking-wide text-[#001F3F]/70 dark:text-white/60">
               launched with
             </p>
             <div className="space-y-1">
@@ -74,7 +74,7 @@ const RunBadge = ({ run }: { run: CaptureRun }) => {
                   key={process}
                   className="overflow-x-auto rounded bg-[#001F3F]/[0.05] p-2 font-mono text-[10px] leading-relaxed text-[#001F3F]/75 dark:bg-black/30 dark:text-white/70"
                 >
-                  <span className="text-[#001F3F]/40 dark:text-white/40">{process}$ </span>
+                  <span className="text-[#001F3F]/70 dark:text-white/60">{process}$ </span>
                   {argv.join(' ')}
                 </pre>
               ))}

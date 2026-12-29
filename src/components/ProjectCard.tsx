@@ -72,9 +72,9 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
 
       {/* Content */}
       <div className={`w-full ${hasVideo ? 'lg:w-1/2' : ''} space-y-4`}>
-        <h3 className="text-2xl sm:text-3xl font-bold text-[#001F3F] dark:text-white">
+        <h2 className="text-2xl sm:text-3xl font-bold text-[#001F3F] dark:text-white">
           {project.title}
-        </h3>
+        </h2>
         <p className="text-[#001F3F]/70 dark:text-white/70 text-base sm:text-lg">
           {project.description}
         </p>

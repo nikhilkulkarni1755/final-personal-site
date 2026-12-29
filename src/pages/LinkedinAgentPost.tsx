@@ -14,18 +14,18 @@ const MathBlock = ({ label, variant = 'purple', children }: { label: string; var
   const borderColors = { purple: 'border-l-[#7c6aff]', green: 'border-l-[#6affe0]', pink: 'border-l-[#ff6a9a]', yellow: 'border-l-[#ffc96a]' };
   const labelBgs = { purple: 'bg-[#7c6aff]', green: 'bg-[#6affe0]', pink: 'bg-[#ff6a9a]', yellow: 'bg-[#ffc96a]' };
   return (
-    <div className={`relative bg-[#f0f0f8] dark:bg-[#10101a] border border-[#d0d0e0] dark:border-[#2a2a45] border-l-[3px] ${borderColors[variant]} rounded-lg p-6 my-6 font-['DM_Mono',monospace] text-[0.9rem] overflow-x-auto`}>
+    <div tabIndex={0} className={`relative bg-[#f0f0f8] dark:bg-[#10101a] border border-[#d0d0e0] dark:border-[#2a2a45] border-l-[3px] ${borderColors[variant]} rounded-lg p-6 my-6 font-['DM_Mono',monospace] text-[0.9rem] overflow-x-auto`}>
       <span className={`absolute -top-px right-3 text-[0.6rem] tracking-[0.15em] uppercase ${labelBgs[variant]} text-black px-2 py-0.5 rounded-b font-medium`}>{label}</span>
-      <pre className="whitespace-pre text-[#001F3F] dark:text-[#e8e8f0] overflow-x-auto">{children}</pre>
+      <pre tabIndex={0} className="whitespace-pre text-[#001F3F] dark:text-[#e8e8f0] overflow-x-auto">{children}</pre>
     </div>
   );
 };
 
 const Callout = ({ type, children }: { type: 'insight' | 'warning' | 'gpu'; children: React.ReactNode }) => {
   const styles = {
-    insight: { bg: 'bg-[#7c6aff]/5 dark:bg-[#7c6aff]/[0.08]', border: 'border-[#7c6aff]', prefix: '◆ Insight — ', color: 'text-[#7c6aff]' },
-    warning: { bg: 'bg-[#ff6a9a]/5 dark:bg-[#ff6a9a]/[0.08]', border: 'border-[#ff6a9a]', prefix: '⚡ Lesson — ', color: 'text-[#ff6a9a]' },
-    gpu: { bg: 'bg-[#6affe0]/5 dark:bg-[#6affe0]/[0.08]', border: 'border-[#6affe0]', prefix: '✓ Result — ', color: 'text-[#6affe0]' },
+    insight: { bg: 'bg-[#7c6aff]/5 dark:bg-[#7c6aff]/[0.08]', border: 'border-[#7c6aff]', prefix: '◆ Insight — ', color: 'text-[#5540cc] dark:text-[#a99eff]' },
+    warning: { bg: 'bg-[#ff6a9a]/5 dark:bg-[#ff6a9a]/[0.08]', border: 'border-[#ff6a9a]', prefix: '⚡ Lesson — ', color: 'text-[#b81f56] dark:text-[#ff6a9a]' },
+    gpu: { bg: 'bg-[#6affe0]/5 dark:bg-[#6affe0]/[0.08]', border: 'border-[#6affe0]', prefix: '✓ Result — ', color: 'text-[#2c6a5c] dark:text-[#6affe0]' },
   };
   const s = styles[type];
   return (
@@ -37,7 +37,7 @@ const Callout = ({ type, children }: { type: 'insight' | 'warning' | 'gpu'; chil
 };
 
 const SectionTag = ({ children }: { children: React.ReactNode }) => (
-  <div className="font-['DM_Mono',monospace] text-[0.65rem] tracking-[0.3em] uppercase text-[#7c6aff] mb-4 flex items-center gap-3">
+  <div className="font-['DM_Mono',monospace] text-[0.65rem] tracking-[0.3em] uppercase text-[#5540cc] dark:text-[#a99eff] mb-4 flex items-center gap-3">
     {children}
     <span className="flex-1 h-px bg-gradient-to-r from-[#7c6aff] to-transparent opacity-30" />
   </div>
@@ -52,7 +52,7 @@ const Lead = ({ children }: { children: React.ReactNode }) => (
 );
 
 const P = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-[#4a4a6a] dark:text-[#9090b0] mb-5 text-base leading-relaxed">{children}</p>
+  <p className="text-[#4a4a6a] dark:text-[#9c9cba] mb-5 text-base leading-relaxed">{children}</p>
 );
 
 const Strong = ({ children }: { children: React.ReactNode }) => (
@@ -60,19 +60,19 @@ const Strong = ({ children }: { children: React.ReactNode }) => (
 );
 
 const Em = ({ children }: { children: React.ReactNode }) => (
-  <em className="text-[#7c6aff] not-italic font-medium">{children}</em>
+  <em className="text-[#5540cc] dark:text-[#a99eff] not-italic font-medium">{children}</em>
 );
 
 const UL = ({ children }: { children: React.ReactNode }) => (
-  <ul className="list-disc ml-6 mb-5 space-y-2 text-[#4a4a6a] dark:text-[#9090b0] text-base leading-relaxed marker:text-[#7c6aff]">{children}</ul>
+  <ul className="list-disc ml-6 mb-5 space-y-2 text-[#4a4a6a] dark:text-[#9c9cba] text-base leading-relaxed marker:text-[#7c6aff]">{children}</ul>
 );
 
 const OL = ({ children }: { children: React.ReactNode }) => (
-  <ol className="list-decimal ml-6 mb-5 space-y-3 text-[#4a4a6a] dark:text-[#9090b0] text-base leading-relaxed marker:text-[#7c6aff] marker:font-['DM_Mono',monospace]">{children}</ol>
+  <ol className="list-decimal ml-6 mb-5 space-y-3 text-[#4a4a6a] dark:text-[#9c9cba] text-base leading-relaxed marker:text-[#7c6aff] marker:font-['DM_Mono',monospace]">{children}</ol>
 );
 
 const Code = ({ children }: { children: React.ReactNode }) => (
-  <code className="font-['DM_Mono',monospace] text-[0.85em] px-1.5 py-0.5 rounded bg-[#7c6aff]/10 text-[#7c6aff] border border-[#7c6aff]/20">{children}</code>
+  <code className="font-['DM_Mono',monospace] text-[0.85em] px-1.5 py-0.5 rounded bg-[#7c6aff]/10 text-[#5540cc] dark:text-[#a99eff] border border-[#7c6aff]/20">{children}</code>
 );
 
 const FlowDiagram = ({ children, vertical }: { children: React.ReactNode; vertical?: boolean }) => (
@@ -83,11 +83,11 @@ const FlowDiagram = ({ children, vertical }: { children: React.ReactNode; vertic
 
 const FlowBox = ({ variant, children }: { variant?: 'hi' | 'hi2' | 'hi3'; children: React.ReactNode }) => {
   const variants: Record<string, string> = {
-    hi: 'border-[#7c6aff] text-[#7c6aff] bg-[#7c6aff]/[0.15]',
-    hi2: 'border-[#6affe0] text-[#5a9a8a] dark:text-[#6affe0] bg-[#6affe0]/[0.08]',
-    hi3: 'border-[#ffc96a] text-[#b8860b] dark:text-[#ffc96a] bg-[#ffc96a]/[0.08]',
+    hi: 'border-[#7c6aff] text-[#5540cc] dark:text-[#a99eff] bg-[#7c6aff]/[0.15]',
+    hi2: 'border-[#6affe0] text-[#2c6a5c] dark:text-[#6affe0] bg-[#6affe0]/[0.08]',
+    hi3: 'border-[#ffc96a] text-[#7d5a00] dark:text-[#ffc96a] bg-[#ffc96a]/[0.08]',
   };
-  const defaultStyle = 'border-[#d0d0e0] dark:border-[#2a2a45] bg-[#f8f8fc] dark:bg-[#16162a] text-[#6a6a8a] dark:text-[#9090b0]';
+  const defaultStyle = 'border-[#d0d0e0] dark:border-[#2a2a45] bg-[#f8f8fc] dark:bg-[#16162a] text-[#5a5a78] dark:text-[#9c9cba]';
   return (
     <div className={`px-4 py-2 border rounded-md font-['DM_Mono',monospace] text-[0.75rem] text-center ${variant ? variants[variant] : defaultStyle}`}>
       {children}
@@ -96,16 +96,16 @@ const FlowBox = ({ variant, children }: { variant?: 'hi' | 'hi2' | 'hi3'; childr
 };
 
 const FlowArrow = ({ vertical }: { vertical?: boolean }) => (
-  <span className="text-[#6a6a8a] dark:text-[#9090b0] text-base text-center">{vertical ? '↓' : '→'}</span>
+  <span className="text-[#5a5a78] dark:text-[#9c9cba] text-base text-center">{vertical ? '↓' : '→'}</span>
 );
 
 const CompareTable = ({ headers, rows }: { headers: string[]; rows: string[][] }) => (
-  <div className="overflow-x-auto my-6">
+  <div tabIndex={0} className="overflow-x-auto my-6">
     <table className="w-full border-collapse text-[0.9rem]">
       <thead>
         <tr>
           {headers.map(h => (
-            <th key={h} className="font-['DM_Mono',monospace] text-[0.7rem] tracking-[0.15em] uppercase p-3 text-left bg-[#f0f0f8] dark:bg-[#10101a] border-b-2 border-[#d0d0e0] dark:border-[#2a2a45] text-[#7c6aff]">{h}</th>
+            <th key={h} className="font-['DM_Mono',monospace] text-[0.7rem] tracking-[0.15em] uppercase p-3 text-left bg-[#f0f0f8] dark:bg-[#10101a] border-b-2 border-[#d0d0e0] dark:border-[#2a2a45] text-[#5540cc] dark:text-[#a99eff]">{h}</th>
           ))}
         </tr>
       </thead>
@@ -113,7 +113,7 @@ const CompareTable = ({ headers, rows }: { headers: string[]; rows: string[][] }
         {rows.map((row, i) => (
           <tr key={i} className="hover:bg-[#f4f4fa] dark:hover:bg-[#10101a]">
             {row.map((cell, j) => (
-              <td key={j} className={`p-3 border-b border-[#d0d0e0] dark:border-[#2a2a45] align-top ${j === 0 ? 'text-[#001F3F] dark:text-[#e8e8f0] font-medium' : 'text-[#6a6a8a] dark:text-[#9090b0]'}`}>{cell}</td>
+              <td key={j} className={`p-3 border-b border-[#d0d0e0] dark:border-[#2a2a45] align-top ${j === 0 ? 'text-[#001F3F] dark:text-[#e8e8f0] font-medium' : 'text-[#5a5a78] dark:text-[#9c9cba]'}`}>{cell}</td>
             ))}
           </tr>
         ))}
@@ -167,8 +167,8 @@ const PipelineAnimation = () => {
   return (
     <div className="bg-[#f0f0f8] dark:bg-[#10101a] border border-[#d0d0e0] dark:border-[#2a2a45] rounded-xl overflow-hidden my-8">
       <div className="bg-[#e8e8f0] dark:bg-[#16162a] px-6 py-4 border-b border-[#d0d0e0] dark:border-[#2a2a45] flex items-center justify-between">
-        <span className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.15em] uppercase text-[#7c6aff]">Interactive · 7-Stage Pipeline</span>
-        <button onClick={runAnim} className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.1em] uppercase px-5 py-2 border border-[#7c6aff] rounded-md bg-transparent text-[#7c6aff] cursor-pointer hover:bg-[#7c6aff]/[0.15] transition-all">{btnText}</button>
+        <span className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.15em] uppercase text-[#5540cc] dark:text-[#a99eff]">Interactive · 7-Stage Pipeline</span>
+        <button onClick={runAnim} className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.1em] uppercase px-5 py-2 border border-[#7c6aff] rounded-md bg-transparent text-[#5540cc] dark:text-[#a99eff] cursor-pointer hover:bg-[#7c6aff]/[0.15] transition-all">{btnText}</button>
       </div>
       <div className="p-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
@@ -181,17 +181,17 @@ const PipelineAnimation = () => {
             else cls += 'border-[#d0d0e0] dark:border-[#2a2a45] bg-[#f8f8fc] dark:bg-[#0d0d18]';
             return (
               <div key={s.id} className={cls}>
-                <div className={`font-['DM_Mono',monospace] text-[0.7rem] tracking-[0.1em] uppercase mb-1 ${isActive ? 'text-[#7c6aff]' : isDone ? 'text-[#5a9a8a] dark:text-[#6affe0]' : 'text-[#9a9ab0] dark:text-[#505070]'}`}>
+                <div className={`font-['DM_Mono',monospace] text-[0.7rem] tracking-[0.1em] uppercase mb-1 ${isActive ? 'text-[#5540cc] dark:text-[#a99eff]' : isDone ? 'text-[#2c6a5c] dark:text-[#6affe0]' : 'text-[#5a5a78] dark:text-[#9c9cba]'}`}>
                   {s.label}
                 </div>
-                <div className="font-['DM_Sans',sans-serif] text-[0.72rem] text-[#6a6a8a] dark:text-[#9090b0] leading-snug">
+                <div className="font-['DM_Sans',sans-serif] text-[0.72rem] text-[#5a5a78] dark:text-[#9c9cba] leading-snug">
                   {s.desc}
                 </div>
               </div>
             );
           })}
         </div>
-        <div className="font-['DM_Mono',monospace] text-[0.78rem] text-[#6a6a8a] dark:text-[#9090b0] text-center min-h-[2.5rem] mt-5 px-2">{caption}</div>
+        <div className="font-['DM_Mono',monospace] text-[0.78rem] text-[#5a5a78] dark:text-[#9c9cba] text-center min-h-[2.5rem] mt-5 px-2">{caption}</div>
       </div>
     </div>
   );
@@ -202,10 +202,10 @@ const PipelineAnimation = () => {
 type ReplyPhase = 'idle' | 'incoming' | 'webhook' | 'drafting' | 'notify' | 'decide_w' | 'rewrite' | 'notify2' | 'decide_w2' | 'rewrite2' | 'notify3' | 'decide_a' | 'sending' | 'done';
 
 const REPLY_PALETTES = {
-  purple: { active: 'border-[#7c6aff] bg-[#7c6aff]/[0.18] shadow-[0_0_10px_rgba(124,106,255,0.4)] text-[#7c6aff]', done: 'border-[#6affe0] bg-[#6affe0]/[0.10] text-[#5a9a8a] dark:text-[#6affe0]' },
-  pink:   { active: 'border-[#ff6a9a] bg-[#ff6a9a]/[0.18] shadow-[0_0_10px_rgba(255,106,154,0.4)] text-[#ff6a9a]', done: 'border-[#6affe0] bg-[#6affe0]/[0.10] text-[#5a9a8a] dark:text-[#6affe0]' },
-  teal:   { active: 'border-[#6affe0] bg-[#6affe0]/[0.18] shadow-[0_0_10px_rgba(106,255,224,0.4)] text-[#5a9a8a] dark:text-[#6affe0]', done: 'border-[#6affe0] bg-[#6affe0]/[0.10] text-[#5a9a8a] dark:text-[#6affe0]' },
-  yellow: { active: 'border-[#ffc96a] bg-[#ffc96a]/[0.18] shadow-[0_0_10px_rgba(255,201,106,0.4)] text-[#b8860b] dark:text-[#ffc96a]', done: 'border-[#6affe0] bg-[#6affe0]/[0.10] text-[#5a9a8a] dark:text-[#6affe0]' },
+  purple: { active: 'border-[#7c6aff] bg-[#7c6aff]/[0.18] shadow-[0_0_10px_rgba(124,106,255,0.4)] text-[#5540cc] dark:text-[#a99eff]', done: 'border-[#6affe0] bg-[#6affe0]/[0.10] text-[#2c6a5c] dark:text-[#6affe0]' },
+  pink:   { active: 'border-[#ff6a9a] bg-[#ff6a9a]/[0.18] shadow-[0_0_10px_rgba(255,106,154,0.4)] text-[#b81f56] dark:text-[#ff6a9a]', done: 'border-[#6affe0] bg-[#6affe0]/[0.10] text-[#2c6a5c] dark:text-[#6affe0]' },
+  teal:   { active: 'border-[#6affe0] bg-[#6affe0]/[0.18] shadow-[0_0_10px_rgba(106,255,224,0.4)] text-[#2c6a5c] dark:text-[#6affe0]', done: 'border-[#6affe0] bg-[#6affe0]/[0.10] text-[#2c6a5c] dark:text-[#6affe0]' },
+  yellow: { active: 'border-[#ffc96a] bg-[#ffc96a]/[0.18] shadow-[0_0_10px_rgba(255,201,106,0.4)] text-[#7d5a00] dark:text-[#ffc96a]', done: 'border-[#6affe0] bg-[#6affe0]/[0.10] text-[#2c6a5c] dark:text-[#6affe0]' },
 } as const;
 
 const ReplyBox = ({ active, done, label, sub, accent = 'purple' }: { active?: boolean; done?: boolean; label: string; sub?: string; accent?: keyof typeof REPLY_PALETTES }) => {
@@ -213,17 +213,17 @@ const ReplyBox = ({ active, done, label, sub, accent = 'purple' }: { active?: bo
   let cls = 'rounded-lg border px-3 py-3 transition-all duration-300 text-center font-["DM_Mono",monospace] text-[0.72rem] ';
   if (active) cls += p.active;
   else if (done) cls += p.done;
-  else cls += 'border-[#d0d0e0] dark:border-[#2a2a45] bg-[#f8f8fc] dark:bg-[#0d0d18] text-[#9a9ab0] dark:text-[#505070]';
+  else cls += 'border-[#d0d0e0] dark:border-[#2a2a45] bg-[#f8f8fc] dark:bg-[#0d0d18] text-[#5a5a78] dark:text-[#9c9cba]';
   return (
     <div className={cls}>
       <div className="leading-tight">{label}</div>
-      {sub && <div className="text-[0.6rem] mt-1 opacity-70 font-['DM_Sans',sans-serif]">{sub}</div>}
+      {sub && <div className="text-[0.6rem] mt-1 font-['DM_Sans',sans-serif]">{sub}</div>}
     </div>
   );
 };
 
 const ReplyArr = ({ on, dir = 'down' }: { on?: boolean; dir?: 'down' | 'up' | 'right' }) => (
-  <div className={`flex justify-center text-base transition-colors ${on ? 'text-[#7c6aff]' : 'text-[#6a6a8a] dark:text-[#9090b0]'}`}>
+  <div className={`flex justify-center text-base transition-colors ${on ? 'text-[#5540cc] dark:text-[#a99eff]' : 'text-[#5a5a78] dark:text-[#9c9cba]'}`}>
     {dir === 'down' ? '↓' : dir === 'up' ? '↑' : '→'}
   </div>
 );
@@ -276,8 +276,8 @@ const ReplyApprovalAnimation = () => {
   return (
     <div className="bg-[#f0f0f8] dark:bg-[#10101a] border border-[#d0d0e0] dark:border-[#2a2a45] rounded-xl overflow-hidden my-8">
       <div className="bg-[#e8e8f0] dark:bg-[#16162a] px-6 py-4 border-b border-[#d0d0e0] dark:border-[#2a2a45] flex items-center justify-between">
-        <span className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.15em] uppercase text-[#ff6a9a]">Interactive · Reply Approval Flow</span>
-        <button onClick={runAnim} className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.1em] uppercase px-5 py-2 border border-[#ff6a9a] rounded-md bg-transparent text-[#ff6a9a] cursor-pointer hover:bg-[#ff6a9a]/[0.15] transition-all">{btnText}</button>
+        <span className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.15em] uppercase text-[#b81f56] dark:text-[#ff6a9a]">Interactive · Reply Approval Flow</span>
+        <button onClick={runAnim} className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.1em] uppercase px-5 py-2 border border-[#ff6a9a] rounded-md bg-transparent text-[#b81f56] dark:text-[#ff6a9a] cursor-pointer hover:bg-[#ff6a9a]/[0.15] transition-all">{btnText}</button>
       </div>
 
       <div className="p-6">
@@ -296,25 +296,25 @@ const ReplyApprovalAnimation = () => {
           {/* Right column: decision + send */}
           <div className="space-y-2">
             <div className="rounded-lg border border-[#d0d0e0] dark:border-[#2a2a45] bg-[#f8f8fc] dark:bg-[#0d0d18] p-3">
-              <div className="font-['DM_Mono',monospace] text-[0.65rem] tracking-[0.15em] uppercase text-[#6a6a8a] dark:text-[#9090b0] mb-2">My email reply (a / e / w)</div>
+              <div className="font-['DM_Mono',monospace] text-[0.65rem] tracking-[0.15em] uppercase text-[#5a5a78] dark:text-[#9c9cba] mb-2">My email reply (a / e / w)</div>
               <div className="grid grid-cols-3 gap-2">
-                <div className={`text-center font-['DM_Mono',monospace] text-[0.75rem] py-2 rounded border transition-all ${decision === 'a' && isOn('decide_a') ? 'border-[#6affe0] bg-[#6affe0]/[0.18] text-[#5a9a8a] dark:text-[#6affe0] shadow-[0_0_8px_rgba(106,255,224,0.4)]' : 'border-[#d0d0e0] dark:border-[#2a2a45] text-[#9a9ab0] dark:text-[#505070]'}`}>
-                  a<div className="text-[0.55rem] opacity-70">approve</div>
+                <div className={`text-center font-['DM_Mono',monospace] text-[0.75rem] py-2 rounded border transition-all ${decision === 'a' && isOn('decide_a') ? 'border-[#6affe0] bg-[#6affe0]/[0.18] text-[#2c6a5c] dark:text-[#6affe0] shadow-[0_0_8px_rgba(106,255,224,0.4)]' : 'border-[#d0d0e0] dark:border-[#2a2a45] text-[#5a5a78] dark:text-[#9c9cba]'}`}>
+                  a<div className="text-[0.55rem]">approve</div>
                 </div>
-                <div className={`text-center font-['DM_Mono',monospace] text-[0.75rem] py-2 rounded border transition-all ${decision === 'e' ? 'border-[#ffc96a] bg-[#ffc96a]/[0.18] text-[#b8860b] dark:text-[#ffc96a] shadow-[0_0_8px_rgba(255,201,106,0.4)]' : 'border-[#d0d0e0] dark:border-[#2a2a45] text-[#9a9ab0] dark:text-[#505070]'}`}>
-                  e<div className="text-[0.55rem] opacity-70">edit</div>
+                <div className={`text-center font-['DM_Mono',monospace] text-[0.75rem] py-2 rounded border transition-all ${decision === 'e' ? 'border-[#ffc96a] bg-[#ffc96a]/[0.18] text-[#7d5a00] dark:text-[#ffc96a] shadow-[0_0_8px_rgba(255,201,106,0.4)]' : 'border-[#d0d0e0] dark:border-[#2a2a45] text-[#5a5a78] dark:text-[#9c9cba]'}`}>
+                  e<div className="text-[0.55rem]">edit</div>
                 </div>
-                <div className={`text-center font-['DM_Mono',monospace] text-[0.75rem] py-2 rounded border transition-all ${decision === 'w' && isOn('decide_w','decide_w2') ? 'border-[#7c6aff] bg-[#7c6aff]/[0.18] text-[#7c6aff] shadow-[0_0_8px_rgba(124,106,255,0.4)]' : 'border-[#d0d0e0] dark:border-[#2a2a45] text-[#9a9ab0] dark:text-[#505070]'}`}>
-                  w<div className="text-[0.55rem] opacity-70">rewrite</div>
+                <div className={`text-center font-['DM_Mono',monospace] text-[0.75rem] py-2 rounded border transition-all ${decision === 'w' && isOn('decide_w','decide_w2') ? 'border-[#7c6aff] bg-[#7c6aff]/[0.18] text-[#5540cc] dark:text-[#a99eff] shadow-[0_0_8px_rgba(124,106,255,0.4)]' : 'border-[#d0d0e0] dark:border-[#2a2a45] text-[#5a5a78] dark:text-[#9c9cba]'}`}>
+                  w<div className="text-[0.55rem]">rewrite</div>
                 </div>
               </div>
-              <div className="text-[0.6rem] text-[#6a6a8a] dark:text-[#9090b0] mt-3 font-['DM_Sans',sans-serif] leading-snug">
-                <span className="font-['DM_Mono',monospace] text-[#7c6aff]">w</span> is recursive — keeps cycling LLM Draft → Notification until I send <span className="font-['DM_Mono',monospace] text-[#6affe0]">a</span> or <span className="font-['DM_Mono',monospace] text-[#ffc96a]">e</span>.
+              <div className="text-[0.6rem] text-[#5a5a78] dark:text-[#9c9cba] mt-3 font-['DM_Sans',sans-serif] leading-snug">
+                <span className="font-['DM_Mono',monospace] text-[#5540cc] dark:text-[#a99eff]">w</span> is recursive — keeps cycling LLM Draft → Notification until I send <span className="font-['DM_Mono',monospace] text-[#2c6a5c] dark:text-[#6affe0]">a</span> or <span className="font-['DM_Mono',monospace] text-[#7d5a00]">e</span>.
               </div>
             </div>
 
             <div className="flex justify-center">
-              <span className={`text-base ${isOn('decide_w','decide_w2','rewrite','rewrite2') ? 'text-[#7c6aff]' : 'text-[#6a6a8a] dark:text-[#9090b0]'}`}>↺ rewrite loop</span>
+              <span className={`text-base ${isOn('decide_w','decide_w2','rewrite','rewrite2') ? 'text-[#5540cc] dark:text-[#a99eff]' : 'text-[#5a5a78] dark:text-[#9c9cba]'}`}>↺ rewrite loop</span>
             </div>
 
             <ReplyBox active={isOn('sending')} done={isOn('done')} label="LinkedIn DM send" sub="send approved reply" accent="teal" />
@@ -323,7 +323,7 @@ const ReplyApprovalAnimation = () => {
           </div>
         </div>
 
-        <div className="font-['DM_Mono',monospace] text-[0.78rem] text-[#6a6a8a] dark:text-[#9090b0] text-center min-h-[2.5rem] mt-6 px-2">{caption}</div>
+        <div className="font-['DM_Mono',monospace] text-[0.78rem] text-[#5a5a78] dark:text-[#9c9cba] text-center min-h-[2.5rem] mt-6 px-2">{caption}</div>
       </div>
     </div>
   );
@@ -359,7 +359,7 @@ const LinkedinAgentPost = () => {
 
         {/* Header */}
         <motion.header initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mb-12 space-y-6">
-          <div className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.25em] uppercase text-[#7c6aff] px-4 py-1.5 border border-[#7c6aff]/30 rounded-full bg-[#7c6aff]/[0.08] inline-block">
+          <div className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.25em] uppercase text-[#5540cc] dark:text-[#a99eff] px-4 py-1.5 border border-[#7c6aff]/30 rounded-full bg-[#7c6aff]/[0.08] inline-block">
             Engineering Case Study
           </div>
           <h1 className="font-['Playfair_Display',serif] text-[clamp(3rem,8vw,5rem)] font-black leading-none tracking-tight text-[#001F3F] dark:text-white">
@@ -368,8 +368,8 @@ const LinkedinAgentPost = () => {
           <p className="text-lg text-[#001F3F]/70 dark:text-white/70 max-w-2xl leading-relaxed">
             Profile analysis, 6-stage LLM drafting, and reply handling — with me as the final quality gate.
           </p>
-          <p className="text-sm text-[#001F3F]/60 dark:text-white/60">Author: Nikhil Kulkarni</p>
-          <div className="flex flex-wrap items-center gap-4 text-[#001F3F]/60 dark:text-white/60">
+          <p className="text-sm text-[#001F3F]/70 dark:text-white/60">Author: Nikhil Kulkarni</p>
+          <div className="flex flex-wrap items-center gap-4 text-[#001F3F]/70 dark:text-white/60">
             <div className="flex items-center space-x-2"><Calendar className="w-4 h-4" /><span>April 23, 2026</span></div>
             <div className="flex items-center space-x-2"><Clock className="w-4 h-4" /><span>12 min read</span></div>
           </div>
@@ -381,7 +381,7 @@ const LinkedinAgentPost = () => {
           {/* TOC */}
           <div className="flex flex-wrap gap-2 pt-4">
             {TOC_ITEMS.map(item => (
-              <a key={item.id} href={`#${item.id}`} className="font-['DM_Mono',monospace] text-[0.7rem] tracking-wide px-3 py-1.5 border border-[#d0d0e0] dark:border-[#2a2a45] rounded bg-[#f0f0f8] dark:bg-[#10101a] text-[#6a6a8a] dark:text-[#9090b0] no-underline hover:border-[#7c6aff] hover:text-[#7c6aff] hover:bg-[#7c6aff]/[0.15] transition-all">
+              <a key={item.id} href={`#${item.id}`} className="font-['DM_Mono',monospace] text-[0.7rem] tracking-wide px-3 py-1.5 border border-[#d0d0e0] dark:border-[#2a2a45] rounded bg-[#f0f0f8] dark:bg-[#10101a] text-[#5a5a78] dark:text-[#9c9cba] no-underline hover:border-[#7c6aff] hover:text-[#7c6aff] hover:bg-[#7c6aff]/[0.15] transition-all">
                 {item.label}
               </a>
             ))}
@@ -455,19 +455,19 @@ Background Worker
             <Lead>This is where most of the complexity lives. Each connection note goes through six stages. If quality checks fail, the pipeline retries up to three times with feedback from previous failures.</Lead>
 
             <FlowDiagram>
-              <FlowBox variant="hi">Stage 1<div className="text-[0.6rem] text-[#6a6a8a] dark:text-[#9090b0]">Profile Intel</div></FlowBox>
+              <FlowBox variant="hi">Stage 1<div className="text-[0.6rem] text-[#5a5a78] dark:text-[#9c9cba]">Profile Intel</div></FlowBox>
               <FlowArrow />
-              <FlowBox variant="hi">Stage 2<div className="text-[0.6rem] text-[#6a6a8a] dark:text-[#9090b0]">Angle Score</div></FlowBox>
+              <FlowBox variant="hi">Stage 2<div className="text-[0.6rem] text-[#5a5a78] dark:text-[#9c9cba]">Angle Score</div></FlowBox>
               <FlowArrow />
-              <FlowBox variant="hi2">Stage 3<div className="text-[0.6rem] text-[#6a6a8a] dark:text-[#9090b0]">Style Examples</div></FlowBox>
+              <FlowBox variant="hi2">Stage 3<div className="text-[0.6rem] text-[#5a5a78] dark:text-[#9c9cba]">Style Examples</div></FlowBox>
               <FlowArrow />
-              <FlowBox variant="hi3">Stage 4<div className="text-[0.6rem] text-[#6a6a8a] dark:text-[#9090b0]">Constrained Gen</div></FlowBox>
+              <FlowBox variant="hi3">Stage 4<div className="text-[0.6rem] text-[#5a5a78] dark:text-[#9c9cba]">Constrained Gen</div></FlowBox>
               <FlowArrow />
-              <FlowBox>Stage 5<div className="text-[0.6rem] text-[#6a6a8a] dark:text-[#9090b0]">LLM Detection</div></FlowBox>
+              <FlowBox>Stage 5<div className="text-[0.6rem] text-[#5a5a78] dark:text-[#9c9cba]">LLM Detection</div></FlowBox>
               <FlowArrow />
-              <FlowBox>Stage 6<div className="text-[0.6rem] text-[#6a6a8a] dark:text-[#9090b0]">Time Check</div></FlowBox>
+              <FlowBox>Stage 6<div className="text-[0.6rem] text-[#5a5a78] dark:text-[#9c9cba]">Time Check</div></FlowBox>
               <FlowArrow />
-              <FlowBox variant="hi2">✓ Send<div className="text-[0.6rem] text-[#6a6a8a] dark:text-[#9090b0]">or retry → S4</div></FlowBox>
+              <FlowBox variant="hi2">✓ Send<div className="text-[0.6rem] text-[#5a5a78] dark:text-[#9c9cba]">or retry → S4</div></FlowBox>
             </FlowDiagram>
 
             <P><Strong>Stage 1 — Profile Intelligence Extraction.</Strong> LLM reads the full profile and outputs structured JSON: what they're working on, their career trajectory, overlaps with my background, their communication style, and one "resonance anchor" — a concrete detail about their work that becomes the highlight of the message.</P>

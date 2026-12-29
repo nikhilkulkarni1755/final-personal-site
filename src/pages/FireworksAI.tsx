@@ -27,7 +27,7 @@ const Section = ({
     transition={{ duration: 0.5 }}
     className="mb-8"
   >
-    <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#001F3F]/40 dark:text-white/35">
+    <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#001F3F]/70 dark:text-white/60">
       {eyebrow}
     </p>
     <h2 className="mb-2 text-2xl font-bold text-[#001F3F] dark:text-white sm:text-3xl">{title}</h2>

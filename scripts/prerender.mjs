@@ -1,7 +1,7 @@
 // Runs after `vite build`. Writes ready-made HTML for every page in
 // src/data/pages.json and links.json, so text, titles and link previews don't wait for a script.
 // Also writes 404.html (which makes Cloudflare Pages answer unknown addresses
-// with a real 404) and sitemap.xml. Fails if a route is missing something.
+// with a real 404), sitemap.xml and llms.txt. Fails if a route is missing something.
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { render } from '../node_modules/.ssr/entry-server.js';
@@ -91,4 +91,19 @@ ${pages.map((page) => `  <url><loc>${SITE}${page.path}</loc></url>`).join('\n')}
 </urlset>
 `
 );
-console.log(`${pages.length} pages, 404.html and sitemap.xml written`);
+
+// A plain-text guide to the site for AI tools: https://llmstxt.org
+writeFileSync(
+  'dist/llms.txt',
+  `# Nikhil Kulkarni
+
+> ${topics[0].description}
+
+${topics.map((topic) => `## ${topic.name}\n\n${topic.links.map((link) => `- [${link.title}](${new URL(link.url, SITE)}): ${link.text}`).join('\n')}`).join('\n\n')}
+
+## Pages
+
+${pages.map((page) => `- [${page.title}](${SITE}${page.path}): ${page.description}`).join('\n')}
+`
+);
+console.log(`${pages.length} pages, 404.html, sitemap.xml and llms.txt written`);

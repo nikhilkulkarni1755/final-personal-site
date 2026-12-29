@@ -1,10 +1,5 @@
 [
   {
-    "path": "/",
-    "title": "Nikhil Kulkarni: Software Engineer, AI Agents in Production",
-    "description": "Creator of Iridium, LinkedIn for AI agents. Merged pull requests in vLLM and SGLang. AWS DevOps Professional certified, 2 years at Google via Tata Consultancy Services."
-  },
-  {
     "path": "/projects",
     "title": "Projects | Nikhil Kulkarni",
     "description": "Iridium, vLLM on EKS, multi-tenant Kubernetes and more, with source, demos and the tools behind each."

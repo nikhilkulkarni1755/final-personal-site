@@ -44,7 +44,7 @@ const toCsv = (rows: RunRow[]) => {
 
 const RunsTable = ({ rows }: { rows: RunRow[] }) => {
   if (!rows.length) {
-    return <p className="py-8 text-center text-sm text-[#001F3F]/40 dark:text-white/40">No runs yet. The first one appears here as soon as it finishes.</p>;
+    return <p className="py-8 text-center text-sm text-[#001F3F]/70 dark:text-white/60">No runs yet. The first one appears here as soon as it finishes.</p>;
   }
 
   const download = () => {
@@ -56,7 +56,7 @@ const RunsTable = ({ rows }: { rows: RunRow[] }) => {
 
   return (
     <div>
-      <div className="mb-2 flex items-center justify-between text-[11px] text-[#001F3F]/55 dark:text-white/50">
+      <div className="mb-2 flex items-center justify-between text-[11px] text-[#001F3F]/70 dark:text-white/60">
         <span>
           {rows.length.toLocaleString()} run{rows.length === 1 ? '' : 's'}, newest first. Every number is what the gateway measured for that run.
         </span>
@@ -67,7 +67,7 @@ const RunsTable = ({ rows }: { rows: RunRow[] }) => {
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-[11px] tabular-nums">
           <thead>
-            <tr className="border-b border-[#001F3F]/10 text-left text-[10px] uppercase tracking-wide text-[#001F3F]/40 dark:border-white/10 dark:text-white/35">
+            <tr className="border-b border-[#001F3F]/10 text-left text-[10px] uppercase tracking-wide text-[#001F3F]/70 dark:border-white/10 dark:text-white/60">
               {COLUMNS.map(([label, help]) => (
                 <th key={label} title={help} className="whitespace-nowrap px-2 py-1.5 font-semibold">
                   {label}
@@ -80,7 +80,7 @@ const RunsTable = ({ rows }: { rows: RunRow[] }) => {
               const cold = (row.ttft_ms ?? 0) > 5000;
               return (
                 <tr key={row.id} className="group border-b border-[#001F3F]/[0.06] align-top hover:bg-[#001F3F]/[0.03] dark:border-white/[0.06] dark:hover:bg-white/[0.04]">
-                  <td className="whitespace-nowrap px-2 py-1.5 text-[#001F3F]/50 dark:text-white/45">{row.created_at.slice(5, 16).replace('T', ' ')}</td>
+                  <td className="whitespace-nowrap px-2 py-1.5 text-[#001F3F]/70 dark:text-white/60">{row.created_at.slice(5, 16).replace('T', ' ')}</td>
                   <td className="max-w-[16rem] px-2 py-1.5 font-sans">
                     {/* Truncated at rest; the whole input on hover, and the row grows to fit it. */}
                     <span className="block truncate group-hover:hidden">{row.prompt}</span>

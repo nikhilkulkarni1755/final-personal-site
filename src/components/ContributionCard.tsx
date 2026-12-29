@@ -3,7 +3,7 @@ import type { Contribution } from '../types';
 
 const ContributionCard = ({ contribution }: { contribution: Contribution }) => (
   <div className="h-full bg-white dark:bg-[#001F3F]/50 border border-[#001F3F]/10 dark:border-white/10 rounded-lg p-4 hover:shadow-xl transition-shadow duration-300 flex flex-col">
-    <div className="text-xs text-[#001F3F]/50 dark:text-white/50 mb-0.5">
+    <div className="text-xs text-[#001F3F]/70 dark:text-white/60 mb-0.5">
       {contribution.org}
     </div>
     <h3 className="text-lg font-bold text-[#001F3F] dark:text-white mb-2">

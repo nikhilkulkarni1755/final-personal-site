@@ -1,12 +1,8 @@
-import { useEffect } from 'react';
+import type { RefObject } from 'react';
 import { X, Github, Linkedin, Mail, Twitter } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import socialLinks from '../data/social.json';
-
-interface SocialLinksModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-}
+import topics from '../data/links.json';
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   github: Github,
@@ -15,36 +11,24 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   twitter: Twitter,
 };
 
-const SocialLinksModal = ({ isOpen, onClose }: SocialLinksModalProps) => {
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [isOpen]);
-
-  if (!isOpen) return null;
+const SocialLinksModal = ({ dialog }: { dialog: RefObject<HTMLDialogElement | null> }) => {
+  const onClose = () => dialog.current?.close();
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-start justify-end p-4 bg-black/50 backdrop-blur-sm"
-      onClick={onClose}
+    <dialog
+      ref={dialog}
+      aria-labelledby="site-menu-title"
+      className="m-4 ml-auto w-[calc(100%-2rem)] max-w-sm max-h-[calc(100dvh-2rem)] bg-transparent backdrop:bg-black/50 backdrop:backdrop-blur-sm"
+      onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div
-        className="bg-white dark:bg-[#001F3F] rounded-lg shadow-2xl w-full max-w-sm mt-16 mr-4 border border-[#001F3F]/10 dark:border-white/10"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="bg-white dark:bg-[#001F3F] rounded-lg shadow-2xl border border-[#001F3F]/10 dark:border-white/10">
         {/* Header */}
         <div className="flex justify-between items-center p-4 border-b border-[#001F3F]/10 dark:border-white/10">
-          <h2 className="text-lg font-semibold text-[#001F3F] dark:text-white">Links</h2>
+          <h2 id="site-menu-title" className="text-lg font-semibold text-[#001F3F] dark:text-white">Menu</h2>
           <button
             onClick={onClose}
-            className="p-1 rounded-lg hover:bg-[#001F3F]/5 dark:hover:bg-white/5 transition-colors"
-            aria-label="Close modal"
+            className="p-3 -m-2 rounded-lg hover:bg-[#001F3F]/5 dark:hover:bg-white/5 transition-colors"
+            aria-label="Close menu"
           >
             <X className="w-5 h-5 text-[#001F3F] dark:text-white" />
           </button>
@@ -52,18 +36,19 @@ const SocialLinksModal = ({ isOpen, onClose }: SocialLinksModalProps) => {
 
         {/* Navigation Links */}
         <div className="p-4 border-b border-[#001F3F]/10 dark:border-white/10">
-          <nav className="flex flex-col space-y-2">
+          <nav className="grid grid-cols-2 gap-1" aria-label="Site">
             {[
-              { to: '/', label: 'Home' },
+              ...topics.map((topic) => ({ to: topic.path, label: topic.name })),
               { to: '/projects', label: 'Projects' },
               { to: '/blog', label: 'Blog' },
               { to: '/about', label: 'About' },
+              { to: '/privacy-policy', label: 'Privacy' },
             ].map((link) => (
               <Link
                 key={link.to}
                 to={link.to}
                 onClick={onClose}
-                className="px-4 py-2 rounded-lg text-[#001F3F] dark:text-white hover:bg-[#001F3F]/5 dark:hover:bg-white/5 transition-colors text-left"
+                className="px-3 py-3 rounded-lg text-[#001F3F] dark:text-white hover:bg-[#001F3F]/5 dark:hover:bg-white/5 transition-colors text-left"
               >
                 {link.label}
               </Link>
@@ -73,7 +58,7 @@ const SocialLinksModal = ({ isOpen, onClose }: SocialLinksModalProps) => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={onClose}
-              className="px-4 py-2 rounded-lg text-[#001F3F] dark:text-white hover:bg-[#001F3F]/5 dark:hover:bg-white/5 transition-colors text-left"
+              className="px-3 py-3 rounded-lg text-[#001F3F] dark:text-white hover:bg-[#001F3F]/5 dark:hover:bg-white/5 transition-colors text-left"
             >
               Resume
             </a>
@@ -82,10 +67,10 @@ const SocialLinksModal = ({ isOpen, onClose }: SocialLinksModalProps) => {
 
         {/* Social Links */}
         <div className="p-4">
-          <h3 className="text-sm font-medium text-[#001F3F]/60 dark:text-white/60 mb-3">
+          <h3 id="site-menu-social" className="text-sm font-medium text-[#001F3F]/70 dark:text-white/60 mb-3">
             Connect
           </h3>
-          <div className="flex flex-col space-y-2">
+          <nav className="grid grid-cols-2 gap-1" aria-labelledby="site-menu-social">
             {socialLinks.map((link) => {
               const Icon = iconMap[link.icon] || Mail;
               return (
@@ -94,17 +79,17 @@ const SocialLinksModal = ({ isOpen, onClose }: SocialLinksModalProps) => {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center space-x-3 px-4 py-2 rounded-lg text-[#001F3F] dark:text-white hover:bg-[#001F3F]/5 dark:hover:bg-white/5 transition-colors"
+                  className="flex items-center space-x-3 px-3 py-3 rounded-lg text-[#001F3F] dark:text-white hover:bg-[#001F3F]/5 dark:hover:bg-white/5 transition-colors"
                 >
                   <Icon className="w-5 h-5" />
                   <span>{link.name}</span>
                 </a>
               );
             })}
-          </div>
+          </nav>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 };
 

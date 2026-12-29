@@ -318,7 +318,7 @@ const VoiceAgentInterface = ({ onPurchaseComplete }: VoiceAgentInterfaceProps) =
 
             {transcript && !isListening && (
               <div className="mt-2 p-3 bg-[#001F3F]/5 dark:bg-white/5 rounded border border-[#001F3F]/10 dark:border-white/10">
-                <p className="text-sm text-[#001F3F]/60 dark:text-white/60 mb-1">Last Command:</p>
+                <p className="text-sm text-[#001F3F]/70 dark:text-white/60 mb-1">Last Command:</p>
                 <p className="text-[#001F3F] dark:text-white font-medium">{transcript}</p>
               </div>
             )}
@@ -362,7 +362,7 @@ const VoiceAgentInterface = ({ onPurchaseComplete }: VoiceAgentInterfaceProps) =
               <Zap className="w-4 h-4 mr-1" />
               Supported Commands
             </p>
-            <ul className="text-xs text-[#001F3F]/60 dark:text-white/60 space-y-1">
+            <ul className="text-xs text-[#001F3F]/70 dark:text-white/60 space-y-1">
               <li className="flex items-start">
                 <span className="text-green-600 dark:text-green-400 mr-2">✓</span>
                 "Buy [quantity] units of [medicine]"

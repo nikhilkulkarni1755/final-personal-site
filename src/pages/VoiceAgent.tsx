@@ -38,7 +38,7 @@ const VoiceAgent = () => {
           <p className="text-lg sm:text-xl text-[#001F3F]/70 dark:text-white/70 max-w-2xl mx-auto">
             Order from a simulated pharmacy by voice
           </p>
-          <p className="text-sm text-[#001F3F]/50 dark:text-white/50 mt-2">
+          <p className="text-sm text-[#001F3F]/70 dark:text-white/60 mt-2">
             Start with 100 tokens • Varied pricing for experimentation
           </p>
         </motion.div>

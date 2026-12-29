@@ -38,7 +38,7 @@ const PoolUtilizationChart = ({ run, domainMs }: PoolUtilizationChartProps) => {
 
   if (!timeline.windows.length) {
     return (
-      <p className="py-12 text-center text-sm text-[#001F3F]/40 dark:text-white/40">
+      <p className="py-12 text-center text-sm text-[#001F3F]/70 dark:text-white/60">
         This run has no Set 2 requests.
       </p>
     );
@@ -105,7 +105,7 @@ const PoolUtilizationChart = ({ run, domainMs }: PoolUtilizationChartProps) => {
         })}
       </svg>
 
-      <figcaption className="mt-1 text-[11px] leading-relaxed text-[#001F3F]/55 dark:text-white/50">
+      <figcaption className="mt-1 text-[11px] leading-relaxed text-[#001F3F]/70 dark:text-white/60">
         {hovered ? (
           (() => {
             const w = timeline.windows.find((item) => item.id === hovered)!;

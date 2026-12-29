@@ -41,16 +41,16 @@ const BlogCard = ({ post, index }: BlogCardProps) => {
 
         {/* Content */}
         <div className="p-6 space-y-3">
-          <h3 className="text-xl sm:text-2xl font-bold text-[#001F3F] dark:text-white group-hover:text-[#001F3F]/80 dark:group-hover:text-white/80 transition-colors">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#001F3F] dark:text-white group-hover:text-[#001F3F]/80 dark:group-hover:text-white/80 transition-colors">
             {post.title}
-          </h3>
+          </h2>
 
           <p className="text-[#001F3F]/70 dark:text-white/70 line-clamp-2">
             {post.subtitle}
           </p>
 
           {/* Meta Info */}
-          <div className="flex items-center space-x-4 text-sm text-[#001F3F]/60 dark:text-white/60">
+          <div className="flex items-center space-x-4 text-sm text-[#001F3F]/70 dark:text-white/60">
             <div className="flex items-center space-x-1">
               <Calendar className="w-4 h-4" />
               <span>{formattedDate}</span>

@@ -69,7 +69,7 @@ const ICON: Record<Tone, React.ReactNode> = {
 };
 
 const TONE_CLASS: Record<Tone, string> = {
-  dark: 'border-[#001F3F]/10 text-[#001F3F]/40 dark:border-white/10 dark:text-white/35',
+  dark: 'border-[#001F3F]/10 text-[#001F3F]/70 dark:border-white/10 dark:text-white/60',
   active: 'border-[#001F3F]/40 text-[#001F3F] dark:border-white/40 dark:text-white',
   done: 'border-[#0F7B5A]/40 text-[#0F7B5A] dark:border-[#3DBE8B]/40 dark:text-[#3DBE8B]',
   failed: 'border-[#C2670A]/50 text-[#C2670A] dark:border-[#C87A16]/50 dark:text-[#C87A16]',
@@ -106,7 +106,7 @@ const LivePanel = ({ live }: { live: LiveState }) => {
               {ICON[stage.tone]}
               {stage.label}
             </div>
-            <div className="mt-0.5 truncate opacity-80" title={stage.detail}>
+            <div className="mt-0.5 truncate" title={stage.detail}>
               {stage.detail}
             </div>
           </div>
@@ -114,10 +114,10 @@ const LivePanel = ({ live }: { live: LiveState }) => {
       </div>
 
       {numbers.length > 0 && (
-        <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] tabular-nums text-[#001F3F]/60 dark:text-white/55">
+        <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] tabular-nums text-[#001F3F]/70 dark:text-white/55">
           {numbers.map(([label, value]) => (
             <span key={label}>
-              <span className="text-[#001F3F]/40 dark:text-white/35">{label} </span>
+              <span className="text-[#001F3F]/70 dark:text-white/60">{label} </span>
               {value}
             </span>
           ))}
@@ -128,7 +128,7 @@ const LivePanel = ({ live }: { live: LiveState }) => {
         <ol className="space-y-0.5 font-mono text-[11px] text-[#001F3F]/70 dark:text-white/65">
           {live.trace.map((entry, index) => (
             <li key={index} className="flex gap-2">
-              <span className="w-6 shrink-0 text-right text-[#001F3F]/35 dark:text-white/30">{entry.turn}</span>
+              <span className="w-6 shrink-0 text-right text-[#001F3F]/70 dark:text-white/60">{entry.turn}</span>
               <span
                 className={`min-w-0 flex-1 truncate ${
                   entry.kind === 'refused' ? 'text-[#C2670A] dark:text-[#C87A16]' : entry.kind === 'final' ? 'font-sans text-[#001F3F]/80 dark:text-white/75' : ''
@@ -138,7 +138,7 @@ const LivePanel = ({ live }: { live: LiveState }) => {
                 {entry.summary}
               </span>
               {entry.cachedTokens !== null && entry.promptTokens ? (
-                <span className="shrink-0 text-[#001F3F]/35 dark:text-white/30" title="prompt tokens the engine already had cached">
+                <span className="shrink-0 text-[#001F3F]/70 dark:text-white/60" title="prompt tokens the engine already had cached">
                   {Math.round((entry.cachedTokens / entry.promptTokens) * 100)}% cached
                 </span>
               ) : null}

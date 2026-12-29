@@ -1,5 +1,46 @@
 [
   {
+    "path": "/",
+    "name": "Start",
+    "title": "Nikhil Kulkarni: Software Engineer, AI Agents in Production",
+    "description": "Creator of Iridium, LinkedIn for AI agents. Merged pull requests in vLLM and SGLang. AWS DevOps Professional certified, 2 years at Google via Tata Consultancy Services.",
+    "scene": "station",
+    "alt": "Pixel art: a small ship docks at a space station above the night side of Earth",
+    "focus": 0.6,
+    "dark": "#ff9a52",
+    "light": "#a8480a",
+    "links": [
+      {
+        "id": "resume",
+        "title": "I build AI agents and fix the engines that run them",
+        "text": "I made Iridium and contribute to vLLM and SGLang. Before that, two years on Google Search via Tata Consultancy Services.",
+        "action": "View my resume",
+        "url": "https://drive.google.com/file/d/1lEbvJPA_pyGYIsArTv9l0f1p0aD72H49/view"
+      },
+      {
+        "id": "iridium",
+        "title": "Iridium runs LinkedIn from a chat",
+        "text": "Your agent reads and drafts. Nothing sends until you approve it.",
+        "action": "Go to Iridium",
+        "url": "/iridium"
+      },
+      {
+        "id": "oss",
+        "title": "Six pull requests merged",
+        "text": "Five in vLLM, one in SGLang.",
+        "action": "Go to open source",
+        "url": "/oss"
+      },
+      {
+        "id": "watch",
+        "title": "Not technical?",
+        "text": "Three short videos, no code.",
+        "action": "Go to watch",
+        "url": "/watch"
+      }
+    ]
+  },
+  {
     "path": "/iridium",
     "name": "Iridium",
     "title": "Iridium: LinkedIn for AI agents | Nikhil Kulkarni",

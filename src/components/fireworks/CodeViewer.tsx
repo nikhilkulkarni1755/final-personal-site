@@ -69,7 +69,7 @@ const CodeViewer = ({ text, language, compareTo, followTail, emptyMessage, onEdi
 
   if (!text && emptyMessage) {
     return (
-      <div className="flex h-full items-center justify-center p-8 text-center text-sm text-[#001F3F]/40 dark:text-white/40">
+      <div className="flex h-full items-center justify-center p-8 text-center text-sm text-[#001F3F]/70 dark:text-white/60">
         {emptyMessage}
       </div>
     );
@@ -100,7 +100,7 @@ const CodeViewer = ({ text, language, compareTo, followTail, emptyMessage, onEdi
         <div className="sticky top-0 z-10 flex items-center gap-3 border-b border-[#001F3F]/10 bg-white/95 px-3 py-1.5 text-[11px] backdrop-blur dark:border-white/10 dark:bg-[#001F3F]/95">
           <span className="font-sans text-[#0F7B5A] dark:text-[#7FD8AE]">+{stats.added}</span>
           <span className="font-sans text-[#B3261E] dark:text-[#F2A6A0]">−{stats.removed}</span>
-          <span className="font-sans text-[#001F3F]/40 dark:text-white/40">unsaved local change</span>
+          <span className="font-sans text-[#001F3F]/70 dark:text-white/60">unsaved local change</span>
         </div>
       )}
 
@@ -108,7 +108,7 @@ const CodeViewer = ({ text, language, compareTo, followTail, emptyMessage, onEdi
         ? hunks!.map((hunk, hunkIndex) => (
             <div key={hunkIndex}>
               {hunk.skippedBefore > 0 && (
-                <div className="border-y border-dashed border-[#001F3F]/10 bg-[#001F3F]/[0.02] px-3 py-1 font-sans text-[11px] text-[#001F3F]/35 dark:border-white/10 dark:bg-white/[0.02] dark:text-white/30">
+                <div className="border-y border-dashed border-[#001F3F]/10 bg-[#001F3F]/[0.02] px-3 py-1 font-sans text-[11px] text-[#001F3F]/70 dark:border-white/10 dark:bg-white/[0.02] dark:text-white/60">
                   ⋯ unchanged lines
                 </div>
               )}

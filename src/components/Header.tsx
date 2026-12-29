@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Moon, Sun, Menu } from 'lucide-react';
 import { useTheme } from '../hooks/useDarkMode';
@@ -6,7 +6,7 @@ import SocialLinksModal from './SocialLinksModal';
 
 const Header = () => {
   const { toggleTheme } = useTheme();
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const menu = useRef<HTMLDialogElement>(null);
 
   return (
     <>
@@ -33,7 +33,7 @@ const Header = () => {
 
             {/* Right: Menu Button */}
             <button
-              onClick={() => setIsModalOpen(true)}
+              onClick={() => menu.current?.showModal()}
               className="p-2 rounded-lg hover:bg-[#001F3F]/5 dark:hover:bg-white/5 transition-colors"
               aria-label="Open menu"
             >
@@ -43,7 +43,7 @@ const Header = () => {
         </div>
       </header>
 
-      <SocialLinksModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+      <SocialLinksModal dialog={menu} />
     </>
   );
 };

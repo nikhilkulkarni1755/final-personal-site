@@ -2,7 +2,9 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import ProjectCard from '../components/ProjectCard';
+import ContributionCard from '../components/ContributionCard';
 import projectsData from '../data/projects.json';
+import contributions from '../data/contributions.json';
 import type { Project } from '../types';
 import { usePageAnalytics } from '../hooks/usePageAnalytics';
 
@@ -43,6 +45,15 @@ const Projects = () => {
         <div className="space-y-20 sm:space-y-32">
           {projects.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
+          ))}
+        </div>
+
+        <h2 className="text-3xl sm:text-4xl font-bold text-[#001F3F] dark:text-white text-center mt-20 sm:mt-32 mb-10">
+          Open source contributions
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {contributions.map((contribution) => (
+            <ContributionCard key={contribution.id} contribution={contribution} />
           ))}
         </div>
       </div>

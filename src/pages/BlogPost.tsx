@@ -76,7 +76,7 @@ const BlogPost = () => {
           </p>
 
           {/* Meta Info */}
-          <div className="flex flex-wrap items-center gap-4 text-[#001F3F]/60 dark:text-white/60">
+          <div className="flex flex-wrap items-center gap-4 text-[#001F3F]/70 dark:text-white/60">
             <div className="flex items-center space-x-2">
               <Calendar className="w-4 h-4" />
               <span>{formattedDate}</span>

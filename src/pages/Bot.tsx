@@ -84,7 +84,7 @@ const Bot = () => {
             <p className="text-[#001F3F]/80 dark:text-white/80 leading-relaxed mb-4">
               Sent byte-for-byte on every request this bot makes, robots.txt included:
             </p>
-            <pre className="bg-[#001F3F]/5 dark:bg-white/5 rounded-lg p-4 overflow-x-auto text-sm text-[#001F3F] dark:text-white">
+            <pre tabIndex={0} className="bg-[#001F3F]/5 dark:bg-white/5 rounded-lg p-4 overflow-x-auto text-sm text-[#001F3F] dark:text-white">
               {UA_STRING}
             </pre>
             <p className="text-[#001F3F]/80 dark:text-white/80 leading-relaxed my-4">
@@ -92,7 +92,7 @@ const Bot = () => {
               second User-Agent is never sent after a block. To keep it out entirely, add this to
               your robots.txt:
             </p>
-            <pre className="bg-[#001F3F]/5 dark:bg-white/5 rounded-lg p-4 overflow-x-auto text-sm text-[#001F3F] dark:text-white">
+            <pre tabIndex={0} className="bg-[#001F3F]/5 dark:bg-white/5 rounded-lg p-4 overflow-x-auto text-sm text-[#001F3F] dark:text-white">
 {`User-agent: InterestingFindsBot
 Disallow: /`}
             </pre>
@@ -158,7 +158,7 @@ Disallow: /`}
             </p>
           </section>
 
-          <p className="text-sm text-[#001F3F]/60 dark:text-white/60">
+          <p className="text-sm text-[#001F3F]/70 dark:text-white/60">
             Also available as plain text at{' '}
             <a href="/bot.txt" className="underline hover:opacity-70 transition-opacity">
               /bot.txt

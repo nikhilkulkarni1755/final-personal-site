@@ -29,6 +29,7 @@ const Topics = () => {
   const menu = useRef<HTMLDialogElement>(null);
   const help = useRef<HTMLDialogElement>(null);
   const latest = useRef(at);
+  const from = useRef(at);
   const counted = useRef(new Set<string>());
   const press = useRef<{ x: number; y: number } | null>(null);
   const lastTap = useRef<{ x: number; y: number; time: number } | null>(null);
@@ -72,8 +73,10 @@ const Topics = () => {
       latest.current = at;
       pager.current?.scrollTo({ left: at * pager.current.clientWidth, behavior: 'instant' });
     }
-    const from = document.activeElement?.closest('.topic');
-    if (from && from !== section(at)) section(at)?.querySelector('h2')?.focus({ preventScroll: true });
+    // Keyboard focus comes along, unless a swipe left it on a tab or button that's still there
+    if (from.current !== at && (!state?.swiped || document.activeElement?.closest('.topic')))
+      section(at)?.querySelector('h2')?.focus({ preventScroll: true });
+    from.current = at;
     document.querySelector('.topic-tabs [aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   }, [at, ready, state]);
 
@@ -240,7 +243,7 @@ const Topics = () => {
               onScroll={index === at ? onScrollCards : undefined}
               style={{ '--dark': other.dark, '--light': other.light } as React.CSSProperties}
             >
-              <h1 className="sr-only">{other.name}</h1>
+              <h1 className="sr-only">{index ? other.name : 'Nikhil Kulkarni'}</h1>
               <div className="picture">
                 <Scene
                   name={other.scene}
