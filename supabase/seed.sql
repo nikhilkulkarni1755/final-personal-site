@@ -8,6 +8,12 @@
 INSERT INTO pages (slug, title, type, metadata) VALUES
     ('/', 'Home', 'home', '{"description": "Personal website home page"}'),
     ('/blog', 'Blog', 'blog_index', '{"description": "Blog posts index page"}'),
+    ('/projects', 'Projects', 'projects', '{}'),
+    ('/about', 'About', 'about', '{}'),
+    ('/privacy-policy', 'Privacy Policy', 'other', '{}'),
+    ('/blog/docker-secrets-injection', 'Your Agentic Coding Tool is Reading Your Secrets', 'blog_post', '{}'),
+    ('/blog/matmul-to-ai', 'From Matrices to Minds', 'blog_post', '{}'),
+    ('/blog/linkedin-agent', 'Cold Outreach Agent', 'blog_post', '{}'),
     ('/apps', 'Apps', 'apps', '{"description": "Showcase of personal apps and projects"}')
 ON CONFLICT (slug) DO NOTHING;
 

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, Calendar, Clock } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { usePageAnalytics } from '../hooks/usePageAnalytics';
+import '../fonts.css';
 import ActiveViewers from '../components/ActiveViewers';
 import PageStats from '../components/PageStats';
 import LikeButton from '../components/LikeButton';

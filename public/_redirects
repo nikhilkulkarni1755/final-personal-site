@@ -1,1 +1,4 @@
-/* /index.html 200
+/apps /projects 301
+/spearfishing/voice-agent /voice-agent 301
+/spearfishing/fireworks-ai /inference-end-to-end 301
+/interesting-finds/* /interesting-finds 200

@@ -1,0 +1,62 @@
+[
+  {
+    "path": "/",
+    "title": "Nikhil Kulkarni: Software Engineer, AI Agents in Production",
+    "description": "Creator of Iridium, LinkedIn for AI agents. Merged pull requests in vLLM and SGLang. AWS DevOps Professional certified, 2 years at Google via Tata Consultancy Services."
+  },
+  {
+    "path": "/projects",
+    "title": "Projects | Nikhil Kulkarni",
+    "description": "Iridium, vLLM on EKS, multi-tenant Kubernetes and more, with source, demos and the tools behind each."
+  },
+  {
+    "path": "/blog",
+    "title": "Blog | Nikhil Kulkarni",
+    "description": "Long reads on AI agents, how language models work, and keeping secrets away from coding agents."
+  },
+  {
+    "path": "/blog/docker-secrets-injection",
+    "title": "Your Agentic Coding Tool is Reading Your Secrets | Nikhil Kulkarni",
+    "description": "Why your coding agent should never see your secrets, and how Docker makes that possible."
+  },
+  {
+    "path": "/blog/matmul-to-ai",
+    "title": "From Matrices to Minds | Nikhil Kulkarni",
+    "description": "How a grid of numbers, multiplied together billions of times, became the engine of modern intelligence."
+  },
+  {
+    "path": "/blog/linkedin-agent",
+    "title": "Cold Outreach Agent | Nikhil Kulkarni",
+    "description": "Profile analysis, 6-stage LLM drafting and reply handling, with me as the final quality gate."
+  },
+  {
+    "path": "/about",
+    "title": "About | Nikhil Kulkarni",
+    "description": "AI engineer with 2+ years at Google Search via Tata Consultancy Services, a CS degree from Rutgers and AWS DevOps Professional certification."
+  },
+  {
+    "path": "/inference-end-to-end",
+    "title": "Inference end to end | Nikhil Kulkarni",
+    "description": "Give a model a coding task and follow it from your browser to a rented GPU and back."
+  },
+  {
+    "path": "/voice-agent",
+    "title": "Voice ordering agent | Nikhil Kulkarni",
+    "description": "A demo agent you talk to. Order from a simulated pharmacy by voice."
+  },
+  {
+    "path": "/interesting-finds",
+    "title": "Interesting Finds | Nikhil Kulkarni",
+    "description": "Product launches I found genuinely interesting, each checked against four criteria."
+  },
+  {
+    "path": "/bot",
+    "title": "Interesting Finds Bot | Nikhil Kulkarni",
+    "description": "Who runs InterestingFindsBot, what it crawls and why, how to block it, and what it never does."
+  },
+  {
+    "path": "/privacy-policy",
+    "title": "Privacy Policy | Nikhil Kulkarni",
+    "description": "What this site collects, why, and how to have it deleted."
+  }
+]

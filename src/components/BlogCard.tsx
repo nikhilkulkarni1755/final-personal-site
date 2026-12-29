@@ -13,6 +13,7 @@ const BlogCard = ({ post, index }: BlogCardProps) => {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
+    timeZone: 'UTC',
   });
 
   return (

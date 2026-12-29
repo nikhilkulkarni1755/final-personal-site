@@ -5,7 +5,7 @@ import { useTheme } from '../hooks/useDarkMode';
 import SocialLinksModal from './SocialLinksModal';
 
 const Header = () => {
-  const { theme, toggleTheme } = useTheme();
+  const { toggleTheme } = useTheme();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
@@ -19,11 +19,8 @@ const Header = () => {
               className="p-2 rounded-lg hover:bg-[#001F3F]/5 dark:hover:bg-white/5 transition-colors"
               aria-label="Toggle dark mode"
             >
-              {theme === 'dark' ? (
-                <Sun className="w-5 h-5 text-white" />
-              ) : (
-                <Moon className="w-5 h-5 text-[#001F3F]" />
-              )}
+              <Sun className="hidden dark:block w-5 h-5 text-white" />
+              <Moon className="dark:hidden w-5 h-5 text-[#001F3F]" />
             </button>
 
             {/* Center: Name/Logo */}

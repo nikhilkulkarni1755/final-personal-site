@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, ExternalLink, FileText } from "lucide-react";
 import { motion } from "framer-motion";
-import { useEffect } from "react";
 import AutoRotatingCarousel from "../components/AutoRotatingCarousel";
 import projectsData from "../data/projects.json";
 import blogsData from "../data/blogs.json";
@@ -26,42 +25,6 @@ const Home = () => {
 
   // Track page analytics
   const { pageId, activeUsers, analytics } = usePageAnalytics("Home");
-
-  const certificationsData = [
-    {
-      id: "9cbb98e9-0ea9-4b52-979e-b4a966e1dae8",
-      name: "DevOps Professional",
-    },
-    {
-      id: "8c54612a-4171-496a-ad63-abed4867325b",
-      name: "Developer Associate",
-    },
-    {
-      id: "415d68cd-8a32-4a59-8bc2-b0e6418b37f4",
-      name: "Cloud Practitioner",
-    },
-    {
-      id: "e60bdb2b-dcc0-4dca-999d-854361ddc0df",
-      name: "MongoDB",
-    },
-  ];
-
-  const certifications = rotateLastToFront(certificationsData);
-
-  useEffect(() => {
-    // Load Credly embed script
-    const script = document.createElement("script");
-    script.src = "//cdn.credly.com/assets/utilities/embed.js";
-    script.async = true;
-    document.body.appendChild(script);
-
-    return () => {
-      // Cleanup script on unmount
-      if (document.body.contains(script)) {
-        document.body.removeChild(script);
-      }
-    };
-  }, []);
 
   const renderProject = (project: Project) => (
     <div className="h-full bg-white dark:bg-[#001F3F]/50 border border-[#001F3F]/10 dark:border-white/10 rounded-lg p-4 hover:shadow-xl transition-shadow duration-300 flex flex-col">
@@ -164,40 +127,8 @@ const Home = () => {
     </div>
   );
 
-  const renderCertification = (cert: { id: string; name: string }) => (
-    <div className="relative h-full bg-white dark:bg-[#001F3F]/50 border border-[#001F3F]/10 dark:border-white/10 rounded-lg hover:shadow-xl transition-all duration-300 flex flex-col items-center justify-start pt-8 overflow-hidden credly-badge-container">
-      {/* <h3 className="absolute top-3 left-0 right-0 text-center text-sm font-bold text-[#001F3F] dark:text-white z-10">
-        {cert.name}
-      </h3> */}
-      <div
-        data-iframe-width="150"
-        data-iframe-height="180"
-        data-share-badge-id={cert.id}
-        data-share-badge-host="https://www.credly.com"
-        className="flex items-center justify-center"
-      />
-    </div>
-  );
-
   return (
     <div className="min-h-[calc(100vh-4rem)]">
-      {/* CSS to zoom and center Credly badges */}
-      <style>{`
-        .credly-badge-container iframe {
-          zoom: 1.6;
-          -moz-transform: scale(1.6);
-          transform-origin: center center;
-          -moz-transform-origin: center center;
-        }
-        .credly-badge-container > div {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          width: 100%;
-          height: 100%;
-        }
-      `}</style>
-
       {/* Hero Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-32">
         <motion.div
@@ -272,21 +203,6 @@ const Home = () => {
             items={contributions}
             renderItem={renderContribution}
             title="Open Source Contributions"
-            interval={5000}
-          />
-        </motion.div>
-
-        {/* Certifications Row */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          <AutoRotatingCarousel
-            items={certifications}
-            renderItem={renderCertification}
-            title="Certifications"
             interval={5000}
           />
         </motion.div>

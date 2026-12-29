@@ -1,6 +1,10 @@
 import { motion } from 'framer-motion';
 import { Briefcase, GraduationCap, Award, Heart } from 'lucide-react';
 import { usePageAnalytics } from '../hooks/usePageAnalytics';
+import devopsBadge from '../assets/certifications/aws-devops-professional.webp';
+import developerBadge from '../assets/certifications/aws-developer-associate.webp';
+import practitionerBadge from '../assets/certifications/aws-cloud-practitioner.webp';
+import mongodbBadge from '../assets/certifications/mongodb-rag-apps.webp';
 
 const About = () => {
   // Track page analytics
@@ -28,11 +32,10 @@ const About = () => {
   };
 
   const certifications = [
-    'AWS DevOps Professional',
-    'AWS Developer Associate',
-    'AWS Cloud Practitioner',
-    'Deeplearning.AI Finetuning Large Language Models',
-    'MongoDB Building RAG Apps',
+    { name: 'AWS DevOps Professional', badge: devopsBadge, credly: '9cbb98e9-0ea9-4b52-979e-b4a966e1dae8' },
+    { name: 'AWS Developer Associate', badge: developerBadge, credly: '8c54612a-4171-496a-ad63-abed4867325b' },
+    { name: 'AWS Cloud Practitioner', badge: practitionerBadge, credly: '415d68cd-8a32-4a59-8bc2-b0e6418b37f4' },
+    { name: 'MongoDB Building RAG Apps', badge: mongodbBadge, credly: 'e60bdb2b-dcc0-4dca-999d-854361ddc0df' },
   ];
 
   return (
@@ -189,21 +192,24 @@ const About = () => {
             <Award className="w-6 h-6 text-[#001F3F] dark:text-white" />
             <h2 className="text-3xl font-bold text-[#001F3F] dark:text-white">Certifications</h2>
           </div>
-          <ul className="space-y-3">
-            {certifications.map((cert, index) => (
-              <motion.li
-                key={index}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="flex items-center space-x-3 text-[#001F3F] dark:text-white"
-              >
-                <span className="text-[#001F3F] dark:text-white">✓</span>
-                <span>{cert}</span>
-              </motion.li>
+          <ul className="grid grid-cols-2 sm:grid-cols-4 gap-6">
+            {certifications.map((cert) => (
+              <li key={cert.credly}>
+                <a
+                  href={`https://www.credly.com/badges/${cert.credly}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex flex-col items-center space-y-3 text-center text-[#001F3F] dark:text-white hover:opacity-80 transition-opacity"
+                >
+                  <img src={cert.badge} alt="" width={120} height={120} loading="lazy" />
+                  <span>{cert.name}</span>
+                </a>
+              </li>
             ))}
           </ul>
+          <p className="mt-6 text-[#001F3F]/80 dark:text-white/80">
+            Also: Deeplearning.AI Finetuning Large Language Models.
+          </p>
         </motion.section>
 
         {/* Personal */}

@@ -44,6 +44,9 @@ async function ensurePageExists(slug: string, title: string) {
  * Tracks a page view
  */
 export async function trackPageView(pageTitle: string) {
+  // Previews and local builds share the live database
+  if (location.hostname !== 'nikhilkulkarni1755.com') return null;
+
   try {
     const slug = getPageSlug();
     const visitorId = await getVisitorId();
