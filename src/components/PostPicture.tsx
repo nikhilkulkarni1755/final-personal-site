@@ -20,10 +20,15 @@ interface PostPictureProps {
 const PostPicture = ({ name, alt, state, overlay, caption, children }: PostPictureProps) => {
   const figure = useRef<HTMLElement>(null);
   const [paused, setPaused] = usePaused();
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(false);
+  // An iPhone freezes a picture that is first drawn off screen
+  const [seen, setSeen] = useState(false);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    const observer = new IntersectionObserver(([entry]) => {
+      setVisible(entry.isIntersecting);
+      setSeen((before) => before || entry.isIntersecting);
+    });
     observer.observe(figure.current!);
     return () => observer.disconnect();
   }, []);
@@ -31,7 +36,7 @@ const PostPicture = ({ name, alt, state, overlay, caption, children }: PostPictu
   return (
     <figure ref={figure} className="rounded-xl overflow-hidden border border-[#d0d0e0] dark:border-[#2a2a45] bg-[#f0f0f8] dark:bg-[#10101a]">
       <div className="relative aspect-video">
-        <Scene name={name} alt={alt} fit active paused={paused || !visible} onPause={() => setPaused(!paused)} state={state} />
+        <Scene name={name} alt={alt} fit active={seen} paused={paused || !visible} onPause={() => setPaused(!paused)} state={state} />
         {overlay}
       </div>
       <figcaption className="flex flex-wrap items-center gap-x-5 gap-y-3 p-4 text-[#001F3F] dark:text-[#e8e8f0]">
