@@ -32,8 +32,10 @@
 .topics button {
   min-width: 44px;
   min-height: 44px;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   cursor: pointer;
 }
 .topics :focus-visible {
@@ -166,7 +168,7 @@
   left: 12px;
   bottom: calc(53px + var(--pager) - var(--picture) + 12px);
   z-index: 5;
-  max-width: calc(100% - 76px);
+  max-width: calc(100% - 112px);
   padding: 10px 16px;
   border-radius: 12px;
   background: var(--ink);

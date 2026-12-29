@@ -25,13 +25,17 @@
   right: 6px;
   bottom: 6px;
   z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
   height: 44px;
+  padding: 0 10px;
+  font-weight: 600;
   color: #fff;
   background: rgb(0 0 0 / 0.55);
-  border-radius: 50%;
+  border-radius: 22px;
   cursor: pointer;
 }
 @media (scripting: none) {

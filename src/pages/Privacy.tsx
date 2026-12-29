@@ -268,7 +268,6 @@ const Privacy = () => {
               <ActiveViewers count={activeUsers} />
               <PageStats
                 viewCount={analytics?.view_count}
-                likeCount={analytics?.like_count}
               />
             </div>
             <LikeButton pageId={pageId} likeCount={analytics?.like_count} />

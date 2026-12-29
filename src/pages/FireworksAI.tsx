@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import LikeButton from '../components/LikeButton';
 import { usePageAnalytics } from '../hooks/usePageAnalytics';
 import { useFireworksProject } from '../hooks/useFireworksProject';
 import { useFireworksLive } from '../hooks/useFireworksLive';
@@ -52,7 +53,7 @@ const COLD_START: Array<[string, keyof BootStages]> = [
  * Route: /inference-end-to-end
  */
 const FireworksAI = () => {
-  usePageAnalytics('Inference, end to end');
+  const { pageId, analytics } = usePageAnalytics('Inference, end to end');
 
   const project = useFireworksProject();
   const live = useFireworksLive();
@@ -223,6 +224,10 @@ const FireworksAI = () => {
         <Section eyebrow="Engineering decisions" title="Why it is built this way">
           <Writeup />
         </Section>
+
+        <div className="mt-16 flex justify-center">
+          <LikeButton pageId={pageId} likeCount={analytics?.like_count} />
+        </div>
       </div>
     </div>
   );

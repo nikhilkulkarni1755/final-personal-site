@@ -5,7 +5,7 @@ import { ChevronDown, ChevronLeft, ChevronRight, Ellipsis, Heart, Share } from '
 import Scene from '../components/Scene';
 import { usePaused } from '../hooks/usePaused';
 import topics from '../data/links.json';
-import { addLike, getPageAnalytics, isLive, removeLike, trackPageView } from '../lib/analytics';
+import { addLike, getLinkLikes, getPageAnalytics, isLive, removeLike, trackPageView } from '../lib/analytics';
 import './Topics.css';
 
 const HINT = 'Swipe up for more, sideways for topics';
@@ -23,6 +23,7 @@ const Topics = () => {
   const [card, setCard] = useState(0);
   const [paused, setPaused] = usePaused();
   const [likes, setLikes] = useState<string[]>([]);
+  const [counts, setCounts] = useState<Record<string, number>>({});
   const [message, setMessage] = useState('');
   const [burst, setBurst] = useState<{ x: number; y: number; id: number } | null>(null);
 
@@ -79,6 +80,10 @@ const Topics = () => {
     from.current = at;
     document.querySelector('.topic-tabs [aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   }, [at, ready, state]);
+
+  useEffect(() => {
+    if (isLive()) getLinkLikes().then(setCounts);
+  }, []);
 
   // One view per topic per visit, and only for topics someone stopped at
   useEffect(() => {
@@ -140,6 +145,7 @@ const Topics = () => {
     const next = liked ? likes.filter((other) => other !== slug) : [...likes, slug];
     setLikes(next);
     localStorage.setItem('likes', JSON.stringify(next));
+    setCounts({ ...counts, [slug]: (counts[slug] ?? 0) + (liked ? -1 : 1) });
     const page = isLive() && (await getPageAnalytics(slug));
     if (page) await (liked ? removeLike(page.id) : addLike(page.id));
   };
@@ -190,14 +196,16 @@ const Topics = () => {
 
   const likeButton = (index: number) => {
     const liked = likes.includes(slugOf(index));
+    const count = counts[slugOf(index)];
     return (
       <button
         onClick={() => like(index)}
         aria-pressed={liked}
-        aria-label={`Like: ${topic.links[index].title}`}
+        aria-label={`Like: ${topic.links[index].title}${count > 0 ? `, ${count} so far` : ''}`}
         className={liked ? 'liked' : ''}
       >
         <Heart />
+        {count > 0 && count}
       </button>
     );
   };

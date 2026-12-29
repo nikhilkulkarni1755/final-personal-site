@@ -6,8 +6,9 @@ interface LikeButtonProps {
   likeCount?: number;
 }
 
-export default function LikeButton({ pageId, likeCount }: LikeButtonProps) {
-  const { isLiked, isLoading, toggleLike } = useLikes(pageId);
+export default function LikeButton({ pageId, likeCount = 0 }: LikeButtonProps) {
+  const { isLiked, change, isLoading, toggleLike } = useLikes(pageId);
+  const count = likeCount + change;
 
   if (!pageId) return null;
 
@@ -15,6 +16,8 @@ export default function LikeButton({ pageId, likeCount }: LikeButtonProps) {
     <button
       onClick={toggleLike}
       disabled={isLoading}
+      aria-pressed={isLiked}
+      aria-label={count > 0 ? `Like, ${count} so far` : 'Like'}
       className={`
         flex items-center gap-2 px-4 py-2 rounded-lg
         transition-all duration-200
@@ -31,7 +34,7 @@ export default function LikeButton({ pageId, likeCount }: LikeButtonProps) {
         aria-hidden="true"
       />
       <span className="font-medium">
-        {likeCount !== undefined ? `${likeCount} likes` : 'Like'}
+        {count > 0 ? count : 'Like'}
       </span>
     </button>
   );

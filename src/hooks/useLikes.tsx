@@ -6,6 +6,8 @@ import { addLike, removeLike, hasLiked } from '../lib/analytics';
  */
 export function useLikes(pageId: string | null) {
   const [isLiked, setIsLiked] = useState(false);
+  // Since the count was loaded: 1 after liking, -1 after taking a like back
+  const [change, setChange] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
@@ -28,11 +30,13 @@ export function useLikes(pageId: string | null) {
       const result = await removeLike(pageId);
       if (result.success) {
         setIsLiked(false);
+        setChange(change - 1);
       }
     } else {
       const result = await addLike(pageId);
       if (result.success) {
         setIsLiked(true);
+        setChange(change + 1);
       }
     }
 
@@ -41,6 +45,7 @@ export function useLikes(pageId: string | null) {
 
   return {
     isLiked,
+    change,
     isLoading,
     toggleLike,
   };

@@ -625,7 +625,7 @@ DRAFTED REPLY:
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-6 bg-white/50 dark:bg-[#001F3F]/30 border border-[#001F3F]/10 dark:border-white/10 rounded-lg">
             <div className="flex flex-col sm:flex-row items-center gap-4 flex-1">
               <ActiveViewers count={activeUsers} />
-              <PageStats viewCount={analytics?.view_count} likeCount={analytics?.like_count} />
+              <PageStats viewCount={analytics?.view_count} />
             </div>
             <LikeButton pageId={pageId} likeCount={analytics?.like_count} />
           </div>
