@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { MouseEvent, PointerEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ChevronDown, ChevronLeft, ChevronRight, Ellipsis, Heart, Pause, Play, Share } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, Ellipsis, Heart, Share } from 'lucide-react';
 import Scene from '../components/Scene';
+import { usePaused } from '../hooks/usePaused';
 import topics from '../data/links.json';
 import { addLike, getPageAnalytics, isLive, removeLike, trackPageView } from '../lib/analytics';
 import './Topics.css';
@@ -20,7 +21,7 @@ const Topics = () => {
   // The page arrives with one topic. Its neighbours join once scripts run.
   const [ready, setReady] = useState(false);
   const [card, setCard] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [paused, setPaused] = usePaused();
   const [likes, setLikes] = useState<string[]>([]);
   const [message, setMessage] = useState('');
   const [burst, setBurst] = useState<{ x: number; y: number; id: number } | null>(null);
@@ -55,7 +56,6 @@ const Topics = () => {
     // The first render has to match the saved HTML, so what this browser knows comes after
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setReady(true);
-    setPaused(matchMedia('(prefers-reduced-motion: reduce)').matches);
     setLikes(JSON.parse(localStorage.getItem('likes') || '[]'));
     if (!localStorage.getItem('seen') && !isWide()) setMessage(HINT);
 
@@ -251,10 +251,8 @@ const Topics = () => {
                   focus={other.focus}
                   active={index === at}
                   paused={paused}
+                  onPause={() => setPaused(!paused)}
                 />
-                <button onClick={() => setPaused(!paused)} aria-label={paused ? 'Play picture' : 'Pause picture'}>
-                  {paused ? <Play /> : <Pause />}
-                </button>
               </div>
               {other.links.map((item, position) => (
                 <article key={item.id} className="card">

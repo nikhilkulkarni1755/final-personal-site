@@ -20,3 +20,22 @@
 .scene canvas.ready {
   opacity: 1;
 }
+.scene button {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #fff;
+  background: rgb(0 0 0 / 0.55);
+  border-radius: 50%;
+  cursor: pointer;
+}
+@media (scripting: none) {
+  .scene button {
+    display: none;
+  }
+}

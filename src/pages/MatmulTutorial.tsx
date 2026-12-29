@@ -4,6 +4,8 @@ import { ArrowLeft, Calendar, Clock } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { usePageAnalytics } from '../hooks/usePageAnalytics';
 import '../fonts.css';
+import loom from '../data/loom.json';
+import PostPicture from '../components/PostPicture';
 import ActiveViewers from '../components/ActiveViewers';
 import PageStats from '../components/PageStats';
 import LikeButton from '../components/LikeButton';
@@ -713,6 +715,37 @@ const GPUvsTPUSideBySide = () => {
   );
 };
 
+// ─── Picture ───
+
+const LoomPicture = () => {
+  const [square, setSquare] = useState({ row: 0, column: 0 });
+  const [a, b] = [loom.rows[square.row], loom.columns[square.column]];
+  return (
+    <PostPicture
+      name="loom"
+      alt="Pixel art: a loom by a window at dusk, weaving a cloth of twelve numbered squares"
+      state={square}
+      caption={`Row (${a.join(', ')}) meets column (${b.join(', ')}): ${a[0]}×${b[0]} + ${a[1]}×${b[1]} = ${a[0] * b[0] + a[1] * b[1]}. Tap another square of cloth to see the two threads that made it.`}
+      overlay={
+        // Over the cloth in src/scenes/art/loom.js, which is painted 480 by 270
+        <div className="absolute grid grid-cols-4 grid-rows-3" style={{ left: `${(128 / 480) * 100}%`, top: `${(98 / 270) * 100}%`, width: `${(224 / 480) * 100}%`, height: `${(132 / 270) * 100}%` }}>
+          {loom.rows.flatMap((_, row) =>
+            loom.columns.map((_, column) => (
+              <button
+                key={`${row}-${column}`}
+                aria-label={`Row ${row + 1}, column ${column + 1}`}
+                aria-pressed={row === square.row && column === square.column}
+                onClick={() => setSquare({ row, column })}
+                className="cursor-pointer focus-visible:outline-3 focus-visible:outline-white"
+              />
+            ))
+          )}
+        </div>
+      }
+    />
+  );
+};
+
 // ─── Table of Contents ───
 
 const TOC_ITEMS = [
@@ -772,6 +805,8 @@ const MatmulTutorial = () => {
             ))}
           </div>
         </motion.header>
+
+        <LoomPicture />
 
         {/* Content */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }}>

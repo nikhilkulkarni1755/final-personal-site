@@ -12,17 +12,20 @@
   {
     "path": "/blog/docker-secrets-injection",
     "title": "Your Agentic Coding Tool is Reading Your Secrets | Nikhil Kulkarni",
-    "description": "Why your coding agent should never see your secrets, and how Docker makes that possible."
+    "description": "Why your coding agent should never see your secrets, and how Docker makes that possible.",
+    "scene": "harbour"
   },
   {
     "path": "/blog/matmul-to-ai",
     "title": "From Matrices to Minds | Nikhil Kulkarni",
-    "description": "How a grid of numbers, multiplied together billions of times, became the engine of modern intelligence."
+    "description": "How a grid of numbers, multiplied together billions of times, became the engine of modern intelligence.",
+    "scene": "loom"
   },
   {
     "path": "/blog/linkedin-agent",
     "title": "Cold Outreach Agent | Nikhil Kulkarni",
-    "description": "Profile analysis, 6-stage LLM drafting and reply handling, with me as the final quality gate."
+    "description": "Profile analysis, 6-stage LLM drafting and reply handling, with me as the final quality gate.",
+    "scene": "postoffice"
   },
   {
     "path": "/about",
