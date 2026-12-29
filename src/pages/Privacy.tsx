@@ -174,14 +174,6 @@ const Privacy = () => {
               </li>
               <li className="flex">
                 <span className="mr-2">•</span>
-                <span>Google Fonts, for the lettering</span>
-              </li>
-              <li className="flex">
-                <span className="mr-2">•</span>
-                <span>Credly, for the certification badges on the home page</span>
-              </li>
-              <li className="flex">
-                <span className="mr-2">•</span>
                 <span>YouTube, for project videos</span>
               </li>
             </ul>

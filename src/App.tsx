@@ -1,46 +1,61 @@
-import { BrowserRouter as Router, Navigate, Routes, Route } from 'react-router-dom';
+import { lazy, Suspense, useEffect } from 'react';
+import { AnimatePresence } from 'framer-motion';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import { ThemeProvider } from './hooks/useDarkMode';
 import Header from './components/Header';
 import Footer from './components/Footer';
-import Home from './pages/Home';
-import Projects from './pages/Projects';
-import Blog from './pages/Blog';
-import BlogPost from './pages/BlogPost';
-import InterestingFinds from './pages/InterestingFinds';
-import FindDetail from './pages/FindDetail';
-import Bot from './pages/Bot';
-import About from './pages/About';
-import Privacy from './pages/Privacy';
-import VoiceAgent from './pages/VoiceAgent';
-import MatmulTutorial from './pages/MatmulTutorial';
-import LinkedinAgentPost from './pages/LinkedinAgentPost';
-import DockerSecretsPost from './pages/DockerSecretsPost';
-import FireworksAI from './pages/FireworksAI';
+import pages from './data/pages.json';
+
+const Home = lazy(() => import('./pages/Home'));
+const Projects = lazy(() => import('./pages/Projects'));
+const Blog = lazy(() => import('./pages/Blog'));
+const BlogPost = lazy(() => import('./pages/BlogPost'));
+const InterestingFinds = lazy(() => import('./pages/InterestingFinds'));
+const FindDetail = lazy(() => import('./pages/FindDetail'));
+const Bot = lazy(() => import('./pages/Bot'));
+const About = lazy(() => import('./pages/About'));
+const Privacy = lazy(() => import('./pages/Privacy'));
+const VoiceAgent = lazy(() => import('./pages/VoiceAgent'));
+const MatmulTutorial = lazy(() => import('./pages/MatmulTutorial'));
+const LinkedinAgentPost = lazy(() => import('./pages/LinkedinAgentPost'));
+const DockerSecretsPost = lazy(() => import('./pages/DockerSecretsPost'));
+const FireworksAI = lazy(() => import('./pages/FireworksAI'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 function AppContent() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const page = pages.find((page) => page.path === pathname);
+    if (page) document.title = page.title;
+  }, [pathname]);
+
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
       <main className="flex-grow">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/matmul-to-ai" element={<MatmulTutorial />} />
-          <Route path="/blog/linkedin-agent" element={<LinkedinAgentPost />} />
-          <Route path="/blog/docker-secrets-injection" element={<DockerSecretsPost />} />
-          <Route path="/blog/:slug" element={<BlogPost />} />
-          <Route path="/apps" element={<Navigate to="/projects" replace />} />
-          <Route path="/interesting-finds" element={<InterestingFinds />} />
-          <Route path="/interesting-finds/:slug" element={<FindDetail />} />
-          <Route path="/bot" element={<Bot />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/privacy-policy" element={<Privacy />} />
-          <Route path="/voice-agent" element={<VoiceAgent />} />
-          <Route path="/spearfishing/voice-agent" element={<Navigate to="/voice-agent" replace />} />
-          <Route path="/inference-end-to-end" element={<FireworksAI />} />
-          <Route path="/spearfishing/fireworks-ai" element={<Navigate to="/inference-end-to-end" replace />} />
-        </Routes>
+        {/* Entrance animations are for moving between pages: the first page shows at once */}
+        <AnimatePresence initial={false}>
+          <Suspense>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/blog" element={<Blog />} />
+              <Route path="/blog/matmul-to-ai" element={<MatmulTutorial />} />
+              <Route path="/blog/linkedin-agent" element={<LinkedinAgentPost />} />
+              <Route path="/blog/docker-secrets-injection" element={<DockerSecretsPost />} />
+              <Route path="/blog/:slug" element={<BlogPost />} />
+              <Route path="/interesting-finds" element={<InterestingFinds />} />
+              <Route path="/interesting-finds/:slug" element={<FindDetail />} />
+              <Route path="/bot" element={<Bot />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/privacy-policy" element={<Privacy />} />
+              <Route path="/voice-agent" element={<VoiceAgent />} />
+              <Route path="/inference-end-to-end" element={<FireworksAI />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </AnimatePresence>
       </main>
       <Footer />
     </div>
@@ -50,9 +65,7 @@ function AppContent() {
 function App() {
   return (
     <ThemeProvider>
-      <Router>
-        <AppContent />
-      </Router>
+      <AppContent />
     </ThemeProvider>
   );
 }
