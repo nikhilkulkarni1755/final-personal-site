@@ -4,6 +4,7 @@ import { ArrowLeft, Calendar, Clock } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { usePageAnalytics } from '../hooks/usePageAnalytics';
 import '../fonts.css';
+import PostPicture from '../components/PostPicture';
 import ActiveViewers from '../components/ActiveViewers';
 import PageStats from '../components/PageStats';
 import LikeButton from '../components/LikeButton';
@@ -228,6 +229,31 @@ const DockerInjectDiagram = () => (
   </div>
 );
 
+// ─── Picture ───
+
+const HarbourPicture = () => {
+  const [sealed, setSealed] = useState(false);
+  return (
+    <PostPicture
+      name="harbour"
+      alt="Pixel art: a shipping crate marked .env on a dock at night, joined by a cable to a ship marked LLM. A hatch on the crate says printenv"
+      state={sealed}
+      caption={
+        sealed
+          ? "Your secrets file isn't in the container, so there's no file to read. One gap is left: the agent can still run printenv."
+          : "Your agent can read .env, and whatever it reads is sent to the model's provider."
+      }
+    >
+      <button role="switch" aria-checked={sealed} onClick={() => setSealed(!sealed)} className="flex items-center gap-3 min-h-11 font-semibold cursor-pointer">
+        <span aria-hidden="true" className={`w-12 h-7 p-1 rounded-full border-2 border-current ${sealed ? 'bg-[#2c6a5c] dark:bg-[#6affe0]/60' : ''}`}>
+          <span className={`block w-4 h-4 rounded-full bg-current transition-transform ${sealed ? 'translate-x-5' : ''}`} />
+        </span>
+        Run in Docker
+      </button>
+    </PostPicture>
+  );
+};
+
 // ─── Table of Contents ───
 
 const TOC_ITEMS = [
@@ -281,6 +307,8 @@ const DockerSecretsPost = () => {
             ))}
           </div>
         </motion.header>
+
+        <HarbourPicture />
 
         {/* Content */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }}>

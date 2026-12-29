@@ -1,9 +1,10 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Calendar, Clock } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { usePageAnalytics } from '../hooks/usePageAnalytics';
 import '../fonts.css';
+import PostPicture from '../components/PostPicture';
 import ActiveViewers from '../components/ActiveViewers';
 import PageStats from '../components/PageStats';
 import LikeButton from '../components/LikeButton';
@@ -329,6 +330,41 @@ const ReplyApprovalAnimation = () => {
   );
 };
 
+// ─── Picture ───
+
+const PostOfficePicture = () => {
+  const [stamps, setStamps] = useState(0);
+  const [sent, setSent] = useState(false);
+
+  useEffect(() => {
+    if (!sent) return;
+    // As long as the next letter takes to arrive, in src/scenes/art/postoffice.js
+    const timer = setTimeout(() => setSent(false), 4800);
+    return () => clearTimeout(timer);
+  }, [sent]);
+
+  return (
+    <PostPicture
+      name="postoffice"
+      alt="Pixel art: a post office after midnight. Letters drop from a belt into a tray marked try again, and one waits under a lamp below a rubber stamp"
+      state={stamps}
+      caption={sent ? 'Sent. The next draft is on its way.' : 'Weak drafts go back to be rewritten. A good one stops here, and nothing leaves until you stamp it.'}
+    >
+      <button
+        aria-disabled={sent}
+        onClick={() => {
+          if (sent) return;
+          setStamps(stamps + 1);
+          setSent(true);
+        }}
+        className="min-h-11 px-4 rounded-lg font-semibold bg-[#001F3F] dark:bg-white text-white dark:text-[#001F3F] hover:opacity-80 transition-opacity cursor-pointer aria-disabled:opacity-60"
+      >
+        Stamp and send
+      </button>
+    </PostPicture>
+  );
+};
+
 // ─── Table of Contents ───
 
 const TOC_ITEMS = [
@@ -387,6 +423,8 @@ const LinkedinAgentPost = () => {
             ))}
           </div>
         </motion.header>
+
+        <PostOfficePicture />
 
         {/* Content */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }}>

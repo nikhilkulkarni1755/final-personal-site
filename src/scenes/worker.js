@@ -5,18 +5,29 @@ const scenes = import.meta.glob('./art/*.js', { import: 'default' })
 const FRAME = 1000 / 30
 
 let paused
+let painting
+let state = 'null'
+let clock = 2 // the moment the still pictures show
+let shown = false
+
+// Pictures the reader can change have a `show`
+const change = (next) => {
+  if (!painting?.show || JSON.stringify(next) === state) return
+  state = JSON.stringify(next)
+  painting.show(next, clock)
+  if (paused) clock += 5 // skip to the result
+  shown = false
+}
 
 onmessage = async ({ data }) => {
   paused = data.paused
-  if (!data.canvas) return
-  const painting = (await scenes[`./art/${data.scene}.js`]())()
+  if (!data.canvas) return change(data.state)
+  painting = (await scenes[`./art/${data.scene}.js`]())()
   const ctx = data.canvas.getContext('2d')
   const image = ctx.createImageData(W, H)
   const out = new Uint32Array(image.data.buffer)
   const table = new Uint32Array(256)
-  let clock = 2 // the moment the still pictures show
   let last = 0
-  let shown = false
 
   const draw = (now) => {
     requestAnimationFrame(draw)
@@ -31,5 +42,6 @@ onmessage = async ({ data }) => {
     if (!shown) postMessage('ready')
     shown = true
   }
+  change(data.state)
   requestAnimationFrame(draw)
 }

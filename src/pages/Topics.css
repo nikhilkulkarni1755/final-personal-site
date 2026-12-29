@@ -95,14 +95,6 @@
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
-.picture button {
-  position: absolute;
-  right: 6px;
-  bottom: 6px;
-  color: #fff;
-  background: rgb(0 0 0 / 0.55);
-  border-radius: 50%;
-}
 .card {
   min-height: calc(100% - var(--picture) - 40px);
   scroll-snap-align: start;
@@ -383,7 +375,7 @@
 
 @media (forced-colors: active) {
   .action,
-  .picture button,
+  .scene button,
   .message {
     border: 1px solid;
   }
