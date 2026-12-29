@@ -57,7 +57,7 @@ const FileTree = ({ files, selected, dirtyPaths, onSelect }: FileTreeProps) => {
         return (
           <div key={child.path}>
             <div
-              className="flex items-center gap-1.5 py-1 text-[12px] text-[#001F3F]/55 dark:text-white/50"
+              className="flex items-center gap-1.5 py-1 text-[12px] text-[#001F3F]/70 dark:text-white/60"
               style={{ paddingLeft: `${depth * 12 + 8}px` }}
             >
               <Folder className="h-3.5 w-3.5 shrink-0" />
@@ -102,7 +102,7 @@ const FileTree = ({ files, selected, dirtyPaths, onSelect }: FileTreeProps) => {
     <div className="flex h-full flex-col">
       <div className="border-b border-[#001F3F]/10 px-3 py-2 dark:border-white/10">
         <p className="font-mono text-[11px] font-semibold text-[#001F3F] dark:text-white">docscribe/</p>
-        <p className="text-[10px] text-[#001F3F]/40 dark:text-white/35">
+        <p className="text-[10px] text-[#001F3F]/70 dark:text-white/60">
           {files.length} files · {totalLines.toLocaleString()} lines
         </p>
       </div>

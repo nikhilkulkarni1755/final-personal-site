@@ -10,7 +10,7 @@ import CriteriaLegend from './CriteriaLegend';
 const EmptyState = () => (
   <div className="text-center py-12 sm:py-16 px-4 sm:px-6 rounded-lg border border-dashed border-[#001F3F]/20 dark:border-white/20 space-y-8">
     <div className="space-y-3">
-      <Telescope className="w-10 h-10 mx-auto text-[#001F3F]/40 dark:text-white/40" aria-hidden="true" />
+      <Telescope className="w-10 h-10 mx-auto text-[#001F3F]/70 dark:text-white/60" aria-hidden="true" />
       <p className="text-lg font-medium text-[#001F3F] dark:text-white">
         Nothing has cleared the bar yet.
       </p>

@@ -59,7 +59,7 @@ const Preview = ({ fileMap }: PreviewProps) => {
 
   if (!srcDoc) {
     return (
-      <div className="flex h-full items-center justify-center text-sm text-[#001F3F]/40 dark:text-white/40">
+      <div className="flex h-full items-center justify-center text-sm text-[#001F3F]/70 dark:text-white/60">
         No preview available
       </div>
     );

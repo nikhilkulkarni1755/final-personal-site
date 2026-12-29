@@ -106,8 +106,8 @@ const About = () => {
               >
                 <h3 className="text-xl font-bold text-[#001F3F] dark:text-white">{exp.title}</h3>
                 <p className="text-[#001F3F]/70 dark:text-white/70 font-medium">{exp.company}</p>
-                <p className="text-[#001F3F]/60 dark:text-white/60 text-sm">{exp.period}</p>
-                <p className="text-[#001F3F]/60 dark:text-white/60 text-sm">{exp.location}</p>
+                <p className="text-[#001F3F]/70 dark:text-white/60 text-sm">{exp.period}</p>
+                <p className="text-[#001F3F]/70 dark:text-white/60 text-sm">{exp.location}</p>
                 <ul className="mt-3 space-y-2">
                   {exp.responsibilities.map((responsibility, idx) => (
                     <li key={idx} className="text-[#001F3F]/70 dark:text-white/70 text-sm flex">
@@ -138,7 +138,7 @@ const About = () => {
               Bachelor of Science in Computer Science
             </h3>
             <p className="text-[#001F3F]/70 dark:text-white/70 font-medium">Rutgers University</p>
-            <p className="text-[#001F3F]/60 dark:text-white/60 text-sm">Class of 2021</p>
+            <p className="text-[#001F3F]/70 dark:text-white/60 text-sm">Class of 2021</p>
           </div>
         </motion.section>
 

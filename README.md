@@ -34,11 +34,10 @@ portfolio/
 │   │   ├── BlogCard.tsx
 │   │   └── Scene.tsx        # A pixel-art picture: still first, then moving
 │   ├── pages/              # Page components
-│   │   ├── Home.tsx
 │   │   ├── Projects.tsx
 │   │   ├── Blog.tsx
 │   │   ├── BlogPost.tsx
-│   │   ├── Topics.tsx       # /iridium, /oss and the other short links
+│   │   ├── Topics.tsx       # The homepage, /iridium, /oss and the other short links
 │   │   └── About.tsx
 │   ├── data/               # JSON data files
 │   │   ├── projects.json

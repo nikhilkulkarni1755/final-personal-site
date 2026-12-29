@@ -113,7 +113,7 @@ const FindDetail = () => {
           {find.tagline && (
             <p className="text-lg text-[#001F3F]/70 dark:text-white/70">{find.tagline}</p>
           )}
-          <div className="flex flex-wrap items-center gap-2 text-sm text-[#001F3F]/60 dark:text-white/60">
+          <div className="flex flex-wrap items-center gap-2 text-sm text-[#001F3F]/70 dark:text-white/60">
             <span>Found via {find.source_labels.join(', ')}</span>
             <span aria-hidden="true">&bull;</span>
             <time dateTime={find.found_at}>{formattedDate}</time>

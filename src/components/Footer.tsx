@@ -36,14 +36,14 @@ const Footer = () => {
           </div>
 
           {/* Copyright */}
-          <p className="text-sm text-[#001F3F]/60 dark:text-white/60">
+          <p className="text-sm text-[#001F3F]/70 dark:text-white/60">
             {currentYear} Nikhil Kulkarni. All rights reserved.
           </p>
 
           {/* Privacy Policy Link */}
           <Link
             to="/privacy-policy"
-            className="text-sm text-[#001F3F]/60 dark:text-white/60 hover:text-[#001F3F] dark:hover:text-white transition-colors underline"
+            className="text-sm text-[#001F3F]/70 dark:text-white/60 hover:text-[#001F3F] dark:hover:text-white transition-colors underline"
           >
             Privacy Policy
           </Link>

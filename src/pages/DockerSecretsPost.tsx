@@ -14,18 +14,18 @@ const MathBlock = ({ label, variant = 'purple', children }: { label: string; var
   const borderColors = { purple: 'border-l-[#7c6aff]', green: 'border-l-[#6affe0]', pink: 'border-l-[#ff6a9a]', yellow: 'border-l-[#ffc96a]' };
   const labelBgs = { purple: 'bg-[#7c6aff]', green: 'bg-[#6affe0]', pink: 'bg-[#ff6a9a]', yellow: 'bg-[#ffc96a]' };
   return (
-    <div className={`relative bg-[#f0f0f8] dark:bg-[#10101a] border border-[#d0d0e0] dark:border-[#2a2a45] border-l-[3px] ${borderColors[variant]} rounded-lg p-6 my-6 font-['DM_Mono',monospace] text-[0.9rem] overflow-x-auto`}>
+    <div tabIndex={0} className={`relative bg-[#f0f0f8] dark:bg-[#10101a] border border-[#d0d0e0] dark:border-[#2a2a45] border-l-[3px] ${borderColors[variant]} rounded-lg p-6 my-6 font-['DM_Mono',monospace] text-[0.9rem] overflow-x-auto`}>
       <span className={`absolute -top-px right-3 text-[0.6rem] tracking-[0.15em] uppercase ${labelBgs[variant]} text-black px-2 py-0.5 rounded-b font-medium`}>{label}</span>
-      <pre className="whitespace-pre text-[#001F3F] dark:text-[#e8e8f0] overflow-x-auto">{children}</pre>
+      <pre tabIndex={0} className="whitespace-pre text-[#001F3F] dark:text-[#e8e8f0] overflow-x-auto">{children}</pre>
     </div>
   );
 };
 
 const Callout = ({ type, children }: { type: 'insight' | 'warning' | 'result'; children: React.ReactNode }) => {
   const styles = {
-    insight: { bg: 'bg-[#7c6aff]/5 dark:bg-[#7c6aff]/[0.08]', border: 'border-[#7c6aff]', prefix: '◆ Insight — ', color: 'text-[#7c6aff]' },
-    warning: { bg: 'bg-[#ff6a9a]/5 dark:bg-[#ff6a9a]/[0.08]', border: 'border-[#ff6a9a]', prefix: '⚠ Warning — ', color: 'text-[#ff6a9a]' },
-    result: { bg: 'bg-[#6affe0]/5 dark:bg-[#6affe0]/[0.08]', border: 'border-[#6affe0]', prefix: '✓ Rule — ', color: 'text-[#6affe0]' },
+    insight: { bg: 'bg-[#7c6aff]/5 dark:bg-[#7c6aff]/[0.08]', border: 'border-[#7c6aff]', prefix: '◆ Insight — ', color: 'text-[#5540cc] dark:text-[#a99eff]' },
+    warning: { bg: 'bg-[#ff6a9a]/5 dark:bg-[#ff6a9a]/[0.08]', border: 'border-[#ff6a9a]', prefix: '⚠ Warning — ', color: 'text-[#b81f56] dark:text-[#ff6a9a]' },
+    result: { bg: 'bg-[#6affe0]/5 dark:bg-[#6affe0]/[0.08]', border: 'border-[#6affe0]', prefix: '✓ Rule — ', color: 'text-[#2c6a5c] dark:text-[#6affe0]' },
   };
   const s = styles[type];
   return (
@@ -37,7 +37,7 @@ const Callout = ({ type, children }: { type: 'insight' | 'warning' | 'result'; c
 };
 
 const SectionTag = ({ children }: { children: React.ReactNode }) => (
-  <div className="font-['DM_Mono',monospace] text-[0.65rem] tracking-[0.3em] uppercase text-[#7c6aff] mb-4 flex items-center gap-3">
+  <div className="font-['DM_Mono',monospace] text-[0.65rem] tracking-[0.3em] uppercase text-[#5540cc] dark:text-[#a99eff] mb-4 flex items-center gap-3">
     {children}
     <span className="flex-1 h-px bg-gradient-to-r from-[#7c6aff] to-transparent opacity-30" />
   </div>
@@ -52,7 +52,7 @@ const Lead = ({ children }: { children: React.ReactNode }) => (
 );
 
 const P = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-[#4a4a6a] dark:text-[#9090b0] mb-5 text-base leading-relaxed">{children}</p>
+  <p className="text-[#4a4a6a] dark:text-[#9c9cba] mb-5 text-base leading-relaxed">{children}</p>
 );
 
 const Strong = ({ children }: { children: React.ReactNode }) => (
@@ -60,11 +60,11 @@ const Strong = ({ children }: { children: React.ReactNode }) => (
 );
 
 const Em = ({ children }: { children: React.ReactNode }) => (
-  <em className="text-[#7c6aff] not-italic font-medium">{children}</em>
+  <em className="text-[#5540cc] dark:text-[#a99eff] not-italic font-medium">{children}</em>
 );
 
 const Code = ({ children }: { children: React.ReactNode }) => (
-  <code className="font-['DM_Mono',monospace] text-[0.85em] px-1.5 py-0.5 rounded bg-[#7c6aff]/10 text-[#7c6aff] border border-[#7c6aff]/20">{children}</code>
+  <code className="font-['DM_Mono',monospace] text-[0.85em] px-1.5 py-0.5 rounded bg-[#7c6aff]/10 text-[#5540cc] dark:text-[#a99eff] border border-[#7c6aff]/20">{children}</code>
 );
 
 // ─── Secret Leak Animation (Diagram 1) ───
@@ -105,64 +105,64 @@ const SecretLeakAnimation = () => {
       onClick={() => setRunning(r => !r)}
       title={running ? 'Click to pause' : 'Click to resume'}
     >
-      <div className="font-['DM_Mono',monospace] text-[0.6rem] tracking-[0.2em] uppercase text-[#6a6a8a] dark:text-[#9090b0] mb-4 text-center">
+      <div className="font-['DM_Mono',monospace] text-[0.6rem] tracking-[0.2em] uppercase text-[#5a5a78] dark:text-[#9c9cba] mb-4 text-center">
         secret exposure — two scenarios
       </div>
 
       <div className="grid grid-cols-2 gap-3 sm:gap-5">
         {/* ── UNSAFE panel ── */}
         <div className={`rounded-lg border p-3 sm:p-4 transition-all duration-500 ${unsafeActive ? 'border-[#ff6a9a] bg-[#ff6a9a]/[0.06]' : 'border-[#d0d0e0] dark:border-[#2a2a45] bg-[#f8f8fc] dark:bg-[#16162a]'}`}>
-          <div className={`font-['DM_Mono',monospace] text-[0.6rem] tracking-[0.18em] uppercase mb-3 transition-colors duration-300 ${unsafeActive ? 'text-[#ff6a9a]' : 'text-[#9a9ab0] dark:text-[#505070]'}`}>
+          <div className={`font-['DM_Mono',monospace] text-[0.6rem] tracking-[0.18em] uppercase mb-3 transition-colors duration-300 ${unsafeActive ? 'text-[#b81f56] dark:text-[#ff6a9a]' : 'text-[#5a5a78] dark:text-[#9c9cba]'}`}>
             ✗ hardcoded / grepped
           </div>
-          <div className={`font-['DM_Mono',monospace] text-[0.72rem] px-2 py-1.5 rounded border mb-2 transition-all duration-300 ${isExact('unsafe') || isAtLeast(['unsafe-reveal', 'unsafe-send']) ? 'border-[#ff6a9a]/60 bg-[#ff6a9a]/[0.1] text-[#ff6a9a]' : 'border-[#d0d0e0] dark:border-[#2a2a45] text-[#9a9ab0] dark:text-[#505070]'}`}>
+          <div className={`font-['DM_Mono',monospace] text-[0.72rem] px-2 py-1.5 rounded border mb-2 transition-all duration-300 ${isExact('unsafe') || isAtLeast(['unsafe-reveal', 'unsafe-send']) ? 'border-[#ff6a9a]/60 bg-[#ff6a9a]/[0.1] text-[#b81f56] dark:text-[#ff6a9a]' : 'border-[#d0d0e0] dark:border-[#2a2a45] text-[#5a5a78] dark:text-[#9c9cba]'}`}>
             $ grep -r &quot;password&quot; .
           </div>
-          <div className={`font-['DM_Mono',monospace] text-[0.72rem] px-2 py-1.5 rounded border mb-2 transition-all duration-300 ${isAtLeast(['unsafe-reveal', 'unsafe-send']) ? 'border-[#ff6a9a]/60 bg-[#ff6a9a]/[0.1] text-[#ff6a9a]' : 'border-[#d0d0e0] dark:border-[#2a2a45] text-[#9a9ab0] dark:text-[#505070]'}`}>
+          <div className={`font-['DM_Mono',monospace] text-[0.72rem] px-2 py-1.5 rounded border mb-2 transition-all duration-300 ${isAtLeast(['unsafe-reveal', 'unsafe-send']) ? 'border-[#ff6a9a]/60 bg-[#ff6a9a]/[0.1] text-[#b81f56] dark:text-[#ff6a9a]' : 'border-[#d0d0e0] dark:border-[#2a2a45] text-[#5a5a78] dark:text-[#9c9cba]'}`}>
             $ cat .env
           </div>
-          <div className={`font-['DM_Mono',monospace] text-[0.68rem] px-2 py-2 rounded border mb-2 transition-all duration-500 ${isAtLeast(['unsafe-reveal', 'unsafe-send']) ? 'border-[#ff6a9a] bg-[#ff6a9a]/[0.15] text-[#ff6a9a] shadow-[0_0_10px_rgba(255,106,154,0.3)]' : 'border-transparent text-transparent'}`}>
+          <div className={`font-['DM_Mono',monospace] text-[0.68rem] px-2 py-2 rounded border mb-2 transition-all duration-500 ${isAtLeast(['unsafe-reveal', 'unsafe-send']) ? 'border-[#ff6a9a] bg-[#ff6a9a]/[0.15] text-[#b81f56] dark:text-[#ff6a9a] shadow-[0_0_10px_rgba(255,106,154,0.3)]' : 'border-transparent text-transparent'}`}>
             DB_PASS=s3cr3t!<br />
             API_KEY=sk-abc123<br />
             VM_IP=192.168.1.1
           </div>
           <div className={`text-center transition-all duration-500 ${isAtLeast(['unsafe-send']) ? 'opacity-100' : 'opacity-0'}`}>
-            <div className="font-['DM_Mono',monospace] text-[0.65rem] text-[#ff6a9a] animate-pulse">↑ sent to LLM servers</div>
-            <div className="font-['DM_Mono',monospace] text-[0.58rem] text-[#ff6a9a]/70 mt-0.5">kept on their terms</div>
+            <div className="font-['DM_Mono',monospace] text-[0.65rem] text-[#b81f56] dark:text-[#ff6a9a] animate-pulse">↑ sent to LLM servers</div>
+            <div className="font-['DM_Mono',monospace] text-[0.58rem] text-[#b81f56] dark:text-[#ff6a9a] mt-0.5">kept on their terms</div>
           </div>
         </div>
 
         {/* ── SAFE panel ── */}
         <div className={`rounded-lg border p-3 sm:p-4 transition-all duration-500 ${safeActive ? 'border-[#6affe0] bg-[#6affe0]/[0.05]' : 'border-[#d0d0e0] dark:border-[#2a2a45] bg-[#f8f8fc] dark:bg-[#16162a]'}`}>
-          <div className={`font-['DM_Mono',monospace] text-[0.6rem] tracking-[0.18em] uppercase mb-3 transition-colors duration-300 ${safeActive ? 'text-[#6affe0]' : 'text-[#9a9ab0] dark:text-[#505070]'}`}>
+          <div className={`font-['DM_Mono',monospace] text-[0.6rem] tracking-[0.18em] uppercase mb-3 transition-colors duration-300 ${safeActive ? 'text-[#2c6a5c] dark:text-[#6affe0]' : 'text-[#5a5a78] dark:text-[#9c9cba]'}`}>
             ✓ injected
           </div>
-          <div className={`font-['DM_Mono',monospace] text-[0.68rem] px-2 py-1.5 rounded border mb-2 transition-all duration-300 ${isAtLeast(['safe', 'safe-agent', 'safe-shield']) ? 'border-[#6affe0]/60 bg-[#6affe0]/[0.08] text-[#5a9a8a] dark:text-[#6affe0]' : 'border-[#d0d0e0] dark:border-[#2a2a45] text-[#9a9ab0] dark:text-[#505070]'}`}>
+          <div className={`font-['DM_Mono',monospace] text-[0.68rem] px-2 py-1.5 rounded border mb-2 transition-all duration-300 ${isAtLeast(['safe', 'safe-agent', 'safe-shield']) ? 'border-[#6affe0]/60 bg-[#6affe0]/[0.08] text-[#2c6a5c] dark:text-[#6affe0]' : 'border-[#d0d0e0] dark:border-[#2a2a45] text-[#5a5a78] dark:text-[#9c9cba]'}`}>
             docker run \<br />
             {'  '}--env-file secrets.env
           </div>
-          <div className={`font-['DM_Mono',monospace] text-[0.68rem] px-2 py-2 rounded border mb-2 transition-all duration-500 ${isAtLeast(['safe-agent', 'safe-shield']) ? 'border-[#6affe0] bg-[#6affe0]/[0.12] text-[#5a9a8a] dark:text-[#6affe0] shadow-[0_0_10px_rgba(106,255,224,0.25)]' : 'border-transparent text-transparent'}`}>
+          <div className={`font-['DM_Mono',monospace] text-[0.68rem] px-2 py-2 rounded border mb-2 transition-all duration-500 ${isAtLeast(['safe-agent', 'safe-shield']) ? 'border-[#6affe0] bg-[#6affe0]/[0.12] text-[#2c6a5c] dark:text-[#6affe0] shadow-[0_0_10px_rgba(106,255,224,0.25)]' : 'border-transparent text-transparent'}`}>
             ssh $&#123;VM_IP&#125;<br />
             curl -H &quot;key: $&#123;API_KEY&#125;&quot;<br />
             psql $&#123;DB_URL&#125;
           </div>
           <div className={`text-center transition-all duration-500 ${isAtLeast(['safe-shield']) ? 'opacity-100' : 'opacity-0'}`}>
-            <div className="font-['DM_Mono',monospace] text-[0.65rem] text-[#6affe0]">⟳ LLM sees names only</div>
-            <div className="font-['DM_Mono',monospace] text-[0.58rem] text-[#6affe0]/70 mt-0.5">values stay local</div>
+            <div className="font-['DM_Mono',monospace] text-[0.65rem] text-[#2c6a5c] dark:text-[#6affe0]">⟳ LLM sees names only</div>
+            <div className="font-['DM_Mono',monospace] text-[0.58rem] text-[#2c6a5c] dark:text-[#6affe0] mt-0.5">values stay local</div>
           </div>
         </div>
       </div>
 
       <div className="mt-4 flex items-center justify-center gap-3">
         <span className={`w-3 h-3 rounded-full border-2 transition-all duration-300 ${unsafeActive ? 'border-[#ff6a9a] bg-[#ff6a9a]/40' : 'border-[#d0d0e0] dark:border-[#2a2a45]'}`} />
-        <span className="font-['DM_Mono',monospace] text-[0.6rem] text-[#6a6a8a] dark:text-[#9090b0]">unsafe path</span>
+        <span className="font-['DM_Mono',monospace] text-[0.6rem] text-[#5a5a78] dark:text-[#9c9cba]">unsafe path</span>
         <span className="flex-1 h-px bg-[#d0d0e0] dark:bg-[#2a2a45]" />
-        <span className="font-['DM_Mono',monospace] text-[0.6rem] text-[#6a6a8a] dark:text-[#9090b0]">safe path</span>
+        <span className="font-['DM_Mono',monospace] text-[0.6rem] text-[#5a5a78] dark:text-[#9c9cba]">safe path</span>
         <span className={`w-3 h-3 rounded-full border-2 transition-all duration-300 ${safeActive ? 'border-[#6affe0] bg-[#6affe0]/40' : 'border-[#d0d0e0] dark:border-[#2a2a45]'}`} />
       </div>
 
-      <div className="font-['DM_Mono',monospace] text-[0.78rem] text-[#6a6a8a] dark:text-[#9090b0] text-center min-h-[2.5rem] mt-4 px-2">{caption}</div>
-      <div className="font-['DM_Mono',monospace] text-[0.55rem] text-[#9a9ab0] dark:text-[#505070] text-center mt-1">{running ? 'click to pause' : 'click to resume'}</div>
+      <div className="font-['DM_Mono',monospace] text-[0.78rem] text-[#5a5a78] dark:text-[#9c9cba] text-center min-h-[2.5rem] mt-4 px-2">{caption}</div>
+      <div className="font-['DM_Mono',monospace] text-[0.55rem] text-[#5a5a78] dark:text-[#9c9cba] text-center mt-1">{running ? 'click to pause' : 'click to resume'}</div>
     </div>
   );
 };
@@ -171,58 +171,58 @@ const SecretLeakAnimation = () => {
 
 const DockerInjectDiagram = () => (
   <div className="my-8 p-5 bg-[#f0f0f8] dark:bg-[#10101a] border border-[#d0d0e0] dark:border-[#2a2a45] rounded-xl">
-    <div className="font-['DM_Mono',monospace] text-[0.6rem] tracking-[0.2em] uppercase text-[#6a6a8a] dark:text-[#9090b0] mb-5 text-center">
+    <div className="font-['DM_Mono',monospace] text-[0.6rem] tracking-[0.2em] uppercase text-[#5a5a78] dark:text-[#9c9cba] mb-5 text-center">
       injection flow — secrets never in the repo
     </div>
 
     {/* top row: source → docker run */}
     <div className="flex items-center justify-center gap-2 flex-wrap mb-3">
-      <div className="px-3 py-2 rounded border border-[#ffc96a]/60 bg-[#ffc96a]/[0.08] font-['DM_Mono',monospace] text-[0.72rem] text-[#b8860b] dark:text-[#ffc96a] text-center">
-        secrets.env<div className="text-[0.58rem] opacity-70 mt-0.5">outside repo</div>
+      <div className="px-3 py-2 rounded border border-[#ffc96a]/60 bg-[#ffc96a]/[0.08] font-['DM_Mono',monospace] text-[0.72rem] text-[#7d5a00] dark:text-[#ffc96a] text-center">
+        secrets.env<div className="text-[0.58rem] mt-0.5">outside repo</div>
       </div>
-      <span className="text-[#6a6a8a] dark:text-[#9090b0] text-base">→</span>
-      <div className="px-3 py-2 rounded border border-[#6affe0]/60 bg-[#6affe0]/[0.08] font-['DM_Mono',monospace] text-[0.72rem] text-[#5a9a8a] dark:text-[#6affe0] text-center">
-        docker run<div className="text-[0.58rem] opacity-70 mt-0.5">--env-file</div>
+      <span className="text-[#5a5a78] dark:text-[#9c9cba] text-base">→</span>
+      <div className="px-3 py-2 rounded border border-[#6affe0]/60 bg-[#6affe0]/[0.08] font-['DM_Mono',monospace] text-[0.72rem] text-[#2c6a5c] dark:text-[#6affe0] text-center">
+        docker run<div className="text-[0.58rem] mt-0.5">--env-file</div>
       </div>
-      <span className="text-[#6a6a8a] dark:text-[#9090b0] text-base">→</span>
-      <div className="px-3 py-2 rounded border border-[#6affe0] bg-[#6affe0]/[0.12] font-['DM_Mono',monospace] text-[0.72rem] text-[#5a9a8a] dark:text-[#6affe0] text-center shadow-[0_0_8px_rgba(106,255,224,0.2)]">
-        container<div className="text-[0.58rem] opacity-70 mt-0.5">process env vars</div>
+      <span className="text-[#5a5a78] dark:text-[#9c9cba] text-base">→</span>
+      <div className="px-3 py-2 rounded border border-[#6affe0] bg-[#6affe0]/[0.12] font-['DM_Mono',monospace] text-[0.72rem] text-[#2c6a5c] dark:text-[#6affe0] text-center shadow-[0_0_8px_rgba(106,255,224,0.2)]">
+        container<div className="text-[0.58rem] mt-0.5">process env vars</div>
       </div>
     </div>
 
-    <div className="text-center text-[#6a6a8a] dark:text-[#9090b0] text-base mb-3">↓</div>
+    <div className="text-center text-[#5a5a78] dark:text-[#9c9cba] text-base mb-3">↓</div>
 
     {/* agent row */}
     <div className="flex items-center justify-center gap-2 flex-wrap mb-3">
-      <div className="px-3 py-2 rounded border border-[#7c6aff]/60 bg-[#7c6aff]/[0.08] font-['DM_Mono',monospace] text-[0.68rem] text-[#7c6aff] text-center">
+      <div className="px-3 py-2 rounded border border-[#7c6aff]/60 bg-[#7c6aff]/[0.08] font-['DM_Mono',monospace] text-[0.68rem] text-[#5540cc] dark:text-[#a99eff] text-center">
         $&#123;API_KEY&#125;
       </div>
-      <div className="px-3 py-2 rounded border border-[#7c6aff]/60 bg-[#7c6aff]/[0.08] font-['DM_Mono',monospace] text-[0.68rem] text-[#7c6aff] text-center">
+      <div className="px-3 py-2 rounded border border-[#7c6aff]/60 bg-[#7c6aff]/[0.08] font-['DM_Mono',monospace] text-[0.68rem] text-[#5540cc] dark:text-[#a99eff] text-center">
         $&#123;DB_URL&#125;
       </div>
-      <div className="px-3 py-2 rounded border border-[#7c6aff]/60 bg-[#7c6aff]/[0.08] font-['DM_Mono',monospace] text-[0.68rem] text-[#7c6aff] text-center">
+      <div className="px-3 py-2 rounded border border-[#7c6aff]/60 bg-[#7c6aff]/[0.08] font-['DM_Mono',monospace] text-[0.68rem] text-[#5540cc] dark:text-[#a99eff] text-center">
         $&#123;VM_IP&#125;
       </div>
     </div>
 
-    <div className="text-center text-[#6a6a8a] dark:text-[#9090b0] text-base mb-3">↓</div>
+    <div className="text-center text-[#5a5a78] dark:text-[#9c9cba] text-base mb-3">↓</div>
 
     {/* agent sees */}
     <div className="flex items-center justify-center gap-3 flex-wrap">
-      <div className="px-4 py-2 rounded border border-[#6affe0] bg-[#6affe0]/[0.12] font-['DM_Mono',monospace] text-[0.72rem] text-[#5a9a8a] dark:text-[#6affe0] text-center shadow-[0_0_6px_rgba(106,255,224,0.2)]">
-        agent ✓<div className="text-[0.58rem] opacity-70 mt-0.5">sees names only</div>
+      <div className="px-4 py-2 rounded border border-[#6affe0] bg-[#6affe0]/[0.12] font-['DM_Mono',monospace] text-[0.72rem] text-[#2c6a5c] dark:text-[#6affe0] text-center shadow-[0_0_6px_rgba(106,255,224,0.2)]">
+        agent ✓<div className="text-[0.58rem] mt-0.5">sees names only</div>
       </div>
-      <span className="text-[#6a6a8a] dark:text-[#9090b0] text-base">→</span>
-      <div className="px-4 py-2 rounded border border-[#d0d0e0] dark:border-[#2a2a45] bg-[#f8f8fc] dark:bg-[#16162a] font-['DM_Mono',monospace] text-[0.72rem] text-[#6a6a8a] dark:text-[#9090b0] text-center">
-        LLM prompt<div className="text-[0.58rem] opacity-70 mt-0.5">no real values</div>
+      <span className="text-[#5a5a78] dark:text-[#9c9cba] text-base">→</span>
+      <div className="px-4 py-2 rounded border border-[#d0d0e0] dark:border-[#2a2a45] bg-[#f8f8fc] dark:bg-[#16162a] font-['DM_Mono',monospace] text-[0.72rem] text-[#5a5a78] dark:text-[#9c9cba] text-center">
+        LLM prompt<div className="text-[0.58rem] mt-0.5">no real values</div>
       </div>
-      <span className="text-[#6a6a8a] dark:text-[#9090b0] text-base">→</span>
-      <div className="px-4 py-2 rounded border border-[#6affe0]/40 bg-[#6affe0]/[0.05] font-['DM_Mono',monospace] text-[0.72rem] text-[#5a9a8a] dark:text-[#6affe0]/70 text-center">
-        Anthropic / OpenAI<div className="text-[0.58rem] opacity-70 mt-0.5">harmless log</div>
+      <span className="text-[#5a5a78] dark:text-[#9c9cba] text-base">→</span>
+      <div className="px-4 py-2 rounded border border-[#6affe0]/40 bg-[#6affe0]/[0.05] font-['DM_Mono',monospace] text-[0.72rem] text-[#2c6a5c] dark:text-[#6affe0] text-center">
+        Anthropic / OpenAI<div className="text-[0.58rem] mt-0.5">harmless log</div>
       </div>
     </div>
 
-    <div className="mt-4 text-center font-['DM_Mono',monospace] text-[0.65rem] text-[#6a6a8a] dark:text-[#9090b0]">
+    <div className="mt-4 text-center font-['DM_Mono',monospace] text-[0.65rem] text-[#5a5a78] dark:text-[#9c9cba]">
       bind mount keeps host files in sync — edits persist, nothing is copied
     </div>
   </div>
@@ -253,7 +253,7 @@ const DockerSecretsPost = () => {
 
         {/* Header */}
         <motion.header initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mb-12 space-y-6">
-          <div className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.25em] uppercase text-[#7c6aff] px-4 py-1.5 border border-[#7c6aff]/30 rounded-full bg-[#7c6aff]/[0.08] inline-block">
+          <div className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.25em] uppercase text-[#5540cc] dark:text-[#a99eff] px-4 py-1.5 border border-[#7c6aff]/30 rounded-full bg-[#7c6aff]/[0.08] inline-block">
             Agentic AI Engineering
           </div>
           <h1 className="font-['Playfair_Display',serif] text-[clamp(2.4rem,7vw,4.5rem)] font-black leading-none tracking-tight text-[#001F3F] dark:text-white">
@@ -262,8 +262,8 @@ const DockerSecretsPost = () => {
           <p className="text-lg text-[#001F3F]/70 dark:text-white/70 max-w-2xl leading-relaxed">
             Why your coding agent should never see your secrets — and how Docker makes that possible.
           </p>
-          <p className="text-sm text-[#001F3F]/60 dark:text-white/60">Author: Nikhil Kulkarni</p>
-          <div className="flex flex-wrap items-center gap-4 text-[#001F3F]/60 dark:text-white/60">
+          <p className="text-sm text-[#001F3F]/70 dark:text-white/60">Author: Nikhil Kulkarni</p>
+          <div className="flex flex-wrap items-center gap-4 text-[#001F3F]/70 dark:text-white/60">
             <div className="flex items-center space-x-2"><Calendar className="w-4 h-4" /><span>May 20, 2026</span></div>
             <div className="flex items-center space-x-2"><Clock className="w-4 h-4" /><span>3 min read</span></div>
           </div>
@@ -275,7 +275,7 @@ const DockerSecretsPost = () => {
           {/* TOC */}
           <div className="flex flex-wrap gap-2 pt-4">
             {TOC_ITEMS.map(item => (
-              <a key={item.id} href={`#${item.id}`} className="font-['DM_Mono',monospace] text-[0.7rem] tracking-wide px-3 py-1.5 border border-[#d0d0e0] dark:border-[#2a2a45] rounded bg-[#f0f0f8] dark:bg-[#10101a] text-[#6a6a8a] dark:text-[#9090b0] no-underline hover:border-[#7c6aff] hover:text-[#7c6aff] hover:bg-[#7c6aff]/[0.15] transition-all">
+              <a key={item.id} href={`#${item.id}`} className="font-['DM_Mono',monospace] text-[0.7rem] tracking-wide px-3 py-1.5 border border-[#d0d0e0] dark:border-[#2a2a45] rounded bg-[#f0f0f8] dark:bg-[#10101a] text-[#5a5a78] dark:text-[#9c9cba] no-underline hover:border-[#7c6aff] hover:text-[#7c6aff] hover:bg-[#7c6aff]/[0.15] transition-all">
                 {item.label}
               </a>
             ))}

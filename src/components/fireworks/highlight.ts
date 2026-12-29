@@ -222,8 +222,8 @@ export const TOKEN_CLASS: Record<TokenType, string> = {
   plain: 'text-[#001F3F]/85 dark:text-white/85',
   keyword: 'text-[#0B6FA4] dark:text-[#7EC8E3] font-medium',
   string: 'text-[#0F7B5A] dark:text-[#7FD8AE]',
-  comment: 'text-[#001F3F]/40 dark:text-white/35 italic',
+  comment: 'text-[#001F3F]/70 dark:text-white/60 italic',
   number: 'text-[#A24B00] dark:text-[#F4A340]',
   entity: 'text-[#6B3FA0] dark:text-[#C4A6F0]',
-  punct: 'text-[#001F3F]/55 dark:text-white/50',
+  punct: 'text-[#001F3F]/70 dark:text-white/60',
 };

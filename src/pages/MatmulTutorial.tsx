@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef } from 'react';
+import { Fragment, useState, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Calendar, Clock } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -14,7 +14,7 @@ const MathBlock = ({ label, variant = 'purple', children }: { label: string; var
   const borderColors = { purple: 'border-l-[#7c6aff]', green: 'border-l-[#6affe0]', pink: 'border-l-[#ff6a9a]', yellow: 'border-l-[#ffc96a]' };
   const labelBgs = { purple: 'bg-[#7c6aff]', green: 'bg-[#6affe0]', pink: 'bg-[#ff6a9a]', yellow: 'bg-[#ffc96a]' };
   return (
-    <div className={`relative bg-[#f0f0f8] dark:bg-[#10101a] border border-[#d0d0e0] dark:border-[#2a2a45] border-l-[3px] ${borderColors[variant]} rounded-lg p-6 my-6 font-['DM_Mono',monospace] text-[0.95rem] overflow-x-auto`}>
+    <div tabIndex={0} className={`relative bg-[#f0f0f8] dark:bg-[#10101a] border border-[#d0d0e0] dark:border-[#2a2a45] border-l-[3px] ${borderColors[variant]} rounded-lg p-6 my-6 font-['DM_Mono',monospace] text-[0.95rem] overflow-x-auto`}>
       <span className={`absolute -top-px right-3 text-[0.6rem] tracking-[0.15em] uppercase ${labelBgs[variant]} text-black px-2 py-0.5 rounded-b font-medium`}>{label}</span>
       <pre className="whitespace-pre-wrap text-[#001F3F] dark:text-[#e8e8f0]">{children}</pre>
     </div>
@@ -23,9 +23,9 @@ const MathBlock = ({ label, variant = 'purple', children }: { label: string; var
 
 const Callout = ({ type, children }: { type: 'insight' | 'warning' | 'gpu'; children: React.ReactNode }) => {
   const styles = {
-    insight: { bg: 'bg-[#7c6aff]/5 dark:bg-[#7c6aff]/[0.08]', border: 'border-[#7c6aff]', prefix: '💡 Key Insight — ', color: 'text-[#7c6aff]' },
-    warning: { bg: 'bg-[#ff6a9a]/5 dark:bg-[#ff6a9a]/[0.08]', border: 'border-[#ff6a9a]', prefix: '⚡ Important — ', color: 'text-[#ff6a9a]' },
-    gpu: { bg: 'bg-[#6affe0]/5 dark:bg-[#6affe0]/[0.08]', border: 'border-[#6affe0]', prefix: '🖥 Hardware — ', color: 'text-[#6affe0]' },
+    insight: { bg: 'bg-[#7c6aff]/5 dark:bg-[#7c6aff]/[0.08]', border: 'border-[#7c6aff]', prefix: '💡 Key Insight — ', color: 'text-[#5540cc] dark:text-[#a99eff]' },
+    warning: { bg: 'bg-[#ff6a9a]/5 dark:bg-[#ff6a9a]/[0.08]', border: 'border-[#ff6a9a]', prefix: '⚡ Important — ', color: 'text-[#b81f56] dark:text-[#ff6a9a]' },
+    gpu: { bg: 'bg-[#6affe0]/5 dark:bg-[#6affe0]/[0.08]', border: 'border-[#6affe0]', prefix: '🖥 Hardware — ', color: 'text-[#2c6a5c] dark:text-[#6affe0]' },
   };
   const s = styles[type];
   return (
@@ -37,7 +37,7 @@ const Callout = ({ type, children }: { type: 'insight' | 'warning' | 'gpu'; chil
 };
 
 const SectionTag = ({ children }: { children: React.ReactNode }) => (
-  <div className="font-['DM_Mono',monospace] text-[0.65rem] tracking-[0.3em] uppercase text-[#7c6aff] mb-4 flex items-center gap-3">
+  <div className="font-['DM_Mono',monospace] text-[0.65rem] tracking-[0.3em] uppercase text-[#5540cc] dark:text-[#a99eff] mb-4 flex items-center gap-3">
     {children}
     <span className="flex-1 h-px bg-gradient-to-r from-[#7c6aff] to-transparent opacity-30" />
   </div>
@@ -48,7 +48,7 @@ const SectionTitle = ({ children }: { children: React.ReactNode }) => (
 );
 
 const SectionSubtitle = ({ children }: { children: React.ReactNode }) => (
-  <h3 className="font-['Playfair_Display',serif] text-2xl font-bold mt-10 mb-4 text-[#5a9a8a] dark:text-[#6affe0]">{children}</h3>
+  <h3 className="font-['Playfair_Display',serif] text-2xl font-bold mt-10 mb-4 text-[#2c6a5c] dark:text-[#6affe0]">{children}</h3>
 );
 
 const Lead = ({ children }: { children: React.ReactNode }) => (
@@ -56,7 +56,7 @@ const Lead = ({ children }: { children: React.ReactNode }) => (
 );
 
 const P = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-[#4a4a6a] dark:text-[#9090b0] mb-5 text-base leading-relaxed">{children}</p>
+  <p className="text-[#4a4a6a] dark:text-[#9c9cba] mb-5 text-base leading-relaxed">{children}</p>
 );
 
 const Strong = ({ children }: { children: React.ReactNode }) => (
@@ -70,23 +70,23 @@ const ArchDiagram = ({ children }: { children: React.ReactNode }) => (
 const ArchBlock = ({ variant, label, desc }: { variant?: 'accent' | 'green' | 'pink' | 'yellow'; label: string; desc: string }) => {
   const base = 'w-full py-3 px-6 border rounded-lg text-center font-["DM_Mono",monospace] text-[0.8rem] transition-all hover:border-[#7c6aff] hover:bg-[#7c6aff]/[0.15] dark:hover:bg-[#7c6aff]/[0.15]';
   const variants: Record<string, string> = {
-    accent: 'border-[#7c6aff] bg-[#7c6aff]/10 text-[#7c6aff]',
-    green: 'border-[#6affe0] bg-[#6affe0]/[0.08] text-[#5a9a8a] dark:text-[#6affe0]',
-    pink: 'border-[#ff6a9a] bg-[#ff6a9a]/[0.08] text-[#ff6a9a]',
-    yellow: 'border-[#ffc96a] bg-[#ffc96a]/[0.08] text-[#b8860b] dark:text-[#ffc96a]',
+    accent: 'border-[#7c6aff] bg-[#7c6aff]/10 text-[#5540cc] dark:text-[#a99eff]',
+    green: 'border-[#6affe0] bg-[#6affe0]/[0.08] text-[#2c6a5c] dark:text-[#6affe0]',
+    pink: 'border-[#ff6a9a] bg-[#ff6a9a]/[0.08] text-[#b81f56] dark:text-[#ff6a9a]',
+    yellow: 'border-[#ffc96a] bg-[#ffc96a]/[0.08] text-[#7d5a00] dark:text-[#ffc96a]',
   };
   const defaultStyle = 'border-[#d0d0e0] dark:border-[#2a2a45] bg-[#f8f8fc] dark:bg-[#10101a] text-[#001F3F] dark:text-[#e8e8f0]';
   return (
     <div className={`${base} ${variant ? variants[variant] : defaultStyle}`}>
       {label}
-      <div className="font-['DM_Sans',sans-serif] text-[0.7rem] text-[#6a6a8a] dark:text-[#9090b0] mt-0.5">{desc}</div>
+      <div className="font-['DM_Sans',sans-serif] text-[0.7rem] text-[#5a5a78] dark:text-[#9c9cba] mt-0.5">{desc}</div>
     </div>
   );
 };
 
 const ArchArrow = () => (
   <div className="relative w-0.5 h-7 bg-gradient-to-b from-[#7c6aff] to-transparent">
-    <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 text-[#7c6aff] text-[0.6rem]">▼</span>
+    <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 text-[#5540cc] dark:text-[#a99eff] text-[0.6rem]">▼</span>
   </div>
 );
 
@@ -98,11 +98,11 @@ const FlowDiagram = ({ children, vertical }: { children: React.ReactNode; vertic
 
 const FlowBox = ({ variant, children }: { variant?: 'hi' | 'hi2' | 'hi3'; children: React.ReactNode }) => {
   const variants: Record<string, string> = {
-    hi: 'border-[#7c6aff] text-[#7c6aff] bg-[#7c6aff]/[0.15]',
-    hi2: 'border-[#6affe0] text-[#5a9a8a] dark:text-[#6affe0] bg-[#6affe0]/[0.08]',
-    hi3: 'border-[#ffc96a] text-[#b8860b] dark:text-[#ffc96a] bg-[#ffc96a]/[0.08]',
+    hi: 'border-[#7c6aff] text-[#5540cc] dark:text-[#a99eff] bg-[#7c6aff]/[0.15]',
+    hi2: 'border-[#6affe0] text-[#2c6a5c] dark:text-[#6affe0] bg-[#6affe0]/[0.08]',
+    hi3: 'border-[#ffc96a] text-[#7d5a00] dark:text-[#ffc96a] bg-[#ffc96a]/[0.08]',
   };
-  const defaultStyle = 'border-[#d0d0e0] dark:border-[#2a2a45] bg-[#f8f8fc] dark:bg-[#16162a] text-[#6a6a8a] dark:text-[#9090b0]';
+  const defaultStyle = 'border-[#d0d0e0] dark:border-[#2a2a45] bg-[#f8f8fc] dark:bg-[#16162a] text-[#5a5a78] dark:text-[#9c9cba]';
   return (
     <div className={`px-4 py-2 border rounded-md font-['DM_Mono',monospace] text-[0.75rem] text-center ${variant ? variants[variant] : defaultStyle}`}>
       {children}
@@ -111,15 +111,15 @@ const FlowBox = ({ variant, children }: { variant?: 'hi' | 'hi2' | 'hi3'; childr
 };
 
 const FlowArrow = ({ vertical }: { vertical?: boolean }) => (
-  <span className="text-[#6a6a8a] dark:text-[#9090b0] text-base text-center">{vertical ? '↓' : '→'}</span>
+  <span className="text-[#5a5a78] dark:text-[#9c9cba] text-base text-center">{vertical ? '↓' : '→'}</span>
 );
 
-const Cell = ({ children, highlight, resultHighlight, style }: { children: React.ReactNode; highlight?: boolean; resultHighlight?: boolean; style?: React.CSSProperties }) => {
+const Cell = ({ children, highlight, resultHighlight, negative }: { children: React.ReactNode; highlight?: boolean; resultHighlight?: boolean; negative?: boolean }) => {
   let cls = 'w-11 h-11 flex items-center justify-center font-["DM_Mono",monospace] text-[0.9rem] rounded-md border transition-all duration-300 ';
-  if (highlight) cls += 'bg-[#7c6aff]/25 border-[#7c6aff] text-[#7c6aff] ';
-  else if (resultHighlight) cls += 'bg-[#6affe0]/20 border-[#6affe0] text-[#5a9a8a] dark:text-[#6affe0] ';
-  else cls += 'bg-[#eeeef4] dark:bg-[#16162a] border-[#d0d0e0] dark:border-[#2a2a45] text-[#001F3F] dark:text-[#e8e8f0] ';
-  return <div className={cls} style={style}>{children}</div>;
+  if (highlight) cls += 'bg-[#7c6aff]/25 border-[#7c6aff] text-[#5540cc] dark:text-[#a99eff] ';
+  else if (resultHighlight) cls += 'bg-[#6affe0]/20 border-[#6affe0] text-[#2c6a5c] dark:text-[#6affe0] ';
+  else cls += 'bg-[#eeeef4] dark:bg-[#16162a] border-[#d0d0e0] dark:border-[#2a2a45] ' + (negative ? 'text-[#b81f56] dark:text-[#ff6a9a]' : 'text-[#001F3F] dark:text-[#e8e8f0]');
+  return <div className={cls}>{children}</div>;
 };
 
 const Matrix = ({ children }: { children: React.ReactNode }) => (
@@ -135,12 +135,12 @@ const MatrixRowCells = ({ children }: { children: React.ReactNode }) => (
 );
 
 const CompareTable = ({ headers, rows }: { headers: string[]; rows: string[][] }) => (
-  <div className="overflow-x-auto my-6">
+  <div tabIndex={0} className="overflow-x-auto my-6">
     <table className="w-full border-collapse text-[0.9rem]">
       <thead>
         <tr>
           {headers.map(h => (
-            <th key={h} className="font-['DM_Mono',monospace] text-[0.7rem] tracking-[0.15em] uppercase p-3 text-left bg-[#f0f0f8] dark:bg-[#10101a] border-b-2 border-[#d0d0e0] dark:border-[#2a2a45] text-[#7c6aff]">{h}</th>
+            <th key={h} className="font-['DM_Mono',monospace] text-[0.7rem] tracking-[0.15em] uppercase p-3 text-left bg-[#f0f0f8] dark:bg-[#10101a] border-b-2 border-[#d0d0e0] dark:border-[#2a2a45] text-[#5540cc] dark:text-[#a99eff]">{h}</th>
           ))}
         </tr>
       </thead>
@@ -148,7 +148,7 @@ const CompareTable = ({ headers, rows }: { headers: string[]; rows: string[][] }
         {rows.map((row, i) => (
           <tr key={i} className="hover:bg-[#f4f4fa] dark:hover:bg-[#10101a]">
             {row.map((cell, j) => (
-              <td key={j} className={`p-3 border-b border-[#d0d0e0] dark:border-[#2a2a45] align-top ${j === 0 ? 'text-[#001F3F] dark:text-[#e8e8f0] font-medium' : 'text-[#6a6a8a] dark:text-[#9090b0]'}`}>{cell}</td>
+              <td key={j} className={`p-3 border-b border-[#d0d0e0] dark:border-[#2a2a45] align-top ${j === 0 ? 'text-[#001F3F] dark:text-[#e8e8f0] font-medium' : 'text-[#5a5a78] dark:text-[#9c9cba]'}`}>{cell}</td>
             ))}
           </tr>
         ))}
@@ -212,30 +212,30 @@ const MatMulAnimation = () => {
   return (
     <div className="bg-[#f0f0f8] dark:bg-[#10101a] border border-[#d0d0e0] dark:border-[#2a2a45] rounded-xl overflow-hidden my-8">
       <div className="bg-[#e8e8f0] dark:bg-[#16162a] px-6 py-4 border-b border-[#d0d0e0] dark:border-[#2a2a45] flex items-center justify-between">
-        <span className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.15em] uppercase text-[#7c6aff]">Interactive · 2×3 times 3×2</span>
-        <button onClick={runAnim} className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.1em] uppercase px-5 py-2 border border-[#7c6aff] rounded-md bg-transparent text-[#7c6aff] cursor-pointer hover:bg-[#7c6aff]/[0.15] transition-all">{btnText}</button>
+        <span className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.15em] uppercase text-[#5540cc] dark:text-[#a99eff]">Interactive · 2×3 times 3×2</span>
+        <button onClick={runAnim} className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.1em] uppercase px-5 py-2 border border-[#7c6aff] rounded-md bg-transparent text-[#5540cc] dark:text-[#a99eff] cursor-pointer hover:bg-[#7c6aff]/[0.15] transition-all">{btnText}</button>
       </div>
       <div className="p-6">
         <div className="flex items-center gap-6 flex-wrap justify-center mb-6">
           <div className="text-center">
-            <div className="font-['DM_Mono',monospace] text-[0.65rem] text-[#6a6a8a] dark:text-[#9090b0] mb-2">A (2×3)</div>
+            <div className="font-['DM_Mono',monospace] text-[0.65rem] text-[#5a5a78] dark:text-[#9c9cba] mb-2">A (2×3)</div>
             <Matrix>
               <MatrixRowCells>{aFlat.slice(0, 3).map((v, i) => <Cell key={i} highlight={highlightA.has(i)}>{v}</Cell>)}</MatrixRowCells>
               <MatrixRowCells>{aFlat.slice(3, 6).map((v, i) => <Cell key={i + 3} highlight={highlightA.has(i + 3)}>{v}</Cell>)}</MatrixRowCells>
             </Matrix>
           </div>
-          <span className="font-['Playfair_Display',serif] text-3xl text-[#ff6a9a]">×</span>
+          <span className="font-['Playfair_Display',serif] text-3xl text-[#b81f56] dark:text-[#ff6a9a]">×</span>
           <div className="text-center">
-            <div className="font-['DM_Mono',monospace] text-[0.65rem] text-[#6a6a8a] dark:text-[#9090b0] mb-2">B (3×2)</div>
+            <div className="font-['DM_Mono',monospace] text-[0.65rem] text-[#5a5a78] dark:text-[#9c9cba] mb-2">B (3×2)</div>
             <Matrix>
               <MatrixRowCells>{bFlat.slice(0, 2).map((v, i) => <Cell key={i} highlight={highlightB.has(i)}>{v}</Cell>)}</MatrixRowCells>
               <MatrixRowCells>{bFlat.slice(2, 4).map((v, i) => <Cell key={i + 2} highlight={highlightB.has(i + 2)}>{v}</Cell>)}</MatrixRowCells>
               <MatrixRowCells>{bFlat.slice(4, 6).map((v, i) => <Cell key={i + 4} highlight={highlightB.has(i + 4)}>{v}</Cell>)}</MatrixRowCells>
             </Matrix>
           </div>
-          <span className="font-['Playfair_Display',serif] text-3xl text-[#ff6a9a]">=</span>
+          <span className="font-['Playfair_Display',serif] text-3xl text-[#b81f56] dark:text-[#ff6a9a]">=</span>
           <div className="text-center">
-            <div className="font-['DM_Mono',monospace] text-[0.65rem] text-[#6a6a8a] dark:text-[#9090b0] mb-2">C (2×2)</div>
+            <div className="font-['DM_Mono',monospace] text-[0.65rem] text-[#5a5a78] dark:text-[#9c9cba] mb-2">C (2×2)</div>
             <Matrix>
               <MatrixRowCells>
                 <Cell resultHighlight={resultHighlight === '00'}>{resultCells['00'] ?? '?'}</Cell>
@@ -248,7 +248,7 @@ const MatMulAnimation = () => {
             </Matrix>
           </div>
         </div>
-        <div className="font-['DM_Mono',monospace] text-[0.8rem] text-[#6a6a8a] dark:text-[#9090b0] text-center min-h-[2rem]">{explain}</div>
+        <div className="font-['DM_Mono',monospace] text-[0.8rem] text-[#5a5a78] dark:text-[#9c9cba] text-center min-h-[2rem]">{explain}</div>
       </div>
     </div>
   );
@@ -271,33 +271,33 @@ const AttentionHeatmap = () => {
   return (
     <div className="bg-[#f0f0f8] dark:bg-[#10101a] border border-[#d0d0e0] dark:border-[#2a2a45] rounded-xl overflow-hidden my-8">
       <div className="bg-[#e8e8f0] dark:bg-[#16162a] px-6 py-4 border-b border-[#d0d0e0] dark:border-[#2a2a45]">
-        <span className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.15em] uppercase text-[#7c6aff]">Attention Heatmap — "The cat sat on the mat"</span>
+        <span className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.15em] uppercase text-[#5540cc] dark:text-[#a99eff]">Attention Heatmap — "The cat sat on the mat"</span>
       </div>
       <div className="p-6">
         <div className="mx-auto" style={{ display: 'grid', gridTemplateColumns: `36px repeat(${n}, 40px)`, gap: '2px', maxWidth: 36 + n * 42 + 'px' }}>
           {/* header row */}
           <div className="h-9" />
           {ATTN_TOKENS.map(t => (
-            <div key={t + '-h'} className="h-9 flex items-center justify-center font-['DM_Mono',monospace] text-[0.6rem] text-[#6a6a8a] dark:text-[#9090b0]" style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>{t}</div>
+            <div key={t + '-h'} className="h-9 flex items-center justify-center font-['DM_Mono',monospace] text-[0.6rem] text-[#5a5a78] dark:text-[#9c9cba]" style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>{t}</div>
           ))}
           {/* data rows */}
           {ATTN_TOKENS.map((rowTok, i) => (
-            <>
-              <div key={rowTok + '-l'} className="h-10 flex items-center font-['DM_Mono',monospace] text-[0.6rem] text-[#6a6a8a] dark:text-[#9090b0] pr-1">{rowTok}</div>
+            <Fragment key={rowTok + i}>
+              <div className="h-10 flex items-center font-['DM_Mono',monospace] text-[0.6rem] text-[#5a5a78] dark:text-[#9c9cba] pr-1">{rowTok}</div>
               {ATTN_WEIGHTS[i].map((w, j) => (
                 <div
                   key={`${i}-${j}`}
-                  className="w-10 h-10 rounded-[3px] flex items-center justify-center font-['DM_Mono',monospace] text-[0.55rem] border border-[#7c6aff]/20 cursor-default transition-transform hover:scale-110"
-                  style={{ background: `rgba(124,106,255,${w * 0.8})`, color: `rgba(${w > 0.5 ? '255,255,255' : '0,0,0'},${w > 0.5 ? 0.8 : 0.3})` }}
+                  className="w-10 h-10 rounded-[3px] flex items-center justify-center font-['DM_Mono',monospace] text-[0.55rem] text-black dark:text-white border border-[#7c6aff]/20 cursor-default transition-transform hover:scale-110"
+                  style={{ background: `rgba(124,106,255,${w * 0.8})` }}
                   title={`${ATTN_TOKENS[i]} → ${ATTN_TOKENS[j]}: ${w.toFixed(2)}`}
                 >
                   {w.toFixed(1)}
                 </div>
               ))}
-            </>
+            </Fragment>
           ))}
         </div>
-        <div className="mt-4 font-['DM_Mono',monospace] text-[0.7rem] text-[#6a6a8a] dark:text-[#9090b0] text-center">
+        <div className="mt-4 font-['DM_Mono',monospace] text-[0.7rem] text-[#5a5a78] dark:text-[#9c9cba] text-center">
           Each cell = attention weight from row-token → col-token. Darker = stronger attention.
         </div>
       </div>
@@ -345,11 +345,11 @@ const GPUVisualization_OLD = () => {
   return (
     <div className="bg-[#f0f0f8] dark:bg-[#10101a] border border-[#d0d0e0] dark:border-[#2a2a45] rounded-xl overflow-hidden my-8">
       <div className="bg-[#e8e8f0] dark:bg-[#16162a] px-6 py-4 border-b border-[#d0d0e0] dark:border-[#2a2a45] flex items-center justify-between">
-        <span className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.15em] uppercase text-[#7c6aff]">GPU Core Visualization — Parallel MatMul</span>
-        <button onClick={runAnim} className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.1em] uppercase px-5 py-2 border border-[#7c6aff] rounded-md bg-transparent text-[#7c6aff] cursor-pointer hover:bg-[#7c6aff]/[0.15] transition-all">{btnText}</button>
+        <span className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.15em] uppercase text-[#5540cc] dark:text-[#a99eff]">GPU Core Visualization — Parallel MatMul</span>
+        <button onClick={runAnim} className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.1em] uppercase px-5 py-2 border border-[#7c6aff] rounded-md bg-transparent text-[#5540cc] dark:text-[#a99eff] cursor-pointer hover:bg-[#7c6aff]/[0.15] transition-all">{btnText}</button>
       </div>
       <div className="p-6">
-        <p className="font-['DM_Mono',monospace] text-[0.7rem] text-[#6a6a8a] dark:text-[#9090b0] mb-4">256 GPU cores computing a matrix multiply in parallel. Each core = one output cell.</p>
+        <p className="font-['DM_Mono',monospace] text-[0.7rem] text-[#5a5a78] dark:text-[#9c9cba] mb-4">256 GPU cores computing a matrix multiply in parallel. Each core = one output cell.</p>
         <div className="grid gap-[3px] p-4 bg-[#e8e8f0] dark:bg-[#10101a] border border-[#d0d0e0] dark:border-[#2a2a45] rounded-lg" style={{ gridTemplateColumns: 'repeat(16, 1fr)' }}>
           {Array.from({ length: 256 }, (_, i) => {
             const state = cores[i];
@@ -360,7 +360,7 @@ const GPUVisualization_OLD = () => {
             return <div key={i} className={cls} />;
           })}
         </div>
-        <div className="font-['DM_Mono',monospace] text-[0.75rem] text-[#6a6a8a] dark:text-[#9090b0] mt-4 text-center">{status}</div>
+        <div className="font-['DM_Mono',monospace] text-[0.75rem] text-[#5a5a78] dark:text-[#9c9cba] mt-4 text-center">{status}</div>
       </div>
     </div>
   );
@@ -450,15 +450,15 @@ const GPUFullViz = () => {
   return (
     <div className="bg-[#f0f0f8] dark:bg-[#10101a] border border-[#d0d0e0] dark:border-[#2a2a45] rounded-xl overflow-hidden my-8">
       <div className="bg-[#e8e8f0] dark:bg-[#16162a] px-6 py-4 border-b border-[#d0d0e0] dark:border-[#2a2a45] flex items-center justify-between">
-        <span className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.15em] uppercase text-[#7c6aff]">GPU — Pull Model (HBM → SRAM → Cores)</span>
-        <button onClick={runAnim} className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.1em] uppercase px-5 py-2 border border-[#7c6aff] rounded-md bg-transparent text-[#7c6aff] cursor-pointer hover:bg-[#7c6aff]/[0.15] transition-all">{btnText}</button>
+        <span className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.15em] uppercase text-[#5540cc] dark:text-[#a99eff]">GPU — Pull Model (HBM → SRAM → Cores)</span>
+        <button onClick={runAnim} className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.1em] uppercase px-5 py-2 border border-[#7c6aff] rounded-md bg-transparent text-[#5540cc] dark:text-[#a99eff] cursor-pointer hover:bg-[#7c6aff]/[0.15] transition-all">{btnText}</button>
       </div>
       <div className="p-6">
         {/* HBM bar */}
         <div className={`rounded-lg border-2 p-3 mb-3 text-center font-['DM_Mono',monospace] text-[0.7rem] transition-all duration-500 ${
           hbmActive
-            ? 'border-[#ffc96a] bg-[#ffc96a]/10 text-[#b8860b] dark:text-[#ffc96a]'
-            : 'border-[#d0d0e0] dark:border-[#2a2a45] bg-[#f8f8fc] dark:bg-[#0d0d18] text-[#6a6a8a] dark:text-[#9090b0]'
+            ? 'border-[#ffc96a] bg-[#ffc96a]/10 text-[#7d5a00] dark:text-[#ffc96a]'
+            : 'border-[#d0d0e0] dark:border-[#2a2a45] bg-[#f8f8fc] dark:bg-[#0d0d18] text-[#5a5a78] dark:text-[#9c9cba]'
         }`}>
           HBM (High Bandwidth Memory) — 80 GB, 3.35 TB/s
           {hbmActive && <span className="ml-2 animate-pulse">●</span>}
@@ -466,7 +466,7 @@ const GPUFullViz = () => {
 
         {/* Arrow */}
         <div className="flex justify-center my-1">
-          <div className={`text-sm transition-colors ${hbmActive ? 'text-[#ffc96a]' : 'text-[#6a6a8a] dark:text-[#9090b0]'}`}>
+          <div className={`text-sm transition-colors ${hbmActive ? 'text-[#7d5a00]' : 'text-[#5a5a78] dark:text-[#9c9cba]'}`}>
             {phase === 'loading' ? '↓ reading tiles' : phase === 'writeback' ? '↑ writing results' : '↕'}
           </div>
         </div>
@@ -481,7 +481,7 @@ const GPUFullViz = () => {
             }`}>
               {/* SRAM label */}
               <div className={`text-center font-['DM_Mono',monospace] text-[0.6rem] mb-2 transition-colors ${
-                sramBlocks.has(b) ? 'text-[#7c6aff]' : 'text-[#9a9ab0] dark:text-[#505070]'
+                sramBlocks.has(b) ? 'text-[#5540cc] dark:text-[#a99eff]' : 'text-[#5a5a78] dark:text-[#9c9cba]'
               }`}>
                 Block {b} · SRAM {sramBlocks.has(b) ? '(tile loaded)' : '(empty)'}
               </div>
@@ -493,7 +493,7 @@ const GPUFullViz = () => {
           ))}
         </div>
 
-        <div className="font-['DM_Mono',monospace] text-[0.75rem] text-[#6a6a8a] dark:text-[#9090b0] mt-4 text-center">{status}</div>
+        <div className="font-['DM_Mono',monospace] text-[0.75rem] text-[#5a5a78] dark:text-[#9c9cba] mt-4 text-center">{status}</div>
       </div>
     </div>
   );
@@ -609,8 +609,8 @@ const TPUFullViz = () => {
   return (
     <div className="bg-[#f0f0f8] dark:bg-[#10101a] border border-[#d0d0e0] dark:border-[#2a2a45] rounded-xl overflow-hidden my-8">
       <div className="bg-[#e8e8f0] dark:bg-[#16162a] px-6 py-4 border-b border-[#d0d0e0] dark:border-[#2a2a45] flex items-center justify-between">
-        <span className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.15em] uppercase text-[#ff6a9a]">TPU — Push Model (Systolic Array)</span>
-        <button onClick={runAnim} className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.1em] uppercase px-5 py-2 border border-[#ff6a9a] rounded-md bg-transparent text-[#ff6a9a] cursor-pointer hover:bg-[#ff6a9a]/[0.15] transition-all">{btnText}</button>
+        <span className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.15em] uppercase text-[#b81f56] dark:text-[#ff6a9a]">TPU — Push Model (Systolic Array)</span>
+        <button onClick={runAnim} className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.1em] uppercase px-5 py-2 border border-[#ff6a9a] rounded-md bg-transparent text-[#b81f56] dark:text-[#ff6a9a] cursor-pointer hover:bg-[#ff6a9a]/[0.15] transition-all">{btnText}</button>
       </div>
       <div className="p-6">
         <div className="flex justify-center">
@@ -619,7 +619,7 @@ const TPUFullViz = () => {
             <div className="flex ml-10 mb-1">
               {Array.from({ length: SYSTOLIC_SIZE }, (_, c) => (
                 <div key={c} className={`w-8 h-5 flex items-center justify-center font-['DM_Mono',monospace] text-[0.55rem] transition-colors duration-300 ${
-                  colInputs.has(c) ? 'text-[#ffc96a]' : 'text-[#9a9ab0] dark:text-[#505070]'
+                  colInputs.has(c) ? 'text-[#7d5a00]' : 'text-[#5a5a78] dark:text-[#9c9cba]'
                 }`}>
                   {colInputs.has(c) ? '↓B' + c : 'B' + c}
                 </div>
@@ -630,7 +630,7 @@ const TPUFullViz = () => {
             {Array.from({ length: SYSTOLIC_SIZE }, (_, r) => (
               <div key={r} className="flex items-center">
                 <div className={`w-10 text-right pr-2 font-['DM_Mono',monospace] text-[0.55rem] transition-colors duration-300 ${
-                  rowInputs.has(r) ? 'text-[#ffc96a]' : 'text-[#9a9ab0] dark:text-[#505070]'
+                  rowInputs.has(r) ? 'text-[#7d5a00]' : 'text-[#5a5a78] dark:text-[#9c9cba]'
                 }`}>
                   {rowInputs.has(r) ? 'A' + r + '→' : 'A' + r}
                 </div>
@@ -640,7 +640,7 @@ const TPUFullViz = () => {
                     let cls = 'w-8 h-8 rounded-[2px] border transition-all duration-200 flex items-center justify-center text-[0.5rem] font-["DM_Mono",monospace] ';
                     if (state === 'computing') cls += 'bg-[#ff6a9a] border-[#ff6a9a] shadow-[0_0_6px_rgba(255,106,154,0.6)] text-white';
                     else if (state === 'done') cls += 'bg-[#6affe0] border-[#6affe0] text-[#0a0a0f]';
-                    else if (state === 'weighted') cls += 'bg-[#ff6a9a]/10 border-[#ff6a9a]/30 text-[#ff6a9a]/50';
+                    else if (state === 'weighted') cls += 'bg-[#ff6a9a]/10 border-[#ff6a9a]/30 text-[#b81f56] dark:text-[#ff6a9a]';
                     else cls += 'bg-[#eeeef4] dark:bg-[#16162a] border-[#d0d0e0] dark:border-[#2a2a45] text-transparent';
                     return <div key={c} className={cls}>{state === 'weighted' ? 'W' : state === 'computing' ? '×+' : state === 'done' ? '✓' : ''}</div>;
                   })}
@@ -650,21 +650,21 @@ const TPUFullViz = () => {
 
             {/* Arrow from array to accumulators */}
             <div className="flex ml-10 my-1">
-              <div className="font-['DM_Mono',monospace] text-[0.55rem] text-[#6a6a8a] dark:text-[#9090b0]">
+              <div className="font-['DM_Mono',monospace] text-[0.55rem] text-[#5a5a78] dark:text-[#9c9cba]">
                 ↓ partial sums exit bottom edge
               </div>
             </div>
 
             {/* Accumulator row */}
             <div className="flex items-center">
-              <div className="w-10 text-right pr-2 font-['DM_Mono',monospace] text-[0.5rem] text-[#6a6a8a] dark:text-[#9090b0]">ACC</div>
+              <div className="w-10 text-right pr-2 font-['DM_Mono',monospace] text-[0.5rem] text-[#5a5a78] dark:text-[#9c9cba]">ACC</div>
               <div className="flex gap-[2px]">
                 {Array.from({ length: SYSTOLIC_SIZE }, (_, c) => {
                   const state = accumulators[c] || 'idle';
                   let cls = 'w-8 h-8 rounded-[2px] border transition-all duration-300 flex items-center justify-center text-[0.5rem] font-["DM_Mono",monospace] ';
                   if (state === 'full') cls += 'bg-[#6affe0] border-[#6affe0] text-[#0a0a0f]';
-                  else if (state === 'filling') cls += 'bg-[#ffc96a]/40 border-[#ffc96a] text-[#b8860b] dark:text-[#ffc96a] animate-pulse';
-                  else cls += 'bg-[#eeeef4] dark:bg-[#16162a] border-[#d0d0e0] dark:border-[#2a2a45] text-[#9a9ab0] dark:text-[#505070]';
+                  else if (state === 'filling') cls += 'bg-[#ffc96a]/40 border-[#ffc96a] text-[#7d5a00] dark:text-[#ffc96a] animate-pulse';
+                  else cls += 'bg-[#eeeef4] dark:bg-[#16162a] border-[#d0d0e0] dark:border-[#2a2a45] text-[#5a5a78] dark:text-[#9c9cba]';
                   return <div key={c} className={cls}>{state === 'full' ? '✓' : state === 'filling' ? 'Σ' : '·'}</div>;
                 })}
               </div>
@@ -674,7 +674,7 @@ const TPUFullViz = () => {
 
         {/* Arrow to Unified Buffer */}
         <div className="flex justify-center my-2">
-          <div className={`text-sm transition-colors ${unifiedBufferActive ? 'text-[#6affe0]' : 'text-[#6a6a8a] dark:text-[#9090b0]'}`}>
+          <div className={`text-sm transition-colors ${unifiedBufferActive ? 'text-[#2c6a5c] dark:text-[#6affe0]' : 'text-[#5a5a78] dark:text-[#9c9cba]'}`}>
             ↓
           </div>
         </div>
@@ -682,14 +682,14 @@ const TPUFullViz = () => {
         {/* Unified Buffer bar */}
         <div className={`rounded-lg border-2 p-3 text-center font-['DM_Mono',monospace] text-[0.7rem] transition-all duration-500 ${
           unifiedBufferActive
-            ? 'border-[#6affe0] bg-[#6affe0]/10 text-[#5a9a8a] dark:text-[#6affe0]'
-            : 'border-[#d0d0e0] dark:border-[#2a2a45] bg-[#f8f8fc] dark:bg-[#0d0d18] text-[#6a6a8a] dark:text-[#9090b0]'
+            ? 'border-[#6affe0] bg-[#6affe0]/10 text-[#2c6a5c] dark:text-[#6affe0]'
+            : 'border-[#d0d0e0] dark:border-[#2a2a45] bg-[#f8f8fc] dark:bg-[#0d0d18] text-[#5a5a78] dark:text-[#9c9cba]'
         }`}>
           Unified Buffer (On-Chip SRAM) — 24 MB
           {unifiedBufferActive && <span className="ml-2 animate-pulse">●</span>}
         </div>
 
-        <div className="font-['DM_Mono',monospace] text-[0.75rem] text-[#6a6a8a] dark:text-[#9090b0] mt-4 text-center">{status}</div>
+        <div className="font-['DM_Mono',monospace] text-[0.75rem] text-[#5a5a78] dark:text-[#9c9cba] mt-4 text-center">{status}</div>
       </div>
     </div>
   );
@@ -701,7 +701,7 @@ const GPUvsTPUSideBySide = () => {
   return (
     <div className="bg-[#f0f0f8] dark:bg-[#10101a] border border-[#d0d0e0] dark:border-[#2a2a45] rounded-xl overflow-hidden my-8">
       <div className="bg-[#e8e8f0] dark:bg-[#16162a] px-6 py-4 border-b border-[#d0d0e0] dark:border-[#2a2a45]">
-        <span className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.15em] uppercase text-[#7c6aff]">GPU vs TPU — Side by Side</span>
+        <span className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.15em] uppercase text-[#5540cc] dark:text-[#a99eff]">GPU vs TPU — Side by Side</span>
       </div>
       <div className="p-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -744,17 +744,17 @@ const MatmulTutorial = () => {
 
         {/* Header */}
         <motion.header initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mb-12 space-y-6">
-          <div className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.25em] uppercase text-[#7c6aff] px-4 py-1.5 border border-[#7c6aff]/30 rounded-full bg-[#7c6aff]/[0.08] inline-block">
+          <div className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.25em] uppercase text-[#5540cc] dark:text-[#a99eff] px-4 py-1.5 border border-[#7c6aff]/30 rounded-full bg-[#7c6aff]/[0.08] inline-block">
             Complete Technical Deep-Dive
           </div>
           <h1 className="font-['Playfair_Display',serif] text-[clamp(3rem,8vw,5rem)] font-black leading-none tracking-tight text-[#001F3F] dark:text-white">
-            From <em className="italic text-[#7c6aff]">Matrices</em><br />to Minds
+            From <em className="italic text-[#5540cc] dark:text-[#a99eff]">Matrices</em><br />to Minds
           </h1>
           <p className="text-lg text-[#001F3F]/70 dark:text-white/70 max-w-xl leading-relaxed">
             How a grid of numbers — multiplied together billions of times — became the engine of modern intelligence.
           </p>
-          <p className="text-sm text-[#001F3F]/60 dark:text-white/60">Author: Nikhil Kulkarni, Claude Code</p>
-          <div className="flex flex-wrap items-center gap-4 text-[#001F3F]/60 dark:text-white/60">
+          <p className="text-sm text-[#001F3F]/70 dark:text-white/60">Author: Nikhil Kulkarni, Claude Code</p>
+          <div className="flex flex-wrap items-center gap-4 text-[#001F3F]/70 dark:text-white/60">
             <div className="flex items-center space-x-2"><Calendar className="w-4 h-4" /><span>March 5, 2026</span></div>
             <div className="flex items-center space-x-2"><Clock className="w-4 h-4" /><span>25 min read</span></div>
           </div>
@@ -766,7 +766,7 @@ const MatmulTutorial = () => {
           {/* TOC */}
           <div className="flex flex-wrap gap-2 pt-4">
             {TOC_ITEMS.map(item => (
-              <a key={item.id} href={`#${item.id}`} className="font-['DM_Mono',monospace] text-[0.7rem] tracking-wide px-3 py-1.5 border border-[#d0d0e0] dark:border-[#2a2a45] rounded bg-[#f0f0f8] dark:bg-[#10101a] text-[#6a6a8a] dark:text-[#9090b0] no-underline hover:border-[#7c6aff] hover:text-[#7c6aff] hover:bg-[#7c6aff]/[0.15] transition-all">
+              <a key={item.id} href={`#${item.id}`} className="font-['DM_Mono',monospace] text-[0.7rem] tracking-wide px-3 py-1.5 border border-[#d0d0e0] dark:border-[#2a2a45] rounded bg-[#f0f0f8] dark:bg-[#10101a] text-[#5a5a78] dark:text-[#9c9cba] no-underline hover:border-[#7c6aff] hover:text-[#7c6aff] hover:bg-[#7c6aff]/[0.15] transition-all">
                 {item.label}
               </a>
             ))}
@@ -785,7 +785,7 @@ const MatmulTutorial = () => {
             <P>Imagine you have a 3×3 grid of numbers. Each position is called an <Strong>element</Strong>. The grid has <Strong>rows</Strong> (horizontal) and <Strong>columns</Strong> (vertical). We describe a matrix by its shape: rows × columns.</P>
 
             <div className="bg-[#f0f0f8] dark:bg-[#10101a] border border-[#d0d0e0] dark:border-[#2a2a45] rounded-xl p-8 my-8">
-              <h4 className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.2em] uppercase text-[#7c6aff] mb-6">A 3×2 Matrix · "Shape is (3, 2)"</h4>
+              <h3 className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.2em] uppercase text-[#5540cc] dark:text-[#a99eff] mb-6">A 3×2 Matrix · "Shape is (3, 2)"</h3>
               <div className="flex items-center gap-6 flex-wrap justify-center">
                 <div className="text-center">
                   <Matrix>
@@ -793,14 +793,14 @@ const MatmulTutorial = () => {
                     <MatrixRowCells><Cell>−1</Cell><Cell>3</Cell></MatrixRowCells>
                     <MatrixRowCells><Cell>4</Cell><Cell>0</Cell></MatrixRowCells>
                   </Matrix>
-                  <div className="font-['DM_Mono',monospace] text-[0.7rem] text-[#6a6a8a] dark:text-[#9090b0] mt-4">3 rows · 2 columns</div>
+                  <div className="font-['DM_Mono',monospace] text-[0.7rem] text-[#5a5a78] dark:text-[#9c9cba] mt-4">3 rows · 2 columns</div>
                 </div>
-                <div className="text-left max-w-[350px] text-[#6a6a8a] dark:text-[#9090b0] text-[0.9rem] leading-relaxed">
+                <div className="text-left max-w-[350px] text-[#5a5a78] dark:text-[#9c9cba] text-[0.9rem] leading-relaxed">
                   <p className="text-[#001F3F] dark:text-[#e8e8f0] font-medium mb-2">Notation: A[i][j]</p>
-                  <p>Row index <strong className="text-[#7c6aff]">i</strong> goes top→bottom<br />
-                  Column index <strong className="text-[#6affe0]">j</strong> goes left→right<br />
-                  So A[0][1] = <strong className="text-[#ff6a9a]">5</strong><br />
-                  And A[2][0] = <strong className="text-[#ff6a9a]">4</strong></p>
+                  <p>Row index <strong className="text-[#5540cc] dark:text-[#a99eff]">i</strong> goes top→bottom<br />
+                  Column index <strong className="text-[#2c6a5c] dark:text-[#6affe0]">j</strong> goes left→right<br />
+                  So A[0][1] = <strong className="text-[#b81f56] dark:text-[#ff6a9a]">5</strong><br />
+                  And A[2][0] = <strong className="text-[#b81f56] dark:text-[#ff6a9a]">4</strong></p>
                 </div>
               </div>
             </div>
@@ -929,32 +929,32 @@ const MatmulTutorial = () => {
                         = dot product of two vectors!`}</MathBlock>
 
             <div className="bg-[#f0f0f8] dark:bg-[#10101a] border border-[#d0d0e0] dark:border-[#2a2a45] rounded-xl p-8 my-8">
-              <h4 className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.2em] uppercase text-[#7c6aff] mb-6">3×3 Convolution — Edge Detection</h4>
+              <h4 className="font-['DM_Mono',monospace] text-[0.75rem] tracking-[0.2em] uppercase text-[#5540cc] dark:text-[#a99eff] mb-6">3×3 Convolution — Edge Detection</h4>
               <div className="flex items-start gap-6 flex-wrap justify-center">
                 <div className="text-center">
-                  <div className="font-['DM_Mono',monospace] text-[0.65rem] text-[#6a6a8a] dark:text-[#9090b0] mb-2">Input Patch</div>
+                  <div className="font-['DM_Mono',monospace] text-[0.65rem] text-[#5a5a78] dark:text-[#9c9cba] mb-2">Input Patch</div>
                   <Matrix>
                     <MatrixRowCells><Cell>0</Cell><Cell highlight>255</Cell><Cell highlight>255</Cell></MatrixRowCells>
                     <MatrixRowCells><Cell>0</Cell><Cell highlight>255</Cell><Cell highlight>255</Cell></MatrixRowCells>
                     <MatrixRowCells><Cell>0</Cell><Cell>0</Cell><Cell>0</Cell></MatrixRowCells>
                   </Matrix>
                 </div>
-                <span className="font-['Playfair_Display',serif] text-3xl text-[#ff6a9a] self-center">⊙</span>
+                <span className="font-['Playfair_Display',serif] text-3xl text-[#b81f56] dark:text-[#ff6a9a] self-center">⊙</span>
                 <div className="text-center">
-                  <div className="font-['DM_Mono',monospace] text-[0.65rem] text-[#6a6a8a] dark:text-[#9090b0] mb-2">Sobel Kernel</div>
+                  <div className="font-['DM_Mono',monospace] text-[0.65rem] text-[#5a5a78] dark:text-[#9c9cba] mb-2">Sobel Kernel</div>
                   <Matrix>
-                    <MatrixRowCells><Cell style={{ color: '#ff6a9a' }}>-1</Cell><Cell style={{ color: '#ff6a9a' }}>0</Cell><Cell>+1</Cell></MatrixRowCells>
-                    <MatrixRowCells><Cell style={{ color: '#ff6a9a' }}>-2</Cell><Cell>0</Cell><Cell>+2</Cell></MatrixRowCells>
-                    <MatrixRowCells><Cell style={{ color: '#ff6a9a' }}>-1</Cell><Cell style={{ color: '#ff6a9a' }}>0</Cell><Cell>+1</Cell></MatrixRowCells>
+                    <MatrixRowCells><Cell negative>-1</Cell><Cell negative>0</Cell><Cell>+1</Cell></MatrixRowCells>
+                    <MatrixRowCells><Cell negative>-2</Cell><Cell>0</Cell><Cell>+2</Cell></MatrixRowCells>
+                    <MatrixRowCells><Cell negative>-1</Cell><Cell negative>0</Cell><Cell>+1</Cell></MatrixRowCells>
                   </Matrix>
                 </div>
-                <span className="font-['Playfair_Display',serif] text-3xl text-[#ff6a9a] self-center">=</span>
+                <span className="font-['Playfair_Display',serif] text-3xl text-[#b81f56] dark:text-[#ff6a9a] self-center">=</span>
                 <div className="text-center">
-                  <div className="font-['DM_Mono',monospace] text-[0.65rem] text-[#6a6a8a] dark:text-[#9090b0] mb-2">Output</div>
+                  <div className="font-['DM_Mono',monospace] text-[0.65rem] text-[#5a5a78] dark:text-[#9c9cba] mb-2">Output</div>
                   <Matrix>
                     <MatrixRowCells><Cell resultHighlight>1020</Cell></MatrixRowCells>
                   </Matrix>
-                  <div className="text-[0.7rem] text-[#6a6a8a] dark:text-[#9090b0] mt-2">Strong edge detected!</div>
+                  <div className="text-[0.7rem] text-[#5a5a78] dark:text-[#9c9cba] mt-2">Strong edge detected!</div>
                 </div>
               </div>
             </div>
@@ -1134,19 +1134,19 @@ const MatmulTutorial = () => {
 
             <SectionSubtitle>From Token to Output Probability</SectionSubtitle>
             <FlowDiagram>
-              <FlowBox variant="hi">token IDs<div className="text-[0.6rem] text-[#6a6a8a] dark:text-[#9090b0]">[9890, 38, ...]</div></FlowBox>
+              <FlowBox variant="hi">token IDs<div className="text-[0.6rem] text-[#5a5a78] dark:text-[#9c9cba]">[9890, 38, ...]</div></FlowBox>
               <FlowArrow />
-              <FlowBox>embedding lookup<div className="text-[0.6rem] text-[#6a6a8a] dark:text-[#9090b0]">(vocab, d_model)</div></FlowBox>
+              <FlowBox>embedding lookup<div className="text-[0.6rem] text-[#5a5a78] dark:text-[#9c9cba]">(vocab, d_model)</div></FlowBox>
               <FlowArrow />
               <FlowBox>+ pos encoding</FlowBox>
               <FlowArrow />
-              <FlowBox variant="hi2">N × Transformer blocks<div className="text-[0.6rem] text-[#6a6a8a] dark:text-[#9090b0]">attention + FFN</div></FlowBox>
+              <FlowBox variant="hi2">N × Transformer blocks<div className="text-[0.6rem] text-[#5a5a78] dark:text-[#9c9cba]">attention + FFN</div></FlowBox>
               <FlowArrow />
               <FlowBox>final LayerNorm</FlowBox>
               <FlowArrow />
-              <FlowBox variant="hi3">lm_head · Wᵀ<div className="text-[0.6rem] text-[#6a6a8a] dark:text-[#9090b0]">(d_model → vocab)</div></FlowBox>
+              <FlowBox variant="hi3">lm_head · Wᵀ<div className="text-[0.6rem] text-[#5a5a78] dark:text-[#9c9cba]">(d_model → vocab)</div></FlowBox>
               <FlowArrow />
-              <FlowBox>softmax<div className="text-[0.6rem] text-[#6a6a8a] dark:text-[#9090b0]">→ probabilities</div></FlowBox>
+              <FlowBox>softmax<div className="text-[0.6rem] text-[#5a5a78] dark:text-[#9c9cba]">→ probabilities</div></FlowBox>
               <FlowArrow />
               <FlowBox variant="hi">sample next token</FlowBox>
             </FlowDiagram>
@@ -1285,17 +1285,17 @@ const MatmulTutorial = () => {
             <SectionSubtitle>One Forward Pass, Top to Bottom</SectionSubtitle>
 
             <FlowDiagram vertical>
-              <FlowBox variant="hi"><strong>"Paris is the capital of"</strong><div className="text-[0.7rem] text-[#6a6a8a] dark:text-[#9090b0] mt-1">Raw text input</div></FlowBox>
+              <FlowBox variant="hi"><strong>"Paris is the capital of"</strong><div className="text-[0.7rem] text-[#5a5a78] dark:text-[#9c9cba] mt-1">Raw text input</div></FlowBox>
               <FlowArrow vertical />
-              <FlowBox>BPE Tokenizer → [9521, 318, 262, 3139, 286]<div className="text-[0.7rem] text-[#6a6a8a] dark:text-[#9090b0]">5 token IDs</div></FlowBox>
+              <FlowBox>BPE Tokenizer → [9521, 318, 262, 3139, 286]<div className="text-[0.7rem] text-[#5a5a78] dark:text-[#9c9cba]">5 token IDs</div></FlowBox>
               <FlowArrow vertical />
-              <FlowBox>Embedding matrix lookup + positional encoding<div className="text-[0.7rem] text-[#6a6a8a] dark:text-[#9090b0]">→ X of shape (5, 4096)</div></FlowBox>
+              <FlowBox>Embedding matrix lookup + positional encoding<div className="text-[0.7rem] text-[#5a5a78] dark:text-[#9c9cba]">→ X of shape (5, 4096)</div></FlowBox>
               <FlowArrow vertical />
-              <FlowBox variant="hi2">32 × Transformer Block<div className="text-[0.7rem] text-[#6a6a8a] dark:text-[#9090b0]">Each: Q=XWq, K=XWk, V=XWv → Attn(Q,K,V) → FFN → ResNorm</div></FlowBox>
+              <FlowBox variant="hi2">32 × Transformer Block<div className="text-[0.7rem] text-[#5a5a78] dark:text-[#9c9cba]">Each: Q=XWq, K=XWk, V=XWv → Attn(Q,K,V) → FFN → ResNorm</div></FlowBox>
               <FlowArrow vertical />
               <FlowBox>LM head: (5, 4096) × (4096, 32000) → logits (5, 32000)</FlowBox>
               <FlowArrow vertical />
-              <FlowBox variant="hi3">Softmax → probabilities → sample last position<div className="text-[0.7rem] text-[#6a6a8a] dark:text-[#9090b0]">→ token 3681 = "France"</div></FlowBox>
+              <FlowBox variant="hi3">Softmax → probabilities → sample last position<div className="text-[0.7rem] text-[#5a5a78] dark:text-[#9c9cba]">→ token 3681 = "France"</div></FlowBox>
             </FlowDiagram>
 
             <SectionSubtitle>The Numbers Behind "Thinking"</SectionSubtitle>

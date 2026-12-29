@@ -1,6 +1,6 @@
 .topics {
   /* The page minus the site header, the tabs and the bottom bar */
-  --pager: calc(100svh - 65px - 46px - 53px);
+  --pager: calc(100svh - 4rem - 100px);
   --picture: calc(var(--pager) * 0.42);
   --raise: #eef2f6;
   --line: #c9d3de;
@@ -8,7 +8,7 @@
   --mute: #4c5d72;
   --page: #fff;
   position: relative;
-  height: calc(100svh - 65px);
+  height: calc(100svh - 4rem - 1px);
   overflow: clip;
   display: flex;
   flex-direction: column;
@@ -349,6 +349,29 @@
   }
 }
 
+/* Zoomed in a lot, or a small phone on its side: no room to scroll inside the page, so the page scrolls */
+@media (max-height: 400px) {
+  .topics {
+    height: auto;
+  }
+  .topic {
+    overflow-y: visible;
+  }
+  .picture {
+    position: relative;
+    max-height: none;
+  }
+}
+@media (max-height: 400px) and (max-width: 500px) {
+  .topic {
+    grid-template-columns: 1fr;
+  }
+  .picture {
+    grid-row: auto;
+    margin-bottom: 16px;
+  }
+}
+
 /* Without scripts, what's left is the picture, the links and the tabs */
 @media (scripting: none) {
   .topics button,
@@ -364,8 +387,15 @@
   .message {
     border: 1px solid;
   }
+  .rail i {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
   .rail .on {
     background: Highlight;
+  }
+  .topic-tabs a {
+    border-color: Canvas;
   }
   .topic-tabs [aria-current] {
     border-color: Highlight;
