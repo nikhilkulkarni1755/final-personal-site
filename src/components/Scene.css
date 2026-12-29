@@ -36,6 +36,8 @@
   background: rgb(0 0 0 / 0.55);
   border-radius: 22px;
   cursor: pointer;
+  /* Safari paints the moving picture over the button without this */
+  will-change: transform;
 }
 @media (scripting: none) {
   .scene button {
