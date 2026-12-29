@@ -247,7 +247,7 @@ ORDER BY engagement_rate DESC;
 ✅ **Privacy-Friendly:**
 
 - No cookies used
-- IP addresses are hashed (never stored raw)
+- IP addresses are not stored
 - Visitor IDs are hashed browser fingerprints
 - No personal data collected
 - Users can't be tracked across devices

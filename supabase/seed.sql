@@ -17,7 +17,9 @@ ON CONFLICT (slug) DO NOTHING;
 INSERT INTO pages (slug, title, type, metadata) VALUES
   ('/spearfishing/fireworks-ai', 'Fireworks AI - Disaggregated Inference', 'project', '{}'::jsonb),
   ('/inference-end-to-end', 'Inference, end to end', 'project', '{}'::jsonb),
-  ('/spearfishing/voice-agent', 'Drug Marketplace - Voice Agent', 'project', '{}'::jsonb)
+  ('/spearfishing/voice-agent', 'Drug Marketplace - Voice Agent', 'project', '{}'::jsonb),
+  ('/interesting-finds', 'Interesting Finds', 'other', '{}'::jsonb),
+  ('/bot', 'Bot Disclosure', 'other', '{}'::jsonb)
 ON CONFLICT (slug) DO NOTHING;
 
 -- Optional: Add some sample data for testing (remove in production)

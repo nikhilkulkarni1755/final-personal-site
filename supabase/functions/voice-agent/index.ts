@@ -22,6 +22,35 @@ interface CommandResult {
   new_balance?: number;
 }
 
+// Opus speech is well under this for a minute; longer audio costs more to transcribe.
+const MAX_AUDIO_BYTES = 1_000_000;
+
+function env(name: string): string {
+  const value = Deno.env.get(name);
+  if (!value) throw new Error(`${name} not configured`);
+  return value;
+}
+
+/**
+ * Counts this request against the daily limits. Returns why it is refused, or null.
+ * Cloudflare sets CF-Connecting-IP and rejects a forged one; X-Forwarded-For can be faked.
+ */
+async function claimRequest(req: Request): Promise<string | null> {
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', encoder.encode(env('IP_HASH_KEY')), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const digest = await crypto.subtle.sign('HMAC', key, encoder.encode(req.headers.get('CF-Connecting-IP') ?? '0.0.0.0'));
+  const ipHash = [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+
+  const serviceRoleKey = env('SUPABASE_SERVICE_ROLE_KEY');
+  const response = await fetch(`${env('SUPABASE_URL')}/rest/v1/rpc/claim_voice_request`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: serviceRoleKey, Authorization: `Bearer ${serviceRoleKey}` },
+    body: JSON.stringify({ p_ip_hash: ipHash }),
+  });
+  if (!response.ok) throw new Error(`Voice limit check failed: ${response.status}`);
+  return await response.json();
+}
+
 Deno.serve(async (req) => {
   // Handle CORS preflight requests
   if (req.method === 'OPTIONS') {
@@ -30,10 +59,8 @@ Deno.serve(async (req) => {
 
   try {
     // Get Deepgram API key from environment
-    const deepgramApiKey = Deno.env.get('DEEPGRAM_API_KEY');
-    if (!deepgramApiKey) {
-      throw new Error('DEEPGRAM_API_KEY not configured');
-    }
+    const deepgramApiKey = env('DEEPGRAM_API_KEY');
+    const llmServiceKey = env('LLM_SERVICE_KEY');
 
     // Parse multipart form data to get audio file
     const formData = await req.formData();
@@ -44,6 +71,21 @@ Deno.serve(async (req) => {
       return new Response(
         JSON.stringify({ success: false, message: 'No audio file provided' }),
         { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 400 }
+      );
+    }
+
+    if (audioFile.size > MAX_AUDIO_BYTES) {
+      return new Response(
+        JSON.stringify({ success: false, message: 'That recording is too long. Keep it under a minute.' }),
+        { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 413 }
+      );
+    }
+
+    const refused = await claimRequest(req);
+    if (refused) {
+      return new Response(
+        JSON.stringify({ success: false, message: refused }),
+        { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 429 }
       );
     }
 
@@ -90,6 +132,7 @@ Deno.serve(async (req) => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        'X-Service-Key': llmServiceKey,
       },
       body: JSON.stringify({
         user_id: userId,

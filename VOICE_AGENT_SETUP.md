@@ -37,6 +37,13 @@ supabase link --project-ref couqjixnoxrefzlyqucq
 
 # Set the secret
 supabase secrets set DEEPGRAM_API_KEY=your_deepgram_key_here
+
+# Scrambles visitor addresses for the daily limits
+supabase secrets set IP_HASH_KEY=$(openssl rand -hex 32)
+
+# Must match LLM_SERVICE_KEY on Render: this copies it so you can paste it there
+LLM_SERVICE_KEY=$(openssl rand -hex 32); echo -n $LLM_SERVICE_KEY | pbcopy
+supabase secrets set LLM_SERVICE_KEY=$LLM_SERVICE_KEY
 ```
 
 ## Step 3: Deploy the Edge Function

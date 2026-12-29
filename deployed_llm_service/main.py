@@ -1,4 +1,5 @@
-from fastapi import FastAPI, HTTPException, status
+import secrets
+from fastapi import Depends, FastAPI, Header, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from typing import Optional
@@ -67,6 +68,12 @@ class HealthResponse(BaseModel):
     message: str
 
 
+def require_service_key(x_service_key: str = Header("")):
+    """Only the voice-agent function may spend OpenAI credit; it applies the limits"""
+    if not secrets.compare_digest(x_service_key.encode(), get_settings().llm_service_key.encode()):
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid service key")
+
+
 # ============================================================================
 # ENDPOINTS
 # ============================================================================
@@ -89,7 +96,7 @@ async def health_check():
     }
 
 
-@app.post("/process", response_model=QueryResponse)
+@app.post("/process", response_model=QueryResponse, dependencies=[Depends(require_service_key)])
 async def process_query(request: QueryRequest):
     """
     Process a user query using the LLM agent.
@@ -139,7 +146,7 @@ async def process_query(request: QueryRequest):
         )
 
 
-@app.post("/query", response_model=QueryResponse)
+@app.post("/query", response_model=QueryResponse, dependencies=[Depends(require_service_key)])
 async def process_query_alias(request: QueryRequest):
     """
     Alias for /process endpoint.

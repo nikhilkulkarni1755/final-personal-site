@@ -6,7 +6,7 @@ import {
   getPageType,
   getAnonymousFingerprint,
 } from './analytics-utils';
-import { fetchLocationData } from './ipinfo';
+import { fetchLocationData } from './location';
 
 /**
  * Ensures a page exists in the database, creates it if it doesn't
@@ -51,31 +51,32 @@ export async function trackPageView(pageTitle: string) {
     // Ensure page exists
     const pageId = await ensurePageExists(slug, pageTitle);
 
-    // Fetch location data from IPInfo
+    // Fetch location data
     const locationData = await fetchLocationData();
 
+    // The table is write-only to the public, so the id is made here, not read back
+    const pageViewId = crypto.randomUUID();
+
     // Insert page view with location data
-    const { data, error } = await supabase
+    const { error } = await supabase
       .from('page_views')
       .insert({
+        id: pageViewId,
         page_id: pageId,
         visitor_id: visitorId,
-        ip_hash: locationData?.ip_hash || null,
         city: locationData?.city || null,
         state: locationData?.state || null,
         country: locationData?.country || null,
         user_agent: navigator.userAgent,
         referrer: document.referrer || null,
-      })
-      .select('id')
-      .single();
+      });
 
     if (error) {
       console.error('Error tracking page view:', error);
       return null;
     }
 
-    return { pageViewId: data.id, pageId };
+    return { pageViewId, pageId };
   } catch (error) {
     console.error('Error in trackPageView:', error);
     return null;
@@ -108,28 +109,23 @@ export async function trackInteraction(
 }
 
 /**
- * Updates or creates an active session (heartbeat)
+ * Updates or creates an active session (heartbeat), returns the page's active session count
  */
-export async function updateActiveSession(pageId: string) {
+export async function updateActiveSession(pageId: string): Promise<number> {
   try {
-    const sessionId = getSessionId();
-
-    const { error } = await supabase.from('active_sessions').upsert(
-      {
-        session_id: sessionId,
-        page_id: pageId,
-        last_heartbeat: new Date().toISOString(),
-      },
-      {
-        onConflict: 'session_id',
-      }
-    );
+    const { data, error } = await supabase.rpc('heartbeat', {
+      p_session_id: getSessionId(),
+      p_page_id: pageId,
+    });
 
     if (error) {
       console.error('Error updating active session:', error);
     }
+
+    return data || 0;
   } catch (error) {
     console.error('Error in updateActiveSession:', error);
+    return 0;
   }
 }
 
@@ -138,43 +134,13 @@ export async function updateActiveSession(pageId: string) {
  */
 export async function removeActiveSession() {
   try {
-    const sessionId = getSessionId();
-
-    const { error } = await supabase
-      .from('active_sessions')
-      .delete()
-      .eq('session_id', sessionId);
+    const { error } = await supabase.rpc('end_session', { p_session_id: getSessionId() });
 
     if (error) {
       console.error('Error removing active session:', error);
     }
   } catch (error) {
     console.error('Error in removeActiveSession:', error);
-  }
-}
-
-/**
- * Gets the count of active sessions for a page
- */
-export async function getActiveSessionCount(pageId: string): Promise<number> {
-  try {
-    const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000).toISOString();
-
-    const { count, error } = await supabase
-      .from('active_sessions')
-      .select('*', { count: 'exact', head: true })
-      .eq('page_id', pageId)
-      .gte('last_heartbeat', fiveMinutesAgo);
-
-    if (error) {
-      console.error('Error getting active session count:', error);
-      return 0;
-    }
-
-    return count || 0;
-  } catch (error) {
-    console.error('Error in getActiveSessionCount:', error);
-    return 0;
   }
 }
 
@@ -213,11 +179,10 @@ export async function removeLike(pageId: string) {
   try {
     const fingerprint = await getAnonymousFingerprint();
 
-    const { error } = await supabase
-      .from('likes')
-      .delete()
-      .eq('page_id', pageId)
-      .eq('anonymous_fingerprint', fingerprint);
+    const { error } = await supabase.rpc('remove_like', {
+      p_page_id: pageId,
+      p_fingerprint: fingerprint,
+    });
 
     if (error) {
       console.error('Error removing like:', error);
@@ -238,15 +203,12 @@ export async function hasLiked(pageId: string): Promise<boolean> {
   try {
     const fingerprint = await getAnonymousFingerprint();
 
-    const { data, error } = await supabase
-      .from('likes')
-      .select('id')
-      .eq('page_id', pageId)
-      .eq('anonymous_fingerprint', fingerprint)
-      .single();
+    const { data, error } = await supabase.rpc('has_liked', {
+      p_page_id: pageId,
+      p_fingerprint: fingerprint,
+    });
 
-    if (error && error.code !== 'PGRST116') {
-      // PGRST116 is "not found" error
+    if (error) {
       console.error('Error checking like status:', error);
     }
 

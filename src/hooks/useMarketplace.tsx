@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import {
   get_all_drugs,
   get_user_balance,
-  ensure_marketplace_user,
   get_purchase_history_with_drugs,
 } from '../lib/marketplace';
 import type { Drug, PurchaseWithDrug } from '../types';
@@ -76,9 +75,6 @@ export function useMarketplace() {
   const loadData = async () => {
     setLoading(true);
     try {
-      // Ensure user exists (creates with 100 tokens if new)
-      await ensure_marketplace_user();
-
       // Load all data in parallel for performance
       const [drugsData, balanceData, historyData] = await Promise.all([
         get_all_drugs(),

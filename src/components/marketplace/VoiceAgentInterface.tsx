@@ -68,7 +68,8 @@ const VoiceAgentInterface = ({ onPurchaseComplete }: VoiceAgentInterfaceProps) =
       });
 
       if (!response.ok) {
-        throw new Error(`Edge function failed: ${response.status}`);
+        const failure = await response.json().catch(() => null);
+        throw new Error(failure?.message ?? `Edge function failed: ${response.status}`);
       }
 
       const result = await response.json();
