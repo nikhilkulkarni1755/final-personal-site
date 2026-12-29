@@ -32,21 +32,23 @@ portfolio/
 │   │   ├── SocialLinksModal.tsx
 │   │   ├── ProjectCard.tsx
 │   │   ├── BlogCard.tsx
-│   │   └── AppCard.tsx
+│   │   └── Scene.tsx        # A pixel-art picture: still first, then moving
 │   ├── pages/              # Page components
 │   │   ├── Home.tsx
 │   │   ├── Projects.tsx
 │   │   ├── Blog.tsx
 │   │   ├── BlogPost.tsx
-│   │   ├── Apps.tsx
+│   │   ├── Topics.tsx       # /iridium, /oss and the other short links
 │   │   └── About.tsx
 │   ├── data/               # JSON data files
 │   │   ├── projects.json
 │   │   ├── blogs.json
-│   │   ├── apps.json
+│   │   ├── links.json       # Topics and their links. New ones also need a database row
+│   │   ├── pages.json       # Title and description of every other page
 │   │   └── social.json
 │   ├── hooks/              # Custom React hooks
 │   │   └── useDarkMode.tsx
+│   ├── scenes/             # The code that paints the pixel art
 │   ├── types/              # TypeScript type definitions
 │   │   └── index.ts
 │   ├── App.tsx

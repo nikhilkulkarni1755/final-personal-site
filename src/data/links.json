@@ -1,0 +1,295 @@
+[
+  {
+    "path": "/iridium",
+    "name": "Iridium",
+    "title": "Iridium: LinkedIn for AI agents | Nikhil Kulkarni",
+    "description": "LinkedIn for AI agents: a 4-minute demo, how it is built, and how to try it.",
+    "scene": "newyork",
+    "alt": "Pixel art: New York and the Brooklyn Bridge, windows lighting up",
+    "focus": 0.55,
+    "dark": "#ffb27d",
+    "light": "#9c3f12",
+    "links": [
+      {
+        "id": "demo",
+        "title": "LinkedIn for AI agents",
+        "text": "An MCP server I built and run. Nothing is sent without human approval.",
+        "action": "Watch the 4-minute demo",
+        "url": "https://www.youtube.com/watch?v=K-524Q6vCB4"
+      },
+      {
+        "id": "architecture",
+        "title": "How it's built",
+        "text": "Pacing, atomic sends and an audit trail, with the tradeoffs behind each.",
+        "action": "Read the architecture",
+        "url": "https://app.notion.com/p/Linkedin-MCP-Iridium-41e2c46140e381f68130de42cdc1a508"
+      },
+      {
+        "id": "450-requests",
+        "title": "450 requests, 4 I'd met",
+        "text": "Claude finds the few people worth accepting.",
+        "action": "Watch the short",
+        "url": "https://www.youtube.com/watch?v=kQ_4D8_zZBM"
+      },
+      {
+        "id": "try-it",
+        "title": "Try it yourself",
+        "text": "Add it to Claude as a connector.",
+        "action": "Open iridiumhqmcp.com",
+        "url": "https://iridiumhqmcp.com"
+      }
+    ]
+  },
+  {
+    "path": "/oss",
+    "name": "Open source",
+    "title": "Open source | Nikhil Kulkarni",
+    "description": "Six merged pull requests in vLLM and SGLang, the engines that serve large language models.",
+    "scene": "waterfall",
+    "alt": "Pixel art: a waterfall between forested cliffs",
+    "focus": 0.5,
+    "dark": "#7cc8f2",
+    "light": "#14598c",
+    "links": [
+      {
+        "id": "merged",
+        "title": "Sent upstream, and merged",
+        "text": "Six pull requests in the engines that serve large language models.",
+        "action": "See the vLLM five",
+        "url": "https://github.com/vllm-project/vllm/pulls?q=is%3Apr+author%3Anikhilkulkarni1755+is%3Amerged"
+      },
+      {
+        "id": "granite",
+        "title": "Granite tool calls, on the new parser",
+        "text": "Moved Granite to vLLM's streaming parser engine.",
+        "action": "Read #49648",
+        "url": "https://github.com/vllm-project/vllm/pull/49648"
+      },
+      {
+        "id": "400s",
+        "title": "A clear 400, not a crash",
+        "text": "Unsupported Responses API input now gets a proper error.",
+        "action": "Read #55974",
+        "url": "https://github.com/vllm-project/vllm/pull/55974"
+      },
+      {
+        "id": "sglang",
+        "title": "Priority that survives batching",
+        "text": "SGLang dropped request priority when embeddings were batched.",
+        "action": "Read #32977",
+        "url": "https://github.com/sgl-project/sglang/pull/32977"
+      }
+    ]
+  },
+  {
+    "path": "/inference",
+    "name": "Inference",
+    "title": "LLM inference | Nikhil Kulkarni",
+    "description": "Serving language models on GPUs: a live demo, measured results and the math underneath.",
+    "scene": "spaceship",
+    "alt": "Pixel art: a rocket firing its engines past a ringed planet",
+    "focus": 0.35,
+    "dark": "#8fdcff",
+    "light": "#0d5c86",
+    "links": [
+      {
+        "id": "live-demo",
+        "title": "Watch a rented GPU wake up",
+        "text": "Give a model a coding task and follow it from browser to GPU and back.",
+        "action": "Try the live demo",
+        "url": "/inference-end-to-end"
+      },
+      {
+        "id": "closer-is-slower",
+        "title": "Moving closer made it slower",
+        "text": "I put the app on the same machine as the model. First tokens came 2 to 4% later.",
+        "action": "Read the results",
+        "url": "https://github.com/nikhilkulkarni1755/universe/blob/HEAD/RESULTS.md"
+      },
+      {
+        "id": "two-gpus",
+        "title": "Two GPUs, many tenants",
+        "text": "vLLM on Kubernetes under a hard two-GPU limit.",
+        "action": "See the project",
+        "url": "https://github.com/nikhilkulkarni1755/vllm-eks-deployment"
+      },
+      {
+        "id": "matrices",
+        "title": "From Matrices to Minds",
+        "text": "How multiplying grids of numbers became modern AI, from first principles.",
+        "action": "Read the 25-minute explainer",
+        "url": "/blog/matmul-to-ai"
+      }
+    ]
+  },
+  {
+    "path": "/architecture",
+    "name": "Architecture",
+    "title": "Architecture | Nikhil Kulkarni",
+    "description": "How I design systems: what I chose, what I dropped, and why.",
+    "scene": "isometric",
+    "alt": "Pixel art: a small city seen from above",
+    "focus": 0.5,
+    "dark": "#c3a8ff",
+    "light": "#5b3fa3",
+    "links": [
+      {
+        "id": "iridium",
+        "title": "How I design systems",
+        "text": "What I chose, what I dropped, and why.",
+        "action": "Read Iridium's architecture",
+        "url": "https://app.notion.com/p/Linkedin-MCP-Iridium-41e2c46140e381f68130de42cdc1a508"
+      },
+      {
+        "id": "gpu-slicing",
+        "title": "Why I stopped slicing a GPU",
+        "text": "Three replicas on one card made the graph move, not the work.",
+        "action": "Read the decision",
+        "url": "https://github.com/nikhilkulkarni1755/vllm-eks-deployment/blob/HEAD/docs/adr/0005-two-profiles.md"
+      },
+      {
+        "id": "undo",
+        "title": "Undo for tool calls",
+        "text": "Why fannypack is shaped the way it is.",
+        "action": "Read the design notes",
+        "url": "https://github.com/nikhilkulkarni1755/fannypack-agents/blob/HEAD/docs/design.md"
+      }
+    ]
+  },
+  {
+    "path": "/agents",
+    "name": "Agents",
+    "title": "Agents | Nikhil Kulkarni",
+    "description": "Tools for AI agents, and what made them work better.",
+    "scene": "lighthouse",
+    "alt": "Pixel art: a lighthouse beam sweeping a dark sea",
+    "focus": 0.65,
+    "dark": "#e8e2cf",
+    "light": "#4a4636",
+    "links": [
+      {
+        "id": "tools-beat-prompts",
+        "title": "Better tools beat a bigger prompt",
+        "text": "Redesigned tools took one model from 60% to 100% right first time. Small sample.",
+        "action": "See the experiment",
+        "url": "https://github.com/nikhilkulkarni1755/time-to-first-tool-call"
+      },
+      {
+        "id": "fannypack",
+        "title": "fannypack",
+        "text": "Tool calls that start sooner and can be taken back.",
+        "action": "See the library",
+        "url": "https://github.com/nikhilkulkarni1755/fannypack-agents"
+      },
+      {
+        "id": "sharley",
+        "title": "Sharley",
+        "text": "Checks AI-written code with tests the author never sees.",
+        "action": "See the verifier",
+        "url": "https://github.com/nikhilkulkarni1755/sharley"
+      }
+    ]
+  },
+  {
+    "path": "/watch",
+    "name": "Watch",
+    "title": "Watch | Nikhil Kulkarni",
+    "description": "Short videos, no code.",
+    "scene": "jungle",
+    "alt": "Pixel art: a jaguar and parrots in a jungle",
+    "focus": 0.5,
+    "dark": "#8fd6a4",
+    "light": "#1c6a38",
+    "links": [
+      {
+        "id": "met-three",
+        "title": "Short videos, no code",
+        "text": "Start with the one where I met three people and connected with all of them.",
+        "action": "Watch",
+        "url": "https://www.youtube.com/watch?v=WXAE-xAiUck"
+      },
+      {
+        "id": "450-requests",
+        "title": "450 requests, 4 I'd met",
+        "text": "What an assistant does with a full LinkedIn inbox.",
+        "action": "Watch",
+        "url": "https://www.youtube.com/watch?v=kQ_4D8_zZBM"
+      },
+      {
+        "id": "venice",
+        "title": "Venice",
+        "text": "A hackathon project that helps small shops find foot traffic.",
+        "action": "See Venice",
+        "url": "https://devpost.com/software/venice-foot-traffic-agent-for-small-businesses"
+      }
+    ]
+  },
+  {
+    "path": "/read",
+    "name": "Read",
+    "title": "Read | Nikhil Kulkarni",
+    "description": "Articles on AI agents, Formula 1 and a classic novel.",
+    "scene": "forest",
+    "alt": "Pixel art: a quiet forest with drifting lights",
+    "focus": 0.5,
+    "dark": "#cfe08a",
+    "light": "#4f6112",
+    "links": [
+      {
+        "id": "agent-signup",
+        "title": "The sign-up form is where agents get stuck",
+        "text": "What happens when software tries to open its own account.",
+        "action": "Read the article",
+        "url": "https://medium.com/@nikhilkulkarni1755/agentic-account-creation-6115f63b7748?sk=92a4d2072c5fccdf0bf86cff1a2719f4"
+      },
+      {
+        "id": "drive-to-survive",
+        "title": "Drive to Survive should be monthly",
+        "text": "A Formula 1 fan's case to Netflix.",
+        "action": "Read the article",
+        "url": "https://medium.com/@nikhilkulkarni1755/netflix-should-release-drive-to-survive-monthly-7dda297b12e3"
+      },
+      {
+        "id": "dorian-gray",
+        "title": "The Picture of Dorian Gray",
+        "text": "Why it's worth your time. Medium members only.",
+        "action": "Read the review",
+        "url": "https://medium.com/books-are-our-superpower/the-picture-of-dorian-gray-a-must-read-to-understand-life-influences-and-guilt-66c22a066c61"
+      }
+    ]
+  },
+  {
+    "path": "/fun",
+    "name": "Fun",
+    "title": "Fun | Nikhil Kulkarni",
+    "description": "Pixel art, a terminal toy and a meetup.",
+    "scene": "bowling",
+    "alt": "Pixel art: a neon bowling alley",
+    "focus": 0.5,
+    "dark": "#ff9ad0",
+    "light": "#a01c62",
+    "links": [
+      {
+        "id": "pixel-art",
+        "title": "Pixel art, drawn in code",
+        "text": "25 moving scenes, each drawn by code.",
+        "action": "See the scenes",
+        "url": "https://github.com/nikhilkulkarni1755/frontend-art"
+      },
+      {
+        "id": "terminal-tweet",
+        "title": "Post to X from a terminal",
+        "text": "For people who never leave one.",
+        "action": "See Terminal Tweet",
+        "url": "https://github.com/nikhilkulkarni1755/twitter-oauth2"
+      },
+      {
+        "id": "agentic-east-bay",
+        "title": "Agentic East Bay",
+        "text": "A meetup for people building with coding agents.",
+        "action": "See the meetup",
+        "url": "https://www.meetup.com/agentic-east-bay-claude-code-opencode-codex/"
+      }
+    ]
+  }
+]

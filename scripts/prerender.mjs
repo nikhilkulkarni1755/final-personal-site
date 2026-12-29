@@ -1,25 +1,30 @@
 // Runs after `vite build`. Writes ready-made HTML for every page in
-// src/data/pages.json, so text, titles and link previews don't wait for a script.
+// src/data/pages.json and links.json, so text, titles and link previews don't wait for a script.
 // Also writes 404.html (which makes Cloudflare Pages answer unknown addresses
 // with a real 404) and sitemap.xml. Fails if a route is missing something.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { render } from '../node_modules/.ssr/entry-server.js';
 
 const SITE = 'https://nikhilkulkarni1755.com';
 const read = (file) => readFileSync(file, 'utf8');
 const json = (file) => JSON.parse(read(file));
-const pages = json('src/data/pages.json');
+const topics = json('src/data/links.json');
+const pages = [...json('src/data/pages.json'), ...topics];
 const posts = json('src/data/blogs.json');
 const shell = read('dist/index.html');
 
-const seed = read('supabase/seed.sql');
-const problems = [...read('src/App.tsx').matchAll(/<Route\s+path="([^":*]+)"/g)]
-  .map((match) => match[1])
-  .flatMap((path) => [
-    ...(pages.some((page) => page.path === path) ? [] : [`${path} has no title in src/data/pages.json`]),
-    ...(seed.includes(`('${path}',`) ? [] : [`${path} has no row in supabase/seed.sql, so its visits won't be counted`]),
-  ]);
+const migrations = 'supabase/migrations/';
+const sql = [...readdirSync(migrations).map((file) => migrations + file), 'supabase/seed.sql'].map(read).join();
+const problems = [
+  ...[...read('src/App.tsx').matchAll(/<Route\s+path="([^":*]+)"/g)]
+    .map((match) => match[1])
+    .filter((path) => !pages.some((page) => page.path === path))
+    .map((path) => `${path} has no title in src/data/pages.json`),
+  ...[...pages.map((page) => page.path), ...topics.flatMap((topic) => topic.links.map((link) => `${topic.path}#${link.id}`))]
+    .filter((slug) => !sql.includes(`('${slug}',`))
+    .map((slug) => `${slug} has no database row, so its visits and likes won't be counted. Add one in ${migrations}`),
+];
 if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);
@@ -49,7 +54,7 @@ const structuredData = (path) => {
   };
 };
 
-const write = async ({ path, title, description }, file) => {
+const write = async ({ path, title, description, scene }, file) => {
   const data = structuredData(path);
   const url = SITE + path;
   const head = `<title>${escape(title)}</title>
@@ -59,7 +64,7 @@ const write = async ({ path, title, description }, file) => {
     <meta property="og:url" content="${url}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Nikhil Kulkarni" />
-    <meta property="og:image" content="${SITE}/videos/iridium-feature-demo.jpg" />
+    <meta property="og:image" content="${SITE}${scene ? `/previews/${scene}.png` : '/videos/iridium-feature-demo.jpg'}" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="${url}" />${
       data ? `\n    <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...data })}</script>` : ''

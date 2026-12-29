@@ -41,11 +41,15 @@ async function ensurePageExists(slug: string, title: string) {
 }
 
 /**
+ * Previews and local builds share the live database, so only the real site writes to it
+ */
+export const isLive = () => location.hostname === 'nikhilkulkarni1755.com';
+
+/**
  * Tracks a page view
  */
 export async function trackPageView(pageTitle: string) {
-  // Previews and local builds share the live database
-  if (location.hostname !== 'nikhilkulkarni1755.com') return null;
+  if (!isLive()) return null;
 
   try {
     const slug = getPageSlug();

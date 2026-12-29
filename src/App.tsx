@@ -5,8 +5,10 @@ import { ThemeProvider } from './hooks/useDarkMode';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import pages from './data/pages.json';
+import topics from './data/links.json';
 
 const Home = lazy(() => import('./pages/Home'));
+const Topics = lazy(() => import('./pages/Topics'));
 const Projects = lazy(() => import('./pages/Projects'));
 const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
@@ -26,7 +28,7 @@ function AppContent() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const page = pages.find((page) => page.path === pathname);
+    const page = [...pages, ...topics].find((page) => page.path === pathname);
     if (page) document.title = page.title;
   }, [pathname]);
 
@@ -39,6 +41,9 @@ function AppContent() {
           <Suspense>
             <Routes>
               <Route path="/" element={<Home />} />
+              {topics.map(({ path }) => (
+                <Route key="topic" path={path} element={<Topics />} />
+              ))}
               <Route path="/projects" element={<Projects />} />
               <Route path="/blog" element={<Blog />} />
               <Route path="/blog/matmul-to-ai" element={<MatmulTutorial />} />
@@ -57,7 +62,8 @@ function AppContent() {
           </Suspense>
         </AnimatePresence>
       </main>
-      <Footer />
+      {/* Topics fill the screen and have their own bar */}
+      {!topics.some((topic) => topic.path === pathname) && <Footer />}
     </div>
   );
 }
