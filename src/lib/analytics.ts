@@ -180,6 +180,17 @@ export async function addLike(pageId: string) {
 }
 
 /**
+ * Gets the likes on every link that has any, by slug
+ */
+export async function getLinkLikes(): Promise<Record<string, number>> {
+  const { data, error } = await supabase.from('pages').select('slug, like_count').like('slug', '%#%').gt('like_count', 0);
+
+  if (error) console.error('Error getting likes:', error);
+
+  return Object.fromEntries((data || []).map((page) => [page.slug, page.like_count]));
+}
+
+/**
  * Removes a like from a page
  */
 export async function removeLike(pageId: string) {

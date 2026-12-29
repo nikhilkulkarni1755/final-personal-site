@@ -80,7 +80,7 @@ const Scene = ({ name, alt, focus = 0.5, fit, active, paused, onPause, state }: 
         style={{ objectPosition: `${focus * 100}% 55%` }}
       />
       <button onClick={onPause} aria-label={paused ? 'Play picture' : 'Pause picture'}>
-        {paused ? <Play /> : <Pause />}
+        {paused ? <><Play /> Play</> : <Pause />}
       </button>
     </div>
   );

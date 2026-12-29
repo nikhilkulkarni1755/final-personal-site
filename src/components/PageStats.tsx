@@ -1,19 +1,16 @@
-import { Eye, Heart, MessageCircle } from 'lucide-react';
+import { Eye, MessageCircle } from 'lucide-react';
 
 interface PageStatsProps {
   viewCount?: number;
-  likeCount?: number;
   commentCount?: number;
 }
 
 export default function PageStats({
   viewCount,
-  likeCount,
   commentCount,
 }: PageStatsProps) {
   const stats = [
     { icon: Eye, label: 'Views', value: viewCount },
-    { icon: Heart, label: 'Likes', value: likeCount },
     { icon: MessageCircle, label: 'Comments', value: commentCount },
   ].filter(stat => stat.value !== undefined);
 

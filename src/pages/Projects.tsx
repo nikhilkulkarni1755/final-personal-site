@@ -6,6 +6,7 @@ import ContributionCard from '../components/ContributionCard';
 import projectsData from '../data/projects.json';
 import contributions from '../data/contributions.json';
 import type { Project } from '../types';
+import LikeButton from '../components/LikeButton';
 import { usePageAnalytics } from '../hooks/usePageAnalytics';
 
 const Projects = () => {
@@ -13,7 +14,7 @@ const Projects = () => {
   const { hash } = useLocation();
 
   // Track page analytics
-  usePageAnalytics('Projects');
+  const { pageId, analytics } = usePageAnalytics('Projects');
 
   // React Router does not scroll to hash targets, so do it here
   useEffect(() => {
@@ -55,6 +56,10 @@ const Projects = () => {
           {contributions.map((contribution) => (
             <ContributionCard key={contribution.id} contribution={contribution} />
           ))}
+        </div>
+
+        <div className="mt-16 flex justify-center">
+          <LikeButton pageId={pageId} likeCount={analytics?.like_count} />
         </div>
       </div>
     </div>

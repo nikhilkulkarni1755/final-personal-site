@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import LikeButton from '../components/LikeButton';
 import { usePageAnalytics } from '../hooks/usePageAnalytics';
 import { useMarketplace } from '../hooks/useMarketplace';
 import UserBalance from '../components/marketplace/UserBalance';
@@ -19,7 +20,7 @@ import VoiceAgentInterface from '../components/marketplace/VoiceAgentInterface';
  * Route: /voice-agent
  */
 const VoiceAgent = () => {
-  usePageAnalytics('Voice ordering agent');
+  const { pageId, analytics } = usePageAnalytics('Voice ordering agent');
   const { drugs, userBalance, purchaseHistory, loading, refreshData, usingMockData } = useMarketplace();
 
   return (
@@ -94,6 +95,10 @@ const VoiceAgent = () => {
 
         {/* Purchase History */}
         <PurchaseHistory history={purchaseHistory} />
+
+        <div className="mt-16 flex justify-center">
+          <LikeButton pageId={pageId} likeCount={analytics?.like_count} />
+        </div>
       </div>
     </div>
   );

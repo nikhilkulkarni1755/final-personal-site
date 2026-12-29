@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Briefcase, GraduationCap, Award, Heart } from 'lucide-react';
+import LikeButton from '../components/LikeButton';
 import { usePageAnalytics } from '../hooks/usePageAnalytics';
 import devopsBadge from '../assets/certifications/aws-devops-professional.webp';
 import developerBadge from '../assets/certifications/aws-developer-associate.webp';
@@ -8,7 +9,7 @@ import mongodbBadge from '../assets/certifications/mongodb-rag-apps.webp';
 
 const About = () => {
   // Track page analytics
-  usePageAnalytics('About');
+  const { pageId, analytics } = usePageAnalytics('About');
 
   const experiences = [
     {
@@ -227,6 +228,10 @@ const About = () => {
             Outside of AI dev, I enjoy running (multiple 10Ks), playing Quadball with Silicon Valley Vipers, and reading Classic Fiction / Tech Documentation.
           </p>
         </motion.section>
+
+        <div className="mt-16 flex justify-center">
+          <LikeButton pageId={pageId} likeCount={analytics?.like_count} />
+        </div>
       </div>
     </div>
   );
