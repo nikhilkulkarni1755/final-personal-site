@@ -291,7 +291,7 @@
 /* Laptops, and phones on their side: picture beside an ordinary scrolling list */
 @media (min-width: 900px), (orientation: landscape) and (max-height: 500px) {
   .topic-tabs {
-    padding: 0 max(calc(4vw - 11px), calc(50vw - 651px));
+    padding: 0 max(calc(4vw - 11px), calc(50vw - 831px));
   }
   .topic {
     display: grid;
@@ -300,7 +300,7 @@
     column-gap: clamp(24px, 4vw, 64px);
     align-content: start;
     scroll-snap-type: none;
-    padding: clamp(14px, 3vw, 44px) max(4vw, calc(50vw - 640px));
+    padding: clamp(14px, 3vw, 44px) max(4vw, calc(50vw - 820px));
   }
   .picture {
     grid-row: 1 / 99;
