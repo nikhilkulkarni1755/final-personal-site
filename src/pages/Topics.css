@@ -1,6 +1,6 @@
 .topics {
-  /* The page minus the site header, the tabs and the bottom bar */
-  --pager: calc(100svh - 4rem - 100px);
+  /* The page minus the site header, the tabs, the bottom bar and an iPhone's home indicator */
+  --pager: calc(100svh - env(safe-area-inset-bottom) - 4rem - 100px);
   --picture: calc(var(--pager) * 0.42);
   --raise: #eef2f6;
   --line: #c9d3de;
@@ -8,7 +8,7 @@
   --mute: #4c5d72;
   --page: #fff;
   position: relative;
-  height: calc(100svh - 4rem - 1px);
+  height: calc(var(--pager) + 99px);
   overflow: clip;
   display: flex;
   flex-direction: column;
@@ -119,6 +119,7 @@
   margin-bottom: 16px;
   font-size: 1.0625rem;
   color: var(--mute);
+  text-wrap: pretty;
 }
 .action {
   display: inline-flex;
@@ -276,7 +277,7 @@
   border-top: 1px solid var(--line);
 }
 
-@media (max-height: 620px) and (orientation: portrait) {
+@media (max-height: 640px) and (orientation: portrait) {
   .topics {
     --picture: calc(var(--pager) * 0.34);
   }

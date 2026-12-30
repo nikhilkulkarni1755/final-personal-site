@@ -109,7 +109,7 @@
       {
         "id": "transformers",
         "title": "Making more models work on vLLM",
-        "text": "vLLM can run Hugging Face models it has no code of its own for. I reported what broke for vision models, then merged two fixes.",
+        "text": "vLLM can run Hugging Face models it has no code for. I reported what broke for vision models and merged two fixes.",
         "action": "See both fixes",
         "url": "https://github.com/vllm-project/vllm/pulls?q=is%3Apr+is%3Amerged+author%3Anikhilkulkarni1755+63635"
       },

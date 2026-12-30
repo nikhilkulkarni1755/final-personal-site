@@ -18,7 +18,7 @@ const SocialLinksModal = ({ dialog }: { dialog: RefObject<HTMLDialogElement | nu
     <dialog
       ref={dialog}
       aria-labelledby="site-menu-title"
-      className="m-4 ml-auto w-[calc(100%-2rem)] max-w-sm max-h-[calc(100dvh-2rem)] bg-transparent backdrop:bg-black/50 backdrop:backdrop-blur-sm"
+      className="m-4 mr-[calc(1rem+env(safe-area-inset-right))] ml-auto w-[calc(100%-2rem)] max-w-sm max-h-[calc(100dvh-2rem)] bg-transparent backdrop:bg-black/50 backdrop:backdrop-blur-sm"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <div className="bg-white dark:bg-[#001F3F] rounded-lg shadow-2xl border border-[#001F3F]/10 dark:border-white/10">
