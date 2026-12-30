@@ -35,6 +35,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Everything grows with a desktop window: 18px at 1440 wide, 21px at 1920, 25px at 2560. Less in a short one, and phones keep 16px */
+  font-size: clamp(100%, min(0.65vw + 54%, 2.25vh), 175%);
 }
 
 html:has(dialog[open]) {
