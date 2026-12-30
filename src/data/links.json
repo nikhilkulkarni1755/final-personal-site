@@ -26,8 +26,8 @@
       },
       {
         "id": "oss",
-        "title": "Six pull requests merged",
-        "text": "Five in vLLM, one in SGLang.",
+        "title": "Five pull requests merged in vLLM",
+        "text": "Granite tool calls, and Hugging Face models on the Transformers backend.",
         "action": "Go to open source",
         "url": "/oss"
       },
@@ -85,7 +85,7 @@
     "path": "/oss",
     "name": "Open source",
     "title": "Open source | Nikhil Kulkarni",
-    "description": "Six merged pull requests in vLLM and SGLang, the engines that serve large language models.",
+    "description": "Five merged pull requests in vLLM, an engine that serves large language models, and ongoing work on its Transformers backend.",
     "scene": "waterfall",
     "alt": "Pixel art: a waterfall between forested cliffs",
     "focus": 0.5,
@@ -94,31 +94,31 @@
     "links": [
       {
         "id": "merged",
-        "title": "Sent upstream, and merged",
-        "text": "Six pull requests in the engines that serve large language models.",
-        "action": "See the vLLM five",
-        "url": "https://github.com/vllm-project/vllm/pulls?q=is%3Apr+author%3Anikhilkulkarni1755+is%3Amerged"
+        "title": "Sent upstream to vLLM",
+        "text": "Every pull request I've sent to this engine for running large language models. Five are merged.",
+        "action": "See them all",
+        "url": "https://github.com/vllm-project/vllm/pulls?q=is%3Apr+author%3Anikhilkulkarni1755"
       },
       {
         "id": "granite",
         "title": "Granite tool calls, on the new parser",
-        "text": "Moved Granite to vLLM's streaming parser engine.",
+        "text": "Fixed a critical tool-calling bug for IBM Granite by building its parser on vLLM's streaming parser engine.",
         "action": "Read #49648",
         "url": "https://github.com/vllm-project/vllm/pull/49648"
       },
       {
-        "id": "400s",
-        "title": "A clear 400, not a crash",
-        "text": "Unsupported Responses API input now gets a proper error.",
-        "action": "Read #55974",
-        "url": "https://github.com/vllm-project/vllm/pull/55974"
+        "id": "transformers",
+        "title": "Making more models work on vLLM",
+        "text": "vLLM can run Hugging Face models it has no code for. I reported what broke for vision models and merged two fixes.",
+        "action": "See both fixes",
+        "url": "https://github.com/vllm-project/vllm/pulls?q=is%3Apr+is%3Amerged+author%3Anikhilkulkarni1755+63635"
       },
       {
-        "id": "sglang",
-        "title": "Priority that survives batching",
-        "text": "SGLang dropped request priority when embeddings were batched.",
-        "action": "Read #32977",
-        "url": "https://github.com/sgl-project/sglang/pull/32977"
+        "id": "400s",
+        "title": "A clear 400, not a crash",
+        "text": "Unsupported Responses API input looked like a server failure. Now the error says what to fix.",
+        "action": "Read #55974",
+        "url": "https://github.com/vllm-project/vllm/pull/55974"
       }
     ]
   },
